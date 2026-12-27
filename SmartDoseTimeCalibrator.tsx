@@ -164,13 +164,13 @@ export default function SmartDoseTimeCalibrator({
  <div
  dir={isAr ? 'rtl': 'ltr'}
  style={{
- background: 'linear-gradient(180deg, #f8fafc 0%, #f0fdf4 100%)',
- border: '1px solid #e3e8ef',
+ background: 'linear-gradient(180deg, #FBF3E9 0%, #f0fdf4 100%)',
+ border: '1px solid #F9E4D8',
  borderRadius: compact ? '12px': '16px',
  padding: compact ? '10px 12px': '14px 16px',
  marginTop: '6px',
  marginBottom: '8px',
- boxShadow: '0 4px 14px rgba(13, 31, 56, 0.05)',
+ boxShadow: '0 4px 14px rgba(58, 33, 19, 0.05)',
  }}
  >
  {/* Header + Clinical Suggestion Pill */}
@@ -186,7 +186,7 @@ export default function SmartDoseTimeCalibrator({
  >
  <div style={{ display: 'flex', alignItems: 'center', gap: '6px'}}>
  <span style={{ fontSize: '1.1rem'}}></span>
- <strong style={{ color: '#0D1F38', fontSize: compact ? '0.84rem': '0.92rem'}}>
+ <strong style={{ color: '#3A2113', fontSize: compact ? '0.84rem': '0.92rem'}}>
  {isAr
  ? 'معايرة عدد الجرعات ومواعيد الساعات اليومية:': 'Calibrate Daily Doses & Clock Schedule:'}
  </strong>
@@ -204,9 +204,9 @@ export default function SmartDoseTimeCalibrator({
  }
  style={{
  background:
- normalizedFreq === clinicalRegimen.frequencyKey ? '#dcfce7': '#0d1f38',
+ normalizedFreq === clinicalRegimen.frequencyKey ? '#dcfce7': '#3A2113',
  color: normalizedFreq === clinicalRegimen.frequencyKey ? '#166534': '#ffffff',
- border: '1px solid #e3e8ef',
+ border: '1px solid #F9E4D8',
  borderRadius: '999px',
  padding: '3px 10px',
  fontSize: '0.73rem',
@@ -242,13 +242,13 @@ export default function SmartDoseTimeCalibrator({
  gap: '2px',
  padding: compact ? '7px 6px': '9px 8px',
  borderRadius: '11px',
- border: isSelected ? '2px solid #0D1F38': '1.5px solid #cbd5e1',
+ border: isSelected ? '2px solid #3A2113': '1.5px solid #F3C6A5',
  background: isSelected
- ? '#0d1f38': '#ffffff',
- color: isSelected ? '#ffffff': '#0D1F38',
+ ? '#3A2113': '#ffffff',
+ color: isSelected ? '#ffffff': '#3A2113',
  cursor: 'pointer',
  transition: 'all 0.16s ease',
- boxShadow: isSelected ? '0 4px 12px rgba(19, 136, 102, 0.28)': 'none',
+ boxShadow: isSelected ? '0 4px 12px rgba(132, 48, 26, 0.28)': 'none',
  }}
  >
  <span style={{ fontSize: '0.95rem'}}><Icon name={glyphName(opt.icon)} size={18} style={{ verticalAlign: '-0.15em', marginInlineEnd: 4 }} /></span>
@@ -259,7 +259,7 @@ export default function SmartDoseTimeCalibrator({
  style={{
  fontSize: '0.68rem',
  fontWeight: 700,
- color: isSelected ? '#CFD29D': '#64748b',
+ color: isSelected ? '#CFD29D': '#7A5C44',
  }}
  >
  {isAr ? opt.subAr : opt.subEn}
@@ -280,7 +280,7 @@ export default function SmartDoseTimeCalibrator({
  marginBottom: '10px',
  }}
  >
- <span style={{ fontSize: '0.74rem', fontWeight: 800, color: '#475569'}}>
+ <span style={{ fontSize: '0.74rem', fontWeight: 800, color: '#6B4E36'}}>
  {isAr ? 'مواعيد قياسية جاهزة:': 'Standard Times:'}
  </span>
  {presets.map((pr, idx) => {
@@ -292,9 +292,9 @@ export default function SmartDoseTimeCalibrator({
  style={{
  padding: '4px 10px',
  borderRadius: '999px',
- border: isActivePreset ? '1px solid #0d1f38': '1px solid #e3e8ef',
- background: isActivePreset ? '#0a6b4e': '#ffffff',
- color: isActivePreset ? '#ffffff': '#0D1F38',
+ border: isActivePreset ? '1px solid #3A2113': '1px solid #F9E4D8',
+ background: isActivePreset ? '#5C3420': '#ffffff',
+ color: isActivePreset ? '#ffffff': '#3A2113',
  fontSize: '0.73rem',
  fontWeight: 800,
  cursor: 'pointer',
@@ -320,7 +320,7 @@ export default function SmartDoseTimeCalibrator({
  key={idx}
  style={{
  background: '#ffffff',
- border: idx === 0 ? '1.5px solid #0284c7': '1.5px solid #cbd5e1',
+ border: idx === 0 ? '1.5px solid #84301A': '1.5px solid #F3C6A5',
  borderRadius: '10px',
  padding: '7px 9px',
  display: 'flex',
@@ -340,16 +340,16 @@ export default function SmartDoseTimeCalibrator({
  style={{
  fontSize: '0.73rem',
  fontWeight: 900,
- color: idx === 0 ? '#0369a1': '#0D1F38',
+ color: idx === 0 ? '#84301A': '#3A2113',
  }}
  >
  {isAr ? `الجرعة ${idx + 1}`: `Dose ${idx + 1}`}
  </span>
  <span
  style={{
- background: '#ecfdf5',
- color: '#065f46',
- border: '1px solid #a7f3d0',
+ background: '#FBF3E9',
+ color: '#3A2113',
+ border: '1px solid #F3C6A5',
  borderRadius: '999px',
  padding: '1px 7px',
  fontSize: '0.7rem',
@@ -366,15 +366,15 @@ export default function SmartDoseTimeCalibrator({
  width: '100%',
  padding: '5px 7px',
  borderRadius: '7px',
- border: '1px solid #94a3b8',
+ border: '1px solid #A98A6D',
  fontSize: '0.84rem',
  fontWeight: 800,
- color: '#0D1F38',
- background: '#f8fafc',
+ color: '#3A2113',
+ background: '#FBF3E9',
  }}
  />
  {idx === 0 && effectiveTimes.length > 1 && (
- <span style={{ fontSize: '0.66rem', color: '#0369a1', fontWeight: 700 }}>
+ <span style={{ fontSize: '0.66rem', color: '#84301A', fontWeight: 700 }}>
  {isAr ? 'تغييرها يضبط باقي الساعات تلقائياً': 'Auto-aligns remaining doses'}
  </span>
  )}

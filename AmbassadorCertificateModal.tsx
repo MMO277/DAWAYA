@@ -30,7 +30,7 @@ const LEVEL_BADGE: Record<
  fr: 'Niveau Fondamental (Débutant)',
  es: 'Nivel Básico (Principiante)',
  de: 'Grundstufe (Einsteiger)',
- color: '#10b981',
+ color: '#84301A',
  },
  medium: {
  ar: 'المستوى المتقدم المتوسط',
@@ -78,14 +78,14 @@ export default function AmbassadorCertificateModal({ cert, onClose, onUpdateName
 
  // 1. Deep Royal Navy & Teal Gradient Background
  const bgGrad = ctx.createLinearGradient(0, 0, W, H);
- bgGrad.addColorStop(0, '#061a29');
- bgGrad.addColorStop(0.5, '#0b3c5d');
- bgGrad.addColorStop(1, '#072235');
+ bgGrad.addColorStop(0, '#241610');
+ bgGrad.addColorStop(0.5, '#3A2113');
+ bgGrad.addColorStop(1, '#241610');
  ctx.fillStyle = bgGrad;
  ctx.fillRect(0, 0, W, H);
 
  // Subtle Geometric Medical Grid Pattern
- ctx.strokeStyle = 'rgba(34, 211, 238, 0.05)';
+ ctx.strokeStyle = 'rgba(184, 74, 38, 0.05)';
  ctx.lineWidth = 1;
  for (let x = 60; x < W; x += 60) {
  ctx.beginPath();
@@ -102,8 +102,8 @@ export default function AmbassadorCertificateModal({ cert, onClose, onUpdateName
 
  // Ambient Glow Circles
  const radGlow = ctx.createRadialGradient(W / 2, 260, 30, W / 2, 260, 520);
- radGlow.addColorStop(0, 'rgba(23, 184, 196, 0.22)');
- radGlow.addColorStop(1, 'rgba(23, 184, 196, 0)');
+ radGlow.addColorStop(0, 'rgba(166, 61, 33, 0.22)');
+ radGlow.addColorStop(1, 'rgba(166, 61, 33, 0)');
  ctx.fillStyle = radGlow;
  ctx.fillRect(0, 0, W, H);
 
@@ -117,7 +117,7 @@ export default function AmbassadorCertificateModal({ cert, onClose, onUpdateName
  ctx.lineWidth = 6;
  ctx.strokeRect(42, 42, W - 84, H - 84);
 
- ctx.strokeStyle = 'rgba(34, 211, 238, 0.55)';
+ ctx.strokeStyle = 'rgba(184, 74, 38, 0.55)';
  ctx.lineWidth = 2;
  ctx.strokeRect(58, 58, W - 116, H - 116);
 
@@ -143,7 +143,7 @@ export default function AmbassadorCertificateModal({ cert, onClose, onUpdateName
  ctx.translate(W / 2, 130);
  ctx.beginPath();
  ctx.arc(0, 0, 44, 0, Math.PI * 2);
- ctx.fillStyle = '#0a6b4e';
+ ctx.fillStyle = '#5C3420';
  ctx.fill();
  ctx.lineWidth = 4;
  ctx.strokeStyle = '#fde047';
@@ -157,7 +157,7 @@ export default function AmbassadorCertificateModal({ cert, onClose, onUpdateName
  ctx.restore();
 
  // Platform Title
- ctx.fillStyle = '#67e8f9';
+ ctx.fillStyle = '#D97B4F';
  ctx.font = '600 24px "IBM Plex Sans Arabic", system-ui, sans-serif';
  ctx.textAlign = 'center';
  ctx.fillText(
@@ -190,7 +190,7 @@ export default function AmbassadorCertificateModal({ cert, onClose, onUpdateName
  );
 
  // Subtitle
- ctx.fillStyle = '#cbd5e1';
+ ctx.fillStyle = '#F3C6A5';
  ctx.font = '400 25px "IBM Plex Sans Arabic", system-ui, sans-serif';
  ctx.fillText(
  tr(
@@ -210,7 +210,7 @@ export default function AmbassadorCertificateModal({ cert, onClose, onUpdateName
  (nameInput || cert.recipientName || '').trim() ||
  tr(lang, 'سفير الوعي الدوائي', 'Stewardship Ambassador', 'Ambassadeur AMR', 'Embajador RAM', 'Stewardship-Botschafter');
 
- ctx.fillStyle = 'rgba(15, 23, 42, 0.65)';
+ ctx.fillStyle = 'rgba(36, 22, 16, 0.65)';
  ctx.strokeStyle = 'rgba(251, 191, 36, 0.65)';
  ctx.lineWidth = 2;
  ctx.beginPath();
@@ -243,13 +243,13 @@ export default function AmbassadorCertificateModal({ cert, onClose, onUpdateName
  `Ergebnis: ${cert.score}/${cert.total} (${cert.percentage}%)`
  );
 
- ctx.fillStyle = '#38bdf8';
+ ctx.fillStyle = '#B84A26';
  ctx.font = 'bold 28px "IBM Plex Sans Arabic", system-ui, sans-serif';
  ctx.fillText(`${lvlText} • ${scoreText}`, W / 2, 555);
 
  // 6. Official Stewardship Pledge Box
- ctx.fillStyle = 'rgba(14, 154, 167, 0.14)';
- ctx.strokeStyle = 'rgba(34, 211, 238, 0.35)';
+ ctx.fillStyle = 'rgba(132, 48, 26, 0.14)';
+ ctx.strokeStyle = 'rgba(184, 74, 38, 0.35)';
  ctx.lineWidth = 1.5;
  ctx.beginPath();
  ctx.roundRect(160, 600, W - 320, 175, 16);
@@ -271,7 +271,7 @@ export default function AmbassadorCertificateModal({ cert, onClose, onUpdateName
  642
  );
 
- ctx.fillStyle = '#e2e8f0';
+ ctx.fillStyle = '#F9E4D8';
  ctx.font = '400 21px "IBM Plex Sans Arabic", system-ui, sans-serif';
  const pledgeLine1 = tr(
  lang,
@@ -303,17 +303,17 @@ export default function AmbassadorCertificateModal({ cert, onClose, onUpdateName
 
  // Left Footer: Issue Date & Certificate Serial ID
  ctx.textAlign = 'left';
- ctx.fillStyle = '#94a3b8';
+ ctx.fillStyle = '#A98A6D';
  ctx.font = '600 20px "IBM Plex Sans Arabic", system-ui, sans-serif';
  ctx.fillText(tr(lang, 'تاريخ الإصدار:', 'Issued Date:', 'Date d’émission :', 'Fecha de emisión:', 'Ausstellungsdatum:'), 160, 880);
  ctx.fillStyle = '#ffffff';
  ctx.font = 'bold 24px "IBM Plex Sans Arabic", system-ui, sans-serif';
  ctx.fillText(dateFormatted, 160, 915);
 
- ctx.fillStyle = '#94a3b8';
+ ctx.fillStyle = '#A98A6D';
  ctx.font = '600 19px monospace';
  ctx.fillText(`ID: ${cert.certNumber}`, 160, 955);
- ctx.fillStyle = '#38bdf8';
+ ctx.fillStyle = '#B84A26';
  ctx.font = '500 18px "IBM Plex Sans Arabic", system-ui, sans-serif';
  ctx.fillText('WHO AWaRe & Egypt NAP-AMR Aligned', 160, 990);
 
@@ -350,7 +350,7 @@ export default function AmbassadorCertificateModal({ cert, onClose, onUpdateName
  const qrDataUrl = await QRCode.toDataURL(siteUrl, {
  width: 150,
  margin: 1,
- color: { dark: '#061a29', light: '#ffffff'},
+ color: { dark: '#241610', light: '#ffffff'},
  });
  if (!active) return;
  const qrImg = new Image();
@@ -363,7 +363,7 @@ export default function AmbassadorCertificateModal({ cert, onClose, onUpdateName
  ctx.drawImage(qrImg, W - 305, 845, 140, 140);
 
  ctx.textAlign = 'center';
- ctx.fillStyle = '#cbd5e1';
+ ctx.fillStyle = '#F3C6A5';
  ctx.font = '600 16px "IBM Plex Sans Arabic", system-ui, sans-serif';
  ctx.fillText(
  tr(lang, 'امسح لاختبار وعيك الدوائي', 'Scan to Take the Quiz', 'Scannez pour faire le quiz', 'Escanea para hacer el test', 'Scannen zum Quiz-Start'),
@@ -440,7 +440,7 @@ export default function AmbassadorCertificateModal({ cert, onClose, onUpdateName
  position: 'fixed',
  inset: 0,
  zIndex: 9999,
- background: 'rgba(4, 16, 24, 0.82)',
+ background: 'rgba(29, 18, 12, 0.82)',
  backdropFilter: 'blur(10px)',
  display: 'flex',
  alignItems: 'center',
@@ -455,8 +455,8 @@ export default function AmbassadorCertificateModal({ cert, onClose, onUpdateName
  style={{
  maxWidth: '820px',
  width: '100%',
- background: '#081e2e',
- color: '#f8fafc',
+ background: '#241610',
+ color: '#FBF3E9',
  border: '1.5px solid rgba(251, 191, 36, 0.5)',
  borderRadius: '18px',
  padding: '20px',
@@ -466,7 +466,7 @@ export default function AmbassadorCertificateModal({ cert, onClose, onUpdateName
  }}
  onClick={(e) => e.stopPropagation()}
  >
- <div className="head"style={{ borderBottom: '1px solid rgba(148,163,184,0.2)', paddingBottom: '10px'}}>
+ <div className="head"style={{ borderBottom: '1px solid rgba(169, 138, 109, 0.2)', paddingBottom: '10px'}}>
  <div>
  <h3 style={{ margin: 0, color: '#fde047', fontSize: '1.15rem'}}>
  {''}
@@ -479,7 +479,7 @@ export default function AmbassadorCertificateModal({ cert, onClose, onUpdateName
  'Botschafter-Zertifikat für Antibiotika-Bewusstsein'
  )}
  </h3>
- <span style={{ fontSize: '0.78rem', color: '#94a3b8'}}>
+ <span style={{ fontSize: '0.78rem', color: '#A98A6D'}}>
  {''}
  {tr(
  lang,
@@ -506,8 +506,8 @@ export default function AmbassadorCertificateModal({ cert, onClose, onUpdateName
  </div>
 
  {/* Name Customization Input */}
- <div style={{ display: 'flex', gap: '10px', alignItems: 'center', flexWrap: 'wrap', background: 'rgba(15, 39, 56, 0.85)', padding: '10px 14px', borderRadius: '12px', border: '1px solid rgba(56, 189, 248, 0.25)'}}>
- <label htmlFor="cert-recipient-name"style={{ fontSize: '0.85rem', fontWeight: 700, color: '#7dd3fc', whiteSpace: 'nowrap'}}>
+ <div style={{ display: 'flex', gap: '10px', alignItems: 'center', flexWrap: 'wrap', background: 'rgba(58, 33, 19, 0.85)', padding: '10px 14px', borderRadius: '12px', border: '1px solid rgba(184, 74, 38, 0.25)'}}>
+ <label htmlFor="cert-recipient-name"style={{ fontSize: '0.85rem', fontWeight: 700, color: '#F0A173', whiteSpace: 'nowrap'}}>
  {tr(lang, 'الاسم المطبوع على الشهادة:', 'Name on Certificate:', 'Nom sur le certificat :', 'Nombre en el certificado:', 'Name auf dem Zertifikat:')}
  </label>
  <input
@@ -522,9 +522,9 @@ export default function AmbassadorCertificateModal({ cert, onClose, onUpdateName
  placeholder={tr(lang, 'اكتب اسمك الثلاثي هنا...', 'Enter your full name...', 'Votre nom complet...', 'Escribe tu nombre completo...', 'Ihren vollständigen Namen eingeben...')}
  style={{
  flex: '1 1 220px',
- background: '#041018',
+ background: '#1D120C',
  color: '#ffffff',
- border: '1px solid #38bdf8',
+ border: '1px solid #B84A26',
  borderRadius: '8px',
  padding: '8px 12px',
  }}
@@ -532,7 +532,7 @@ export default function AmbassadorCertificateModal({ cert, onClose, onUpdateName
  </div>
 
  {/* Live High-Resolution Canvas Preview */}
- <div style={{ width: '100%', borderRadius: '12px', overflow: 'hidden', border: '2px solid rgba(251, 191, 36, 0.45)', background: '#041018'}}>
+ <div style={{ width: '100%', borderRadius: '12px', overflow: 'hidden', border: '2px solid rgba(251, 191, 36, 0.45)', background: '#1D120C'}}>
  <canvas
  ref={canvasRef}
  style={{ width: '100%', height: 'auto', display: 'block'}}
@@ -541,7 +541,7 @@ export default function AmbassadorCertificateModal({ cert, onClose, onUpdateName
 
  {/* Action Buttons */}
  <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', gap: '10px', flexWrap: 'wrap'}}>
- <span style={{ fontSize: '0.76rem', color: '#94a3b8', fontFamily: 'monospace'}}>
+ <span style={{ fontSize: '0.76rem', color: '#A98A6D', fontFamily: 'monospace'}}>
  Serial: {cert.certNumber}
  </span>
  <div style={{ display: 'flex', gap: '10px', flexWrap: 'wrap'}}>
@@ -550,7 +550,7 @@ export default function AmbassadorCertificateModal({ cert, onClose, onUpdateName
  onClick={handleDownloadPng}
  disabled={downloading}
  className="btn"
- style={{ background: '#f59e0b', borderColor: '#f59e0b', color: '#041018', fontWeight: 800 }}
+ style={{ background: '#f59e0b', borderColor: '#f59e0b', color: '#1D120C', fontWeight: 800 }}
  >
  {tr(lang, 'تحميل الشهادة كصورة (HD PNG)', 'Download Certificate (HD PNG)', 'Télécharger (PNG HD)', 'Descargar Certificado (PNG HD)', 'Zertifikat herunterladen (HD PNG)')}
  </button>
@@ -558,7 +558,7 @@ export default function AmbassadorCertificateModal({ cert, onClose, onUpdateName
  type="button"
  onClick={handleShare}
  className="btn"
- style={{ background: '#0a6b4e', borderColor: '#0a6b4e', color: '#ffffff'}}
+ style={{ background: '#5C3420', borderColor: '#5C3420', color: '#ffffff'}}
  >
  {tr(lang, 'مشاركة الشهادة', 'Share Certificate', 'Partager', 'Compartir', 'Zertifikat teilen')}
  </button>

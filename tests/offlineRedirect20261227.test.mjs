@@ -31,7 +31,7 @@ test('retry tries the shell, never reloads the wall', () => {
 });
 
 test('SW v78 precaches the updated offline page', () => {
-  assert.ok(sw.includes('static-v78') && sw.includes('shell-v78'));
+  assert.ok(sw.includes('static-v79') && sw.includes('shell-v79'));
   assert.match(sw, /'\.\/offline'/);
 });
 

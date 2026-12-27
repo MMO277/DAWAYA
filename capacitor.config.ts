@@ -52,19 +52,19 @@ const config: CapacitorConfig = {
   plugins: {
     LocalNotifications: {
       smallIcon: 'ic_launcher',
-      iconColor: '#00BFD0',
+      iconColor: '#A63D21',
     },
     SplashScreen: {
       launchShowDuration: 1800,
       launchAutoHide: true,
-      backgroundColor: '#101E36',
+      backgroundColor: '#3A2113',
       androidSplashResourceName: 'splash',
       androidScaleType: 'CENTER_CROP',
       showSpinner: false,
     },
     StatusBar: {
       style: 'DARK',
-      backgroundColor: '#101E36',
+      backgroundColor: '#3A2113',
     },
   },
 };

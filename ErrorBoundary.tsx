@@ -111,7 +111,7 @@ export class DawayaErrorBoundary extends Component<ErrorBoundaryProps, ErrorBoun
       return (
         <main className="wrap narrow"dir="rtl"style={{ paddingBlock: '28px', textAlign: 'center'}}>
           <div className="card stack"style={{ alignItems: 'center', gap: '10px', padding: '20px'}}>
-            <strong style={{ color: '#0D1F38'}}>تعذّر تحميل هذا القسم</strong>
+            <strong style={{ color: '#3A2113'}}>تعذّر تحميل هذا القسم</strong>
             {this.state.lastErrorText && this.state.showDebug ? (
               <code
                 dir="ltr"
@@ -122,7 +122,7 @@ export class DawayaErrorBoundary extends Component<ErrorBoundaryProps, ErrorBoun
                   fontFamily: 'ui-monospace, SFMono-Regular, Menlo, monospace',
                   fontSize: '11px',
                   lineHeight: 1.5,
-                  color: '#5A6B80',
+                  color: '#7A5C44',
                   textAlign: 'left',
                   opacity: 0.85,
                 }}

@@ -132,11 +132,11 @@ export default function UpdateBanner() {
  insetInline: 12,
  bottom: 'calc(76px + env(safe-area-inset-bottom, 0px))',
  zIndex: 9999,
- background: 'linear-gradient(135deg, #0D1F38 0%, #162B4D 100%)',
+ background: 'linear-gradient(135deg, #3A2113 0%, #3A2113 100%)',
  color: '#fff',
  borderRadius: 16,
  padding: '12px 14px',
- border: '1.5px solid rgba(0, 191, 208, 0.5)',
+ border: '1.5px solid rgba(166, 61, 33, 0.5)',
  boxShadow: '0 10px 30px rgba(0,0,0,.45)',
  display: 'flex',
  gap: 10,
@@ -158,7 +158,7 @@ export default function UpdateBanner() {
  type="button"
  onClick={download}
  style={{
- background: '#138866',
+ background: '#84301A',
  color: '#FFFFFF',
  border: '1px solid #CFD29D',
  borderRadius: 10,
@@ -184,7 +184,7 @@ export default function UpdateBanner() {
  style={{
  background: 'rgba(255,255,255,0.14)',
  color: '#CFD29D',
- border: '1px solid rgba(154,232,232,0.4)',
+ border: '1px solid rgba(240, 161, 115, 0.4)',
  borderRadius: 10,
  padding: '7px 11px',
  fontWeight: 800,

@@ -436,7 +436,7 @@ export default function VoiceDoctorCallModal({ isOpen, onClose }: VoiceDoctorCal
  position: 'fixed',
  inset: 0,
  zIndex: 99999,
- background: 'linear-gradient(180deg, #07111e 0%, #0d2238 45%, #051d18 100%)',
+ background: 'linear-gradient(180deg, #241610 0%, #3A2113 45%, #1D120C 100%)',
  color: '#ffffff',
  display: 'flex',
  flexDirection: 'column',
@@ -469,14 +469,14 @@ export default function VoiceDoctorCallModal({ isOpen, onClose }: VoiceDoctorCal
  borderRadius: '50%',
  background:
  callState === 'listening'
- ? '#10b981'
+ ? '#84301A'
  : callState === 'speaking'
- ? '#38bdf8'
+ ? '#B84A26'
  : callState === 'thinking'
  ? '#facc15'
  : '#f59e0b',
  display: 'inline-block',
- boxShadow: callState === 'listening'? '0 0 10px #10b981': undefined,
+ boxShadow: callState === 'listening'? '0 0 10px #84301A': undefined,
  }}
  />
  <span>{callState === 'connecting'? (isAr ? 'جارٍ الاتصال بالدكتور...': 'Connecting...') : formatSeconds(callDuration)}</span>
@@ -507,12 +507,12 @@ export default function VoiceDoctorCallModal({ isOpen, onClose }: VoiceDoctorCal
  borderRadius: '50%',
  background:
  callState === 'listening'
- ? '#10b981'
+ ? '#84301A'
  : callState === 'speaking'
- ? '#38bdf8'
+ ? '#B84A26'
  : callState === 'thinking'
  ? '#f59e0b'
- : '#64748b',
+ : '#7A5C44',
  opacity: 0.25,
  transform: `scale(${audioWaveLevel * 1.3})`,
  transition: 'transform 0.12s ease-out',
@@ -525,12 +525,12 @@ export default function VoiceDoctorCallModal({ isOpen, onClose }: VoiceDoctorCal
  borderRadius: '50%',
  background:
  callState === 'listening'
- ? '#059669'
+ ? '#84301A'
  : callState === 'speaking'
- ? '#0284c7'
+ ? '#84301A'
  : callState === 'thinking'
  ? '#d97706'
- : '#475569',
+ : '#6B4E36',
  opacity: 0.35,
  transform: `scale(${audioWaveLevel * 1.12})`,
  transition: 'transform 0.12s ease-out',
@@ -544,7 +544,7 @@ export default function VoiceDoctorCallModal({ isOpen, onClose }: VoiceDoctorCal
  width: '110px',
  height: '110px',
  borderRadius: '50%',
- background: 'linear-gradient(135deg, #0D1F38 0%, #138866 100%)',
+ background: 'linear-gradient(135deg, #3A2113 0%, #84301A 100%)',
  border: '3.5px solid #CFD29D',
  boxShadow: '0 10px 25px rgba(0,0,0,0.6)',
  display: 'flex',
@@ -563,7 +563,7 @@ export default function VoiceDoctorCallModal({ isOpen, onClose }: VoiceDoctorCal
  </h2>
 
  {profile.occupation && (
- <div style={{ fontSize: '0.84rem', color: '#93c5fd', fontWeight: 700, marginBottom: '6px'}}>
+ <div style={{ fontSize: '0.84rem', color: '#F0A173', fontWeight: 700, marginBottom: '6px'}}>
  {isAr ? `بيراعي متطلبات مهنتك: (${profile.occupation})`: `Customized for: (${profile.occupation})`}
  </div>
  )}
@@ -575,12 +575,12 @@ export default function VoiceDoctorCallModal({ isOpen, onClose }: VoiceDoctorCal
  fontWeight: 800,
  color:
  callState === 'listening'
- ? '#34d399'
+ ? '#B84A26'
  : callState === 'thinking'
  ? '#fde047'
  : callState === 'speaking'
- ? '#38bdf8'
- : '#94a3b8',
+ ? '#B84A26'
+ : '#A98A6D',
  marginBottom: '14px',
  }}
  >
@@ -616,10 +616,10 @@ export default function VoiceDoctorCallModal({ isOpen, onClose }: VoiceDoctorCal
  border: '2px solid rgba(255,255,255,0.3)',
  background:
  callState === 'listening'
- ? 'linear-gradient(135deg, #059669 0%, #10b981 100%)'
+ ? 'linear-gradient(135deg, #84301A 0%, #84301A 100%)'
  : callState === 'speaking'
- ? 'linear-gradient(135deg, #0284c7 0%, #38bdf8 100%)'
- : 'linear-gradient(135deg, #0d9488 0%, #14b8a6 100%)',
+ ? 'linear-gradient(135deg, #84301A 0%, #B84A26 100%)'
+ : 'linear-gradient(135deg, #84301A 0%, #A63D21 100%)',
  color: '#ffffff',
  fontWeight: 800,
  fontSize: '1rem',
@@ -629,7 +629,7 @@ export default function VoiceDoctorCallModal({ isOpen, onClose }: VoiceDoctorCal
  gap: '10px',
  boxShadow:
  callState === 'listening'
- ? '0 0 20px rgba(16, 185, 129, 0.7)'
+ ? '0 0 20px rgba(132, 48, 26, 0.7)'
  : '0 6px 18px rgba(0,0,0,0.35)',
  transform: callState === 'listening'? 'scale(1.03)': 'scale(1)',
  transition: 'all 0.15s ease',
@@ -672,7 +672,7 @@ export default function VoiceDoctorCallModal({ isOpen, onClose }: VoiceDoctorCal
  style={{
  width: '4px',
  borderRadius: '3px',
- background: callState === 'listening'? '#34d399': '#38bdf8',
+ background: callState === 'listening'? '#B84A26': '#B84A26',
  height: `${Math.max(6, Math.min(22, 14 * audioWaveLevel * multiplier))}px`,
  transition: 'height 0.1s ease',
  }}
@@ -706,7 +706,7 @@ export default function VoiceDoctorCallModal({ isOpen, onClose }: VoiceDoctorCal
  color: '#86efac',
  fontWeight: 800,
  marginBottom: '8px',
- background: 'rgba(16, 185, 129, 0.15)',
+ background: 'rgba(132, 48, 26, 0.15)',
  padding: '6px 12px',
  borderRadius: '10px',
  }}
@@ -725,7 +725,7 @@ export default function VoiceDoctorCallModal({ isOpen, onClose }: VoiceDoctorCal
  style={{
  fontSize: '0.95rem',
  lineHeight: 1.65,
- color: '#f8fafc',
+ color: '#FBF3E9',
  fontWeight: 700,
  whiteSpace: 'pre-line',
  textAlign: isAr ? 'right': 'left',
@@ -766,19 +766,19 @@ export default function VoiceDoctorCallModal({ isOpen, onClose }: VoiceDoctorCal
  style={{
  background:
  idx === 0
- ? 'linear-gradient(135deg, #059669 0%, #10b981 100%)'
+ ? 'linear-gradient(135deg, #84301A 0%, #84301A 100%)'
  : 'rgba(255,255,255,0.14)',
  color: '#ffffff',
  border:
  idx === 0
- ? '1px solid #34d399'
+ ? '1px solid #B84A26'
  : '1px solid rgba(255,255,255,0.28)',
  borderRadius: '12px',
  padding: '8px 14px',
  fontSize: '0.84rem',
  fontWeight: 800,
  cursor: 'pointer',
- boxShadow: idx === 0 ? '0 4px 12px rgba(16, 185, 129, 0.35)': 'none',
+ boxShadow: idx === 0 ? '0 4px 12px rgba(132, 48, 26, 0.35)': 'none',
  }}
  >
  {isAr ? lnk.label.ar : lnk.label.en} 
@@ -801,7 +801,7 @@ export default function VoiceDoctorCallModal({ isOpen, onClose }: VoiceDoctorCal
  textAlign: isAr ? 'right': 'left',
  }}
  >
- <div style={{ fontSize: '0.78rem', color: '#93c5fd', fontWeight: 800 }}>
+ <div style={{ fontSize: '0.78rem', color: '#F0A173', fontWeight: 800 }}>
  {isAr ? 'حدد وصف الوجع بدقة أكتر:': 'Refine your symptom:'}
  </div>
  <div style={{ display: 'flex', flexDirection: 'column', gap: '6px'}}>
@@ -811,9 +811,9 @@ export default function VoiceDoctorCallModal({ isOpen, onClose }: VoiceDoctorCal
  type="button"
  onClick={() => handlePatientSpeech(isAr ? fp.queryAr : fp.queryEn)}
  style={{
- background: 'rgba(14, 165, 233, 0.16)',
- color: '#e0f2fe',
- border: '1px solid rgba(56, 189, 248, 0.35)',
+ background: 'rgba(166, 61, 33, 0.16)',
+ color: '#F9E4D8',
+ border: '1px solid rgba(184, 74, 38, 0.35)',
  borderRadius: '10px',
  padding: '7px 11px',
  fontSize: '0.8rem',
@@ -918,7 +918,7 @@ export default function VoiceDoctorCallModal({ isOpen, onClose }: VoiceDoctorCal
  whiteSpace: 'nowrap',
  background: 'rgba(255,255,255,0.1)',
  border: '1px solid rgba(255,255,255,0.2)',
- color: '#e2e8f0',
+ color: '#F9E4D8',
  padding: '6px 12px',
  borderRadius: '20px',
  fontSize: '0.8rem',
@@ -967,7 +967,7 @@ export default function VoiceDoctorCallModal({ isOpen, onClose }: VoiceDoctorCal
  padding: '10px 18px',
  borderRadius: '25px',
  border: 'none',
- background: manualText.trim() ? '#10b981': 'rgba(255,255,255,0.2)',
+ background: manualText.trim() ? '#84301A': 'rgba(255,255,255,0.2)',
  color: '#ffffff',
  fontWeight: 800,
  fontSize: '0.9rem',

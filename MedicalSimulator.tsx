@@ -1140,7 +1140,7 @@ function MedicalSimulatorGame({ uid, initial, remote, localOffer }: SimulatorGam
 
  {drawerTab === 'campaign10'? (
  <>
- <p className="small muted"style={{ margin: 0, color: '#94a3b8'}}>
+ <p className="small muted"style={{ margin: 0, color: '#A98A6D'}}>
  {isAr
  ? `يُفتح المستوى ١ تلقائياً، ويتم فتح كل مستوى تالٍ تدريجياً فور إتمام المستوى الذي يسبقه. ${
  uid
@@ -1194,7 +1194,7 @@ function MedicalSimulatorGame({ uid, initial, remote, localOffer }: SimulatorGam
  </>
  ) : (
  <>
- <p className="small muted"style={{ margin: 0, color: '#94a3b8'}}>
+ <p className="small muted"style={{ margin: 0, color: '#A98A6D'}}>
  {isAr
  ? 'السيناريوهات التدريبية الخمسة الأصلية متاحة دائماً للعب والمراجعة في أي وقت:'
  : 'All 5 original clinical scenarios remain permanently unlocked for open practice:'}
@@ -1796,7 +1796,7 @@ function MedicalSimulatorGame({ uid, initial, remote, localOffer }: SimulatorGam
  <button
  type="button"
  className="btn"
- style={{ background: '#0284c7', borderColor: '#0284c7'}}
+ style={{ background: '#84301A', borderColor: '#84301A'}}
  onClick={() => startScenario(nextExp.id, true)}
  >
  {''}

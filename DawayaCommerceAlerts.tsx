@@ -46,13 +46,13 @@ export default function DawayaCommerceAlerts() {
       {open && (
         <div
           style={{
-            background: '#0D1F38',
-            color: '#F8FAFC',
-            border: '1px solid #1E293B',
+            background: '#3A2113',
+            color: '#FBF3E9',
+            border: '1px solid #3A2113',
             borderRadius: '14px',
             padding: '12px',
             marginBottom: '8px',
-            boxShadow: '0 12px 30px rgba(15, 23, 42, 0.35)',
+            boxShadow: '0 12px 30px rgba(36, 22, 16, 0.35)',
             display: 'grid',
             gap: '8px',
           }}
@@ -65,16 +65,16 @@ export default function DawayaCommerceAlerts() {
                 clearCommerceAlerts();
                 setOpen(false);
               }}
-              style={{ background: 'rgba(248,250,252,0.12)', color: '#F8FAFC', border: 'none', borderRadius: '8px', padding: '4px 8px', fontSize: '0.7rem', fontWeight: 800, cursor: 'pointer'}}
+              style={{ background: 'rgba(251, 243, 233, 0.12)', color: '#FBF3E9', border: 'none', borderRadius: '8px', padding: '4px 8px', fontSize: '0.7rem', fontWeight: 800, cursor: 'pointer'}}
             >
               مسح
             </button>
           </div>
           <div style={{ display: 'grid', gap: '6px', maxHeight: '260px', overflowY: 'auto'}}>
             {alerts.map((a) => (
-              <div key={a.id} style={{ background: a.read ? 'rgba(148,163,184,0.12)': 'rgba(16,185,129,0.16)', borderRadius: '10px', padding: '8px 10px'}}>
-                <div style={{ fontSize: '0.78rem', fontWeight: 900, color: '#34D399'}}>{a.title}</div>
-                <div style={{ fontSize: '0.74rem', color: '#CBD5E1', marginTop: '2px'}}>{a.body}</div>
+              <div key={a.id} style={{ background: a.read ? 'rgba(169, 138, 109, 0.12)': 'rgba(132, 48, 26, 0.16)', borderRadius: '10px', padding: '8px 10px'}}>
+                <div style={{ fontSize: '0.78rem', fontWeight: 900, color: '#B84A26'}}>{a.title}</div>
+                <div style={{ fontSize: '0.74rem', color: '#F3C6A5', marginTop: '2px'}}>{a.body}</div>
               </div>
             ))}
           </div>
@@ -82,13 +82,13 @@ export default function DawayaCommerceAlerts() {
             <button
               type="button"
               onClick={() => void enableNotifications()}
-              style={{ background: '#138866', color: '#FFFFFF', border: 'none', borderRadius: '10px', padding: '8px', fontSize: '0.76rem', fontWeight: 900, cursor: 'pointer'}}
+              style={{ background: '#84301A', color: '#FFFFFF', border: 'none', borderRadius: '10px', padding: '8px', fontSize: '0.76rem', fontWeight: 900, cursor: 'pointer'}}
             >
               فعّل تنبيهات المتصفح كمان
             </button>
           )}
           {permission === 'denied'&& (
-            <div style={{ fontSize: '0.7rem', color: '#94A3B8', fontWeight: 700 }}>
+            <div style={{ fontSize: '0.7rem', color: '#A98A6D', fontWeight: 700 }}>
               المتصفح رافض التنبيهات — هتشوف التنبيهات جوه الموقع بس.
             </div>
           )}
@@ -105,15 +105,15 @@ export default function DawayaCommerceAlerts() {
           display: 'inline-flex',
           alignItems: 'center',
           gap: '8px',
-          background: '#0D1F38',
+          background: '#3A2113',
           color: '#FFFFFF',
-          border: '1px solid #1E293B',
+          border: '1px solid #3A2113',
           borderRadius: '999px',
           padding: '10px 14px',
           fontWeight: 900,
           fontSize: '0.8rem',
           cursor: 'pointer',
-          boxShadow: '0 10px 24px rgba(15, 23, 42, 0.28)',
+          boxShadow: '0 10px 24px rgba(36, 22, 16, 0.28)',
         }}
       >
         <span style={{ fontSize: '1rem'}}><Icon name="bell"size={18} /></span>

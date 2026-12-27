@@ -30,7 +30,7 @@ type Editorial = {
 
 const card: React.CSSProperties = {
   background: '#fff',
-  border: '1px solid var(--line, #e2e8f0)',
+  border: '1px solid var(--line, #F9E4D8)',
   borderRadius: '16px',
   padding: '14px 16px',
   marginBottom: '12px',
@@ -40,22 +40,22 @@ const h2: React.CSSProperties = {
   margin: '0 0 10px',
   fontSize: '1.08rem',
   fontWeight: 900,
-  color: 'var(--ink, #0D1F38)',
+  color: 'var(--ink, #3A2113)',
 };
 
 const th: React.CSSProperties = {
-  background: '#F1F5F9',
+  background: '#FBF3E9',
   padding: '8px 10px',
   fontSize: '0.82rem',
   fontWeight: 800,
-  color: '#0B2535',
+  color: '#241610',
   textAlign: 'right',
-  borderBottom: '1px solid var(--line, #e2e8f0)',
+  borderBottom: '1px solid var(--line, #F9E4D8)',
 };
 
 const meta: React.CSSProperties = {
   fontSize: '0.74rem',
-  color: '#64748B',
+  color: '#7A5C44',
   marginTop: '3px',
   lineHeight: 1.5,
 };
@@ -63,9 +63,9 @@ const meta: React.CSSProperties = {
 const td: React.CSSProperties = {
   padding: '8px 10px',
   fontSize: '0.85rem',
-  color: '#1F2937',
+  color: '#3A2113',
   textAlign: 'right',
-  borderBottom: '1px solid #EEF2F6',
+  borderBottom: '1px solid #F9E4D8',
   verticalAlign: 'top',
 };
 
@@ -140,7 +140,7 @@ export default function BrandFamilyPanel({ config }: { config: BrandPageConfig }
       {editorial?.intro?.length ? (
         <div style={card}>
           {editorial.intro.map((paragraph) => (
-            <p key={paragraph} style={{ margin: '0 0 10px', lineHeight: 1.8, color: '#334155' }}>
+            <p key={paragraph} style={{ margin: '0 0 10px', lineHeight: 1.8, color: '#5C3420' }}>
               {paragraph}
             </p>
           ))}
@@ -164,7 +164,7 @@ export default function BrandFamilyPanel({ config }: { config: BrandPageConfig }
               </div>,
             ])}
           />
-          <p style={{ margin: '10px 0 0', fontSize: '0.85rem', color: '#475569' }}>
+          <p style={{ margin: '10px 0 0', fontSize: '0.85rem', color: '#6B4E36' }}>
             الأسعار كما سجلتها دوايا في التاريخ المذكور بجانب كل شكل، وقد تختلف في الصيدلية. حجوم
             العبوات مختلفة، فقارن العبوة بالعبوة.
           </p>
@@ -179,7 +179,7 @@ export default function BrandFamilyPanel({ config }: { config: BrandPageConfig }
             rows={editorial.strengthGuide.rows}
           />
           {editorial.strengthGuide.note ? (
-            <p style={{ margin: '10px 0 0', fontSize: '0.85rem', color: '#475569' }}>
+            <p style={{ margin: '10px 0 0', fontSize: '0.85rem', color: '#6B4E36' }}>
               {editorial.strengthGuide.note}
             </p>
           ) : null}
@@ -194,7 +194,7 @@ export default function BrandFamilyPanel({ config }: { config: BrandPageConfig }
             style={{
               margin: '10px 0 0',
               fontSize: '0.85rem',
-              color: '#475569',
+              color: '#6B4E36',
               background: '#FFFBEB',
               border: '1px solid #FDE68A',
               borderRadius: '12px',
@@ -210,7 +210,7 @@ export default function BrandFamilyPanel({ config }: { config: BrandPageConfig }
       {editorial?.warnings ? (
         <div style={card}>
           <h2 style={h2}>{editorial.warnings.heading}</h2>
-          <ul style={{ margin: 0, paddingInlineStart: '20px', lineHeight: 1.9, color: '#334155' }}>
+          <ul style={{ margin: 0, paddingInlineStart: '20px', lineHeight: 1.9, color: '#5C3420' }}>
             {editorial.warnings.items.map((item) => (
               <li key={item}>{item}</li>
             ))}
@@ -221,7 +221,7 @@ export default function BrandFamilyPanel({ config }: { config: BrandPageConfig }
       {editorial?.decongestant ? (
         <div style={card}>
           <h2 style={h2}>{editorial.decongestant.heading}</h2>
-          <p style={{ margin: '0 0 8px', lineHeight: 1.8, color: '#334155' }}>
+          <p style={{ margin: '0 0 8px', lineHeight: 1.8, color: '#5C3420' }}>
             {editorial.decongestant.body}
           </p>
           <Link to={`/medicine/${editorial.decongestant.linkId}`}>
@@ -233,7 +233,7 @@ export default function BrandFamilyPanel({ config }: { config: BrandPageConfig }
       {alternatives.length ? (
         <div style={card}>
           <h2 style={h2}>البدائل بنفس المادة الفعالة ({alternatives.length})</h2>
-          <p style={{ margin: '0 0 10px', fontSize: '0.85rem', color: '#475569', lineHeight: 1.7 }}>
+          <p style={{ margin: '0 0 10px', fontSize: '0.85rem', color: '#6B4E36', lineHeight: 1.7 }}>
             كل هؤلاء يحتوي على فيكسوفينادين، مرتبين من الأرخص. عدد الأقراص في العبوة يختلف من دواء
             لآخر، فالسعر وحده لا يكفي للمقارنة. الاختيار بينها للصيدلي أو الطبيب.
           </p>
@@ -259,8 +259,8 @@ export default function BrandFamilyPanel({ config }: { config: BrandPageConfig }
                 marginTop: '10px',
                 padding: '8px 14px',
                 borderRadius: '999px',
-                border: '1px solid var(--line, #e2e8f0)',
-                background: 'var(--tint, #f8fafc)',
+                border: '1px solid var(--line, #F9E4D8)',
+                background: 'var(--tint, #FBF3E9)',
                 fontWeight: 800,
                 cursor: 'pointer',
               }}
@@ -275,11 +275,11 @@ export default function BrandFamilyPanel({ config }: { config: BrandPageConfig }
         <div style={card}>
           <h2 style={h2}>{editorial.faq.heading}</h2>
           {editorial.faq.items.map((item) => (
-            <details key={item.q} style={{ borderBottom: '1px solid #EEF2F6', padding: '8px 0' }}>
-              <summary style={{ fontWeight: 800, cursor: 'pointer', color: '#0B2535' }}>
+            <details key={item.q} style={{ borderBottom: '1px solid #F9E4D8', padding: '8px 0' }}>
+              <summary style={{ fontWeight: 800, cursor: 'pointer', color: '#241610' }}>
                 {item.q}
               </summary>
-              <p style={{ margin: '8px 0 0', lineHeight: 1.8, color: '#334155' }}>{item.a}</p>
+              <p style={{ margin: '8px 0 0', lineHeight: 1.8, color: '#5C3420' }}>{item.a}</p>
             </details>
           ))}
         </div>
@@ -288,7 +288,7 @@ export default function BrandFamilyPanel({ config }: { config: BrandPageConfig }
       {editorial?.sources?.length ? (
         <div style={card}>
           <h2 style={h2}>المصادر</h2>
-          <ul style={{ margin: 0, paddingInlineStart: '20px', fontSize: '0.85rem', color: '#475569' }}>
+          <ul style={{ margin: 0, paddingInlineStart: '20px', fontSize: '0.85rem', color: '#6B4E36' }}>
             {editorial.sources.map((source) => (
               <li key={source.url} style={{ marginBottom: '6px' }}>
                 <a href={source.url} target="_blank" rel="nofollow noopener noreferrer">

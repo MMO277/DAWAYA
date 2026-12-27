@@ -76,9 +76,9 @@ const dateLabel = (value: number) => value
   : 'لا يوجد طلب بعد';
 
 function statusTone(status: string): { bg: string; color: string } {
-  if (status === 'active' || status === 'approved') return { bg: '#dff5ea', color: '#07583f' };
+  if (status === 'active' || status === 'approved') return { bg: '#dff5ea', color: '#3A2113' };
   if (status === 'suspended' || status === 'rejected') return { bg: '#ffe3e0', color: '#9b241b' };
-  if (status === 'archived' || status === 'trial_ended' || status === 'expired') return { bg: '#eceff1', color: '#52616b' };
+  if (status === 'archived' || status === 'trial_ended' || status === 'expired') return { bg: '#F6E8D8', color: '#6B4E36' };
   return { bg: '#fff0c2', color: '#6b4e00' };
 }
 
@@ -186,7 +186,7 @@ export default function AdminPharmacyFollowup() {
 
   return (
     <section dir="rtl" className="stack" style={{ gap: '16px' }}>
-      <div className="card" style={{ padding: '20px', borderTop: '4px solid #0a7a55' }}>
+      <div className="card" style={{ padding: '20px', borderTop: '4px solid #5C3420' }}>
         <div style={{ display: 'flex', justifyContent: 'space-between', gap: '12px', flexWrap: 'wrap', alignItems: 'center' }}>
           <div>
             <h2 style={{ margin: '0 0 6px' }}>إدارة ومتابعة الصيدليات</h2>
@@ -216,7 +216,7 @@ export default function AdminPharmacyFollowup() {
           [`إيراد مؤكد لطلبات آخر ${days} يوم واتسلمت`, summary ? money(summary.totals.revenueEgp) : '—'],
         ].map(([label, value]) => (
           <div key={label} className="card" style={{ padding: '16px' }}>
-            <strong style={{ display: 'block', fontSize: '1.45rem', color: '#07583f' }}>{value}</strong>
+            <strong style={{ display: 'block', fontSize: '1.45rem', color: '#3A2113' }}>{value}</strong>
             <span className="small muted">{label}</span>
           </div>
         ))}
@@ -254,7 +254,7 @@ export default function AdminPharmacyFollowup() {
               const tone = statusTone(p.partnershipStatus);
               const isSelected = selected?.pharmacyId === p.pharmacyId;
               return (
-                <article key={p.pharmacyId} className="card" style={{ padding: '16px', border: isSelected ? '2px solid #0a7a55' : undefined }}>
+                <article key={p.pharmacyId} className="card" style={{ padding: '16px', border: isSelected ? '2px solid #5C3420' : undefined }}>
                   <div style={{ display: 'flex', justifyContent: 'space-between', gap: '10px', alignItems: 'flex-start' }}>
                     <div>
                       <h3 style={{ margin: '0 0 4px' }}>{p.name || 'صيدلية بدون اسم'}</h3>
@@ -298,7 +298,7 @@ export default function AdminPharmacyFollowup() {
                   ['مرتجع / فشل توصيل', selected.metrics.returnedOrders + selected.metrics.failedDeliveryOrders],
                 ].map(([label, value]) => (
                   <div key={label} style={{ background: 'var(--tint)', borderRadius: '12px', padding: '12px' }}>
-                    <strong style={{ display: 'block', color: '#07583f' }}>{value}</strong>
+                    <strong style={{ display: 'block', color: '#3A2113' }}>{value}</strong>
                     <span className="small muted">{label}</span>
                   </div>
                 ))}
@@ -364,7 +364,7 @@ export default function AdminPharmacyFollowup() {
         </div>
       )}
 
-      <p className="small" style={{ background: '#eaf4ef', borderRight: '5px solid #0a7a55', padding: '14px', borderRadius: '12px', margin: 0 }}>
+      <p className="small" style={{ background: '#F9E4D8', borderRight: '5px solid #5C3420', padding: '14px', borderRadius: '12px', margin: 0 }}>
         <strong>حد الخصوصية:</strong> {summary?.revenueBasis ? `${summary.revenueBasis} ` : ''}{summary?.privacy || 'هنا تشوف عدد الطلبات وحالتها والإيراد المجمع بس. الشات والروشتة واسم المريض ورقمه وعنوانه وأصناف الطلب مش ظاهرة للإدارة.'}
       </p>
     </section>

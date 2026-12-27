@@ -65,7 +65,7 @@ function SeverityBadge({ s, isAr }: { s: string; isAr: boolean }) {
  },
  mild: {
  bg: '#d1fae5',
- color: '#065f46',
+ color: '#3A2113',
  icon: 'ℹ',
  ar: 'خفيفة (حكة موضعية)',
  en: 'Mild Reaction',
@@ -218,11 +218,11 @@ function HealthView({
  {/* 1. هيدر البطاقة والبيانات الحيوية الأساسية */}
  <div
  style={{
- background: 'linear-gradient(135deg, #0b3c5d 0%, #1565a8 60%, #0ea5e9 100%)',
+ background: 'linear-gradient(135deg, #3A2113 0%, #84301A 60%, #A63D21 100%)',
  borderRadius: 18,
  padding: '22px 18px',
  color: '#fff',
- boxShadow: '0 14px 34px rgba(11, 60, 93, 0.35)',
+ boxShadow: '0 14px 34px rgba(58, 33, 19, 0.35)',
  }}
  >
  <div style={{ display: 'flex', flexDirection: 'column', alignItems: 'center', textAlign: 'center'}}>
@@ -337,10 +337,10 @@ function HealthView({
  <div
  style={{
  marginTop: 10,
- background: 'rgba(16, 185, 129, 0.22)',
+ background: 'rgba(132, 48, 26, 0.22)',
  borderRadius: 12,
  padding: '10px 14px',
- border: '1px solid rgba(16, 185, 129, 0.5)',
+ border: '1px solid rgba(132, 48, 26, 0.5)',
  display: 'flex',
  alignItems: 'center',
  gap: 10,
@@ -381,10 +381,10 @@ function HealthView({
  <div
  style={{
  marginTop: 10,
- background: 'rgba(14, 165, 233, 0.22)',
+ background: 'rgba(166, 61, 33, 0.22)',
  borderRadius: 12,
  padding: '10px 14px',
- border: '1px solid rgba(125, 211, 252, 0.5)',
+ border: '1px solid rgba(240, 161, 115, 0.5)',
  display: 'flex',
  alignItems: 'center',
  gap: 10,
@@ -410,7 +410,7 @@ function HealthView({
  <div
  style={{
  marginTop: 10,
- background: 'rgba(15, 23, 42, 0.38)',
+ background: 'rgba(36, 22, 16, 0.38)',
  borderRadius: 12,
  padding: '10px 14px',
  display: 'flex',
@@ -429,7 +429,7 @@ function HealthView({
  <a
  href={`tel:${profile.emergencyContact.trim()}`}
  style={{
- background: '#10b981',
+ background: '#84301A',
  color: '#fff',
  textDecoration: 'none',
  padding: '5px 12px',
@@ -486,7 +486,7 @@ function HealthView({
  style={{
  fontWeight: 900,
  fontSize: '1.02rem',
- color: profile.allergies.length > 0 ? '#991b1b': '#065f46',
+ color: profile.allergies.length > 0 ? '#991b1b': '#3A2113',
  marginBottom: 10,
  display: 'flex',
  alignItems: 'center',
@@ -503,7 +503,7 @@ function HealthView({
  </div>
 
  {profile.allergies.length === 0 ? (
- <p className="small"style={{ margin: 0, color: '#047857', fontWeight: 600 }}>
+ <p className="small"style={{ margin: 0, color: '#5C3420', fontWeight: 600 }}>
  {isAr
  ? 'لا توجد حساسية دوائية مسجلة في ملف المريض حتى الآن (يُنصح دائماً بسؤال المريض سريرياً وإجراء اختبار الحساسية قبل الحقن).'
  : 'No drug allergies currently recorded in the patient profile (always confirm clinically before parenteral administration).'}
@@ -573,7 +573,7 @@ function HealthView({
 
  {/* 3. الأمراض المزمنة ووظائف الأعضاء (الكلى / الكبد / الحمل) */}
  <div className="card"style={{ margin: 0 }}>
- <div style={{ fontWeight: 800, fontSize: '1rem', color: '#0b3c5d', marginBottom: 10 }}>
+ <div style={{ fontWeight: 800, fontSize: '1rem', color: '#3A2113', marginBottom: 10 }}>
  <Icon name="hospital"size={16} style={{ verticalAlign: "-0.15em", marginInlineEnd: 6 }} />{isAr ? 'الأمراض المزمنة والحالة الفسيولوجية (الكلى / الكبد)': 'Chronic Conditions & Organ Function'}
  </div>
 
@@ -613,13 +613,13 @@ function HealthView({
  gridTemplateColumns: 'repeat(auto-fit, minmax(200px, 1fr))',
  gap: 8,
  paddingTop: 10,
- borderTop: '1px solid #e2e8f0',
+ borderTop: '1px solid #F9E4D8',
  }}
  >
  <div
  style={{
- background: profile.renalStatus === 'impaired'? '#fef2f2': '#f8fafc',
- border: profile.renalStatus === 'impaired'? '1px solid #fca5a5': '1px solid #e2e8f0',
+ background: profile.renalStatus === 'impaired'? '#fef2f2': '#FBF3E9',
+ border: profile.renalStatus === 'impaired'? '1px solid #fca5a5': '1px solid #F9E4D8',
  borderRadius: 10,
  padding: '8px 12px',
  fontSize: '0.83rem',
@@ -629,8 +629,8 @@ function HealthView({
  </div>
  <div
  style={{
- background: profile.hepaticStatus === 'impaired'? '#fef2f2': '#f8fafc',
- border: profile.hepaticStatus === 'impaired'? '1px solid #fca5a5': '1px solid #e2e8f0',
+ background: profile.hepaticStatus === 'impaired'? '#fef2f2': '#FBF3E9',
+ border: profile.hepaticStatus === 'impaired'? '1px solid #fca5a5': '1px solid #F9E4D8',
  borderRadius: 10,
  padding: '8px 12px',
  fontSize: '0.83rem',
@@ -657,7 +657,7 @@ function HealthView({
 
  {/* 4. الأدوية الحالية وكورسات المضادات الحيوية النشطة */}
  <div className="card"style={{ margin: 0 }}>
- <div style={{ fontWeight: 800, fontSize: '1rem', color: '#0b3c5d', marginBottom: 10 }}>
+ <div style={{ fontWeight: 800, fontSize: '1rem', color: '#3A2113', marginBottom: 10 }}>
  <Icon name="pill"size={16} style={{ verticalAlign: "-0.15em", marginInlineEnd: 6 }} />{isAr ? 'الأدوية الحالية وكورسات المضادات الحيوية النشطة': 'Current Medications & Active Antibiotic Courses'}
  </div>
 
@@ -674,20 +674,20 @@ function HealthView({
  <div
  key={sch.id}
  style={{
- background: '#f0fdfa',
+ background: '#FBF3E9',
  borderRadius: 12,
  padding: '12px 14px',
- border: '1.5px solid #5eead4',
+ border: '1.5px solid #D97B4F',
  }}
  >
  <div style={{ display: 'flex', justifyContent: 'space-between', flexWrap: 'wrap', gap: 6 }}>
- <strong style={{ color: '#0f766e', fontSize: '0.96rem'}}>
+ <strong style={{ color: '#5C3420', fontSize: '0.96rem'}}>
  {sch.medicineName} ({sch.prescribedDose})
  </strong>
  <span
  style={{
- background: '#ccfbf1',
- color: '#115e59',
+ background: '#F9E4D8',
+ color: '#5C3420',
  padding: '2px 9px',
  borderRadius: 999,
  fontSize: '0.74rem',
@@ -702,7 +702,7 @@ function HealthView({
  {isAr ? `من ${sch.startDate} إلى ${sch.endDate}`: `${sch.startDate} to ${sch.endDate}`}
  </div>
  {sch.notes && (
- <div className="small"style={{ marginTop: 4, color: '#134e4a'}}>
+ <div className="small"style={{ marginTop: 4, color: '#3A2113'}}>
  {sch.notes}
  </div>
  )}
@@ -749,13 +749,13 @@ function HealthView({
  <div
  key={rx.id}
  style={{
- background: '#f8fafc',
+ background: '#FBF3E9',
  borderRadius: 10,
  padding: '10px 14px',
- border: '1px solid #cbd5e1',
+ border: '1px solid #F3C6A5',
  }}
  >
- <strong style={{ color: '#0f172a'}}>{rx.medicineName}</strong>
+ <strong style={{ color: '#241610'}}>{rx.medicineName}</strong>
  <div className="small muted"style={{ marginTop: 3 }}>
  {[rx.prescribedDose, formatFrequencyLabel(rx.frequency, isAr), rx.durationDays ? `${rx.durationDays} ${isAr ? 'أيام': 'days'}`: '']
  .filter(Boolean)
@@ -767,7 +767,7 @@ function HealthView({
  )}
 
  {pastMeds.length > 0 && (
- <div style={{ marginTop: 12, paddingTop: 10, borderTop: '1px dashed #cbd5e1'}}>
+ <div style={{ marginTop: 12, paddingTop: 10, borderTop: '1px dashed #F3C6A5'}}>
  <div className="small muted"style={{ fontWeight: 700, marginBottom: 6 }}>
  {isAr ? 'أدوية سابقة / متوقفة:': 'Past / Discontinued Medications:'}
  </div>
@@ -776,8 +776,8 @@ function HealthView({
  <span
  key={pm.id}
  style={{
- background: '#f1f5f9',
- color: '#475569',
+ background: '#FBF3E9',
+ color: '#6B4E36',
  borderRadius: 8,
  padding: '4px 10px',
  fontSize: '0.78rem',
@@ -794,7 +794,7 @@ function HealthView({
  {/* 5. التحاليل والتقارير الطبية المرفوعة */}
  {docs.length > 0 && (
  <div className="card"style={{ margin: 0 }}>
- <div style={{ fontWeight: 800, fontSize: '1rem', color: '#0b3c5d', marginBottom: 10 }}>
+ <div style={{ fontWeight: 800, fontSize: '1rem', color: '#3A2113', marginBottom: 10 }}>
  <Icon name="fileText"size={16} style={{ verticalAlign: "-0.15em", marginInlineEnd: 6 }} />{isAr ? 'التقارير والتحاليل والمستندات الطبية المرفقة': 'Attached Lab Reports & Medical Documents'}
  </div>
  <div style={{ display: 'flex', flexDirection: 'column', gap: 8 }}>
@@ -802,8 +802,8 @@ function HealthView({
  <div
  key={d.id}
  style={{
- background: '#f8fafc',
- border: '1px solid #e2e8f0',
+ background: '#FBF3E9',
+ border: '1px solid #F9E4D8',
  borderRadius: 10,
  padding: '10px 12px',
  display: 'flex',
@@ -815,11 +815,11 @@ function HealthView({
  <img
  src={d.previewDataUrl}
  alt={d.title}
- style={{ width: 54, height: 54, objectFit: 'cover', borderRadius: 8, border: '1px solid #cbd5e1'}}
+ style={{ width: 54, height: 54, objectFit: 'cover', borderRadius: 8, border: '1px solid #F3C6A5'}}
  />
  )}
  <div style={{ flex: 1 }}>
- <strong style={{ fontSize: '0.9rem', color: '#0f172a'}}>{d.title}</strong>
+ <strong style={{ fontSize: '0.9rem', color: '#241610'}}>{d.title}</strong>
  <p className="small muted"style={{ margin: '3px 0 0'}}>
  {d.extractedSummary}
  </p>
@@ -832,11 +832,11 @@ function HealthView({
 
  <div
  style={{
- background: '#f1f5f9',
+ background: '#FBF3E9',
  borderRadius: 10,
  padding: '10px 14px',
  fontSize: '0.76rem',
- color: '#475569',
+ color: '#6B4E36',
  textAlign: 'center',
  }}
  >
@@ -998,7 +998,7 @@ export default function PassportView() {
  {step === 'pin'&& (
  <div className="card center"style={{ padding: '40px 24px', maxWidth: 400, margin: '40px auto'}}>
  <div style={{ fontSize: '3rem', marginBottom: 12 }}></div>
- <h2 style={{ color: '#0b3c5d', marginBottom: 8 }}>
+ <h2 style={{ color: '#3A2113', marginBottom: 8 }}>
  {isAr ? 'البطاقة الصحية الذكية للمريض': 'Smart Patient Passport'}
  </h2>
  <p className="small muted"style={{ marginBottom: 20 }}>
@@ -1028,7 +1028,7 @@ export default function PassportView() {
  )}
  <button
  className="btn"
- style={{ background: '#101E36', borderColor: '#138866', color: '#fff', width: '100%'}}
+ style={{ background: '#3A2113', borderColor: '#84301A', color: '#fff', width: '100%'}}
  disabled={pinInput.length < 4}
  onClick={handleSubmit}
  >
@@ -1099,11 +1099,11 @@ export default function PassportView() {
  borderRadius: 12,
  padding: '10px 16px',
  marginBottom: 16,
- border: '1.5px solid #6ee7b7',
+ border: '1.5px solid #D97B4F',
  textAlign: 'center',
  }}
  >
- <span style={{ color: '#065f46', fontWeight: 800 }}>
+ <span style={{ color: '#3A2113', fontWeight: 800 }}>
  <Icon name="circleCheck"size={15} style={{ verticalAlign: "-0.15em"}} /> {isAr ? 'تم التحقق من الـ PIN — سجل المريض الطبي المعتمد للطوارئ والعيادات': 'PIN Verified — Patient Clinical Passport'}
  </span>
  </div>

@@ -195,20 +195,20 @@ export function SubscriptionAndPlansPanel({
       className="card stack"
       dir={isAr ? 'rtl': 'ltr'}
       style={{
-        border: '1.5px solid #0F7659',
+        border: '1.5px solid #5C3420',
         borderRadius: '18px',
-        background: 'linear-gradient(135deg, rgba(240, 250, 247, 0.96) 0%, rgba(255, 255, 255, 0.98) 100%)',
+        background: 'linear-gradient(135deg, rgba(251, 243, 233, 0.96) 0%, rgba(255, 255, 255, 0.98) 100%)',
         gap: '14px',
       }}
     >
       <div className="row wrapRow"style={{ justifyContent: 'space-between', alignItems: 'center', gap: '10px'}}>
         <div>
-          <span className="badge"style={{ background: '#081B26', color: '#CFD29D', fontWeight: 800 }}>
+          <span className="badge"style={{ background: '#241610', color: '#CFD29D', fontWeight: 800 }}>
             {audience === 'pharmacy'
               ? isAr ? 'باقات الصيدليات الشريكة': 'Partner Pharmacy Plans'
               : isAr ? 'باقات دوايا بلس والعائلة': 'DAWAYA Plus & Family Plans'}
           </span>
-          <h2 style={{ margin: '6px 0 2px', fontSize: '1.15rem', color: '#081B26'}}>
+          <h2 style={{ margin: '6px 0 2px', fontSize: '1.15rem', color: '#241610'}}>
             {audience === 'pharmacy'
               ? isAr ? 'خطط الظهور المميز للصيدليات (شهري / سنوي)': 'Pharmacy Visibility Plans'
               : isAr ? 'اشترك في الرعاية العائلية والذكاء المتقدم': 'Unlock Family Care & Unlimited AI'}
@@ -219,10 +219,10 @@ export function SubscriptionAndPlansPanel({
         <div
           className="row"
           style={{
-            background: '#E6F2EE',
+            background: '#F9E4D8',
             padding: '4px',
             borderRadius: '999px',
-            border: '1px solid #C5E2D8',
+            border: '1px solid #F3C6A5',
             gap: '4px',
           }}
         >
@@ -231,8 +231,8 @@ export function SubscriptionAndPlansPanel({
             className="btn small"
             style={{
               borderRadius: '999px',
-              background: billingCycle === 'monthly'? '#081B26': 'transparent',
-              color: billingCycle === 'monthly'? '#FFFFFF': '#0F172A',
+              background: billingCycle === 'monthly'? '#241610': 'transparent',
+              color: billingCycle === 'monthly'? '#FFFFFF': '#241610',
               border: 'none',
               padding: '6px 14px',
             }}
@@ -245,8 +245,8 @@ export function SubscriptionAndPlansPanel({
             className="btn small"
             style={{
               borderRadius: '999px',
-              background: billingCycle === 'annual'? '#0F7659': 'transparent',
-              color: billingCycle === 'annual'? '#FFFFFF': '#0F172A',
+              background: billingCycle === 'annual'? '#5C3420': 'transparent',
+              color: billingCycle === 'annual'? '#FFFFFF': '#241610',
               border: 'none',
               padding: '6px 14px',
             }}
@@ -263,7 +263,7 @@ export function SubscriptionAndPlansPanel({
           <button
             type="button"
             className="btn small"
-            style={{ background: '#081B26', color: '#CFD29D', borderColor: '#081B26'}}
+            style={{ background: '#241610', color: '#CFD29D', borderColor: '#241610'}}
             onClick={() => setShowAdminEditor((v) => !v)}
           >
             {showAdminEditor
@@ -277,7 +277,7 @@ export function SubscriptionAndPlansPanel({
       {isAdmin && showAdminEditor && (
         <div
           className="card stack"
-          style={{ background: '#071923', color: '#F8FAFC', border: '1.5px solid #CFD29D', gap: '12px'}}
+          style={{ background: '#241610', color: '#FBF3E9', border: '1.5px solid #CFD29D', gap: '12px'}}
         >
           <strong style={{ color: '#CFD29D', fontSize: '1rem'}}>
             {isAr ? 'لوحة التحكم في أسعار الباقات وأكواد الخصم': 'Admin Pricing & Promo Code Manager'}
@@ -299,7 +299,7 @@ export function SubscriptionAndPlansPanel({
                   <div style={{ fontWeight: 800, marginBottom: '8px', fontSize: '0.88rem'}}>{p.nameAr}</div>
                   <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '8px'}}>
                     <div>
-                      <label className="small"style={{ color: '#9FB4C4', display: 'block', marginBottom: '3px'}}>
+                      <label className="small"style={{ color: '#D97B4F', display: 'block', marginBottom: '3px'}}>
                         {isAr ? 'شهري (ج.م)': 'Monthly (EGP)'}
                       </label>
                       <input
@@ -311,7 +311,7 @@ export function SubscriptionAndPlansPanel({
                       />
                     </div>
                     <div>
-                      <label className="small"style={{ color: '#9FB4C4', display: 'block', marginBottom: '3px'}}>
+                      <label className="small"style={{ color: '#D97B4F', display: 'block', marginBottom: '3px'}}>
                         {isAr ? 'سنوي (ج.م)': 'Annual (EGP)'}
                       </label>
                       <input
@@ -329,7 +329,7 @@ export function SubscriptionAndPlansPanel({
 
           {/* Add Promo Code */}
           <div style={{ borderTop: '1px solid rgba(255,255,255,0.12)', paddingTop: '10px'}}>
-            <div style={{ fontWeight: 800, marginBottom: '8px', color: '#5EEAD4', fontSize: '0.9rem'}}>
+            <div style={{ fontWeight: 800, marginBottom: '8px', color: '#D97B4F', fontSize: '0.9rem'}}>
               {isAr ? 'إضافة كود خصم جديد:': 'Create Discount Code:'}
             </div>
             <div style={{ display: 'grid', gridTemplateColumns: '1.3fr 0.7fr 1fr auto', gap: '8px', alignItems: 'center'}}>
@@ -383,7 +383,7 @@ export function SubscriptionAndPlansPanel({
                 >
                   <div>
                     <strong style={{ color: '#CFD29D', fontFamily: 'monospace'}}>{pr.code}</strong>
-                    <span className="small"style={{ color: '#CBD5E1', marginInlineStart: '8px'}}>
+                    <span className="small"style={{ color: '#F3C6A5', marginInlineStart: '8px'}}>
                       {pr.discountPercent}% ({pr.appliesTo === 'all'? 'الكل': pr.appliesTo === 'user'? 'العائلة': 'الصيدليات'})
                     </span>
                   </div>
@@ -392,7 +392,7 @@ export function SubscriptionAndPlansPanel({
                       type="button"
                       className="btn small"
                       style={{
-                        background: pr.active ? '#0F7659': '#334155',
+                        background: pr.active ? '#5C3420': '#5C3420',
                         color: '#FFFFFF',
                         border: 'none',
                       }}
@@ -417,12 +417,12 @@ export function SubscriptionAndPlansPanel({
           <button
             type="button"
             className="btn"
-            style={{ background: '#CFD29D', color: '#071923', borderColor: '#CFD29D', fontWeight: 800 }}
+            style={{ background: '#CFD29D', color: '#241610', borderColor: '#CFD29D', fontWeight: 800 }}
             onClick={() => void handleAdminSaveAll()}
           >
             {isAr ? 'حفظ وتطبيق الأسعار والأكواد الآن': 'Save Pricing & Promos Live'}
           </button>
-          {adminSaveMsg && <div className="small"style={{ color: '#5EEAD4', fontWeight: 700 }}>{adminSaveMsg}</div>}
+          {adminSaveMsg && <div className="small"style={{ color: '#D97B4F', fontWeight: 700 }}>{adminSaveMsg}</div>}
         </div>
       )}
 
@@ -448,7 +448,7 @@ export function SubscriptionAndPlansPanel({
             >
               <div>
                 <div className="row wrapRow"style={{ justifyContent: 'space-between', alignItems: 'center', gap: '6px'}}>
-                  <strong style={{ color: '#081B26', fontSize: '1rem'}}>
+                  <strong style={{ color: '#241610', fontSize: '1rem'}}>
                     {isAr ? plan.nameAr : plan.nameEn}
                   </strong>
                   {plan.badgeAr && (
@@ -460,7 +460,7 @@ export function SubscriptionAndPlansPanel({
 
                 <div style={{ margin: '10px 0'}}>
                   {pricing.saved > 0 && (
-                    <span style={{ textDecoration: 'line-through', color: '#94A3B8', fontSize: '0.9rem', marginInlineEnd: '8px'}}>
+                    <span style={{ textDecoration: 'line-through', color: '#A98A6D', fontSize: '0.9rem', marginInlineEnd: '8px'}}>
                       {pricing.original} ج.م
                     </span>
                   )}
@@ -470,13 +470,13 @@ export function SubscriptionAndPlansPanel({
                       : `${pricing.final} ${isAr ? 'ج.م': 'EGP'} / ${billingCycle === 'annual'? (isAr ? 'سنوياً': 'yr') : (isAr ? 'شهرياً': 'mo')}`}
                   </span>
                   {billingCycle === 'annual'&& annualSavePct > 0 && (
-                    <div style={{ fontSize: '0.78rem', fontWeight: 800, color: '#0F7659', marginTop: '2px'}}>
+                    <div style={{ fontSize: '0.78rem', fontWeight: 800, color: '#5C3420', marginTop: '2px'}}>
                       {isAr ? `وفّر ${annualSavePct}% مع الاشتراك السنوي`: `Save ${annualSavePct}% annually`}
                     </div>
                   )}
                 </div>
 
-                <ul style={{ margin: 0, paddingInlineStart: '18px', fontSize: '0.84rem', lineHeight: 1.7, color: '#334155'}}>
+                <ul style={{ margin: 0, paddingInlineStart: '18px', fontSize: '0.84rem', lineHeight: 1.7, color: '#5C3420'}}>
                   {(isAr ? plan.featuresAr : plan.featuresEn).map((feat, idx) => (
                     <li key={idx}>{feat}</li>
                   ))}
@@ -496,7 +496,7 @@ export function SubscriptionAndPlansPanel({
                   {isAr ? 'اشترك الآن (فودافون كاش / InstaPay)': 'Subscribe Now'}
                 </button>
               ) : (
-                <span className="badge"style={{ background: '#ECFDF5', color: '#065F46', textAlign: 'center', padding: '8px', fontWeight: 800 }}>
+                <span className="badge"style={{ background: '#FBF3E9', color: '#3A2113', textAlign: 'center', padding: '8px', fontWeight: 800 }}>
                   {isAr ? 'مفعّلة لك حالياً مجاناً': 'Active Free Plan'}
                 </span>
               )}
@@ -518,7 +518,7 @@ export function SubscriptionAndPlansPanel({
           {isAr ? 'تطبيق الخصم': 'Apply Code'}
         </button>
         {promoFeedback && (
-          <span className="small"style={{ fontWeight: 700, color: appliedPromo ? '#0F7659': '#DC2626'}}>
+          <span className="small"style={{ fontWeight: 700, color: appliedPromo ? '#5C3420': '#DC2626'}}>
             {promoFeedback}
           </span>
         )}
@@ -547,8 +547,8 @@ export function SubscriptionAndPlansPanel({
               type="button"
               className="btn small"
               style={{
-                background: paymentMethod === 'vodafone_cash'? '#DC2626': '#F1F5F9',
-                color: paymentMethod === 'vodafone_cash'? '#FFFFFF': '#0F172A',
+                background: paymentMethod === 'vodafone_cash'? '#DC2626': '#FBF3E9',
+                color: paymentMethod === 'vodafone_cash'? '#FFFFFF': '#241610',
                 border: 'none',
               }}
               onClick={() => setPaymentMethod('vodafone_cash')}
@@ -559,8 +559,8 @@ export function SubscriptionAndPlansPanel({
               type="button"
               className="btn small"
               style={{
-                background: paymentMethod === 'instapay'? '#4F46E5': '#F1F5F9',
-                color: paymentMethod === 'instapay'? '#FFFFFF': '#0F172A',
+                background: paymentMethod === 'instapay'? '#B84A26': '#FBF3E9',
+                color: paymentMethod === 'instapay'? '#FFFFFF': '#241610',
                 border: 'none',
               }}
               onClick={() => setPaymentMethod('instapay')}
@@ -596,7 +596,7 @@ export function SubscriptionAndPlansPanel({
           </button>
 
           {doneMsg && (
-            <div className="small"style={{ color: '#065F46', fontWeight: 700 }}>
+            <div className="small"style={{ color: '#3A2113', fontWeight: 700 }}>
               {doneMsg}
             </div>
           )}

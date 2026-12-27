@@ -47,7 +47,7 @@ const SPOTLIGHT_STEPS: SpotlightStep[] = [
  targetPath: '/medicines',
  targetLabelAr: 'افتح موسوعة الأدوية',
  targetLabelEn: 'Open Medicines',
- accentColor: '#14b8a6',
+ accentColor: '#A63D21',
  },
  {
  selector: '[data-tour="hero-quick-tags"]',
@@ -65,7 +65,7 @@ const SPOTLIGHT_STEPS: SpotlightStep[] = [
  targetPath: '/complete-checkup',
  targetLabelAr: 'جرّب فحص الروشتة',
  targetLabelEn: 'Try Rx Checkup',
- accentColor: '#0ea5e9',
+ accentColor: '#A63D21',
  },
  {
  selector: '[data-tour="nav-ribbon"]',
@@ -83,7 +83,7 @@ const SPOTLIGHT_STEPS: SpotlightStep[] = [
  targetPath: '/tracker',
  targetLabelAr: 'افتح منبه الجرعات',
  targetLabelEn: 'Open Dose Alarm',
- accentColor: '#8b5cf6',
+ accentColor: '#D97B4F',
  },
  {
  selector: '[data-tour="header-account"]',
@@ -116,7 +116,7 @@ const SPOTLIGHT_STEPS: SpotlightStep[] = [
  'Tap here for the full side drawer with all tools, clinics, and simulators—and you can replay this spotlight guide anytime.',
  tipAr: 'جاهز تبدأ رحلتك الآمنة مع دوايا!',
  tipEn: 'You are all set to explore DAWAYA safely!',
- accentColor: '#10b981',
+ accentColor: '#84301A',
  },
 ];
 
@@ -368,8 +368,8 @@ export default function OnboardingTour() {
  >
  <style>{`
  @keyframes dawayaSpotPulse {
- 0%, 100% { box-shadow: 0 0 0 9999px rgba(6, 15, 28, 0.78), 0 0 0 3px ${currentStep.accentColor}, 0 0 22px ${currentStep.accentColor}88; }
- 50% { box-shadow: 0 0 0 9999px rgba(6, 15, 28, 0.78), 0 0 0 6px ${currentStep.accentColor}cc, 0 0 34px ${currentStep.accentColor}bb; }
+ 0%, 100% { box-shadow: 0 0 0 9999px rgba(29, 18, 12, 0.78), 0 0 0 3px ${currentStep.accentColor}, 0 0 22px ${currentStep.accentColor}88; }
+ 50% { box-shadow: 0 0 0 9999px rgba(29, 18, 12, 0.78), 0 0 0 6px ${currentStep.accentColor}cc, 0 0 34px ${currentStep.accentColor}bb; }
  }
  @keyframes dawayaCardPop {
  from { opacity: 0; transform: translateY(8px) scale(0.98); }
@@ -383,7 +383,7 @@ export default function OnboardingTour() {
  style={{
  position: 'fixed',
  inset: 0,
- background: rect ? 'transparent': 'rgba(6, 15, 28, 0.78)',
+ background: rect ? 'transparent': 'rgba(29, 18, 12, 0.78)',
  backdropFilter: rect ? undefined : 'blur(5px)',
  zIndex: 10056,
  }}
@@ -416,8 +416,8 @@ export default function OnboardingTour() {
  tabIndex={-1}
  style={{
  ...cardStyle,
- background: 'linear-gradient(155deg, #0f172a 0%, #1e293b 100%)',
- color: '#f8fafc',
+ background: 'linear-gradient(155deg, #241610 0%, #3A2113 100%)',
+ color: '#FBF3E9',
  borderRadius: '20px',
  border: `1.5px solid ${currentStep.accentColor}88`,
  boxShadow: '0 22px 50px rgba(0, 0, 0, 0.55)',
@@ -435,7 +435,7 @@ export default function OnboardingTour() {
  left: `${arrowOffsetX - 7}px`,
  width: '14px',
  height: '14px',
- background: arrowSide === 'top'? '#0f172a': '#1e293b',
+ background: arrowSide === 'top'? '#241610': '#3A2113',
  borderTop: arrowSide === 'top'? `1.5px solid ${currentStep.accentColor}88`: 'none',
  borderLeft: arrowSide === 'top'? `1.5px solid ${currentStep.accentColor}88`: 'none',
  borderBottom: arrowSide === 'bottom'? `1.5px solid ${currentStep.accentColor}88`: 'none',
@@ -466,7 +466,7 @@ export default function OnboardingTour() {
  </span>
 
  <div style={{ display: 'flex', alignItems: 'center', gap: '8px'}}>
- <span style={{ fontSize: '0.75rem', color: '#94a3b8', fontWeight: 800 }}>
+ <span style={{ fontSize: '0.75rem', color: '#A98A6D', fontWeight: 800 }}>
  {stepIdx + 1} / {SPOTLIGHT_STEPS.length}
  </span>
  <button
@@ -475,7 +475,7 @@ export default function OnboardingTour() {
  style={{
  background: 'rgba(255,255,255,0.08)',
  border: '1px solid rgba(255,255,255,0.16)',
- color: '#cbd5e1',
+ color: '#F3C6A5',
  borderRadius: '999px',
  padding: '3px 10px',
  fontSize: '0.74rem',
@@ -492,7 +492,7 @@ export default function OnboardingTour() {
  <h3 id="dawaya-onboarding-title" style={{ margin: '0 0 6px', fontSize: '1.03rem', fontWeight: 900, color: '#ffffff', lineHeight: 1.4 }}>
  {isAr ? currentStep.titleAr : currentStep.titleEn}
  </h3>
- <p id="dawaya-onboarding-desc" style={{ margin: '0 0 10px', fontSize: '0.84rem', color: '#cbd5e1', lineHeight: 1.6 }}>
+ <p id="dawaya-onboarding-desc" style={{ margin: '0 0 10px', fontSize: '0.84rem', color: '#F3C6A5', lineHeight: 1.6 }}>
  {isAr ? currentStep.descAr : currentStep.descEn}
  </p>
 
@@ -504,7 +504,7 @@ export default function OnboardingTour() {
  borderRadius: '12px',
  padding: '8px 10px',
  fontSize: '0.78rem',
- color: '#e2e8f0',
+ color: '#F9E4D8',
  lineHeight: 1.5,
  marginBottom: '12px',
  }}
@@ -538,7 +538,7 @@ export default function OnboardingTour() {
  width: idx === stepIdx ? '22px': '7px',
  height: '7px',
  borderRadius: '999px',
- background: idx === stepIdx ? currentStep.accentColor : 'rgba(148, 163, 184, 0.4)',
+ background: idx === stepIdx ? currentStep.accentColor : 'rgba(169, 138, 109, 0.4)',
  transition: 'width 0.2s ease, background 0.2s ease',
  }} />
  </button>
@@ -554,7 +554,7 @@ export default function OnboardingTour() {
  onClick={handlePrev}
  style={{
  background: 'rgba(255,255,255,0.08)',
- color: '#f8fafc',
+ color: '#FBF3E9',
  border: '1px solid rgba(255,255,255,0.18)',
  borderRadius: '10px',
  padding: '8px 12px',
@@ -591,7 +591,7 @@ export default function OnboardingTour() {
  onClick={handleNext}
  style={{
  background: currentStep.accentColor,
- color: '#061522',
+ color: '#241610',
  border: 'none',
  borderRadius: '10px',
  padding: '8px 18px',

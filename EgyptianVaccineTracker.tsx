@@ -160,12 +160,12 @@ export default function EgyptianVaccineTracker() {
       <section
         className="card"
         style={{
-          background: 'linear-gradient(135deg, #0D1F38 0%, #047857 55%, #10b981 100%)',
+          background: 'linear-gradient(135deg, #3A2113 0%, #5C3420 55%, #84301A 100%)',
           color: '#ffffff',
           borderRadius: '24px',
           padding: '28px 24px',
           marginBottom: '20px',
-          boxShadow: '0 14px 34px rgba(13, 31, 56, 0.22)',
+          boxShadow: '0 14px 34px rgba(58, 33, 19, 0.22)',
         }}
       >
         <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', flexWrap: 'wrap', gap: '10px', marginBottom: '10px'}}>
@@ -176,7 +176,7 @@ export default function EgyptianVaccineTracker() {
             <Link to="/baby-first-year"className="btn small"style={{ background: 'rgba(255,255,255,0.18)', color: '#ffffff', fontWeight: 800, textDecoration: 'none', borderRadius: '20px'}}>
  {tr(lang, 'دليل أول سنة مع طفلك', 'Baby 1st Year Guide')}
             </Link>
-            <Link to="/pediatric-helper"className="btn small"style={{ background: '#CFD29D', color: '#0D1F38', fontWeight: 900, textDecoration: 'none', borderRadius: '20px'}}>
+            <Link to="/pediatric-helper"className="btn small"style={{ background: '#CFD29D', color: '#3A2113', fontWeight: 900, textDecoration: 'none', borderRadius: '20px'}}>
   {tr(lang, 'حاسبة جرعات الأطفال بالوزن', 'Pediatric Doser')}
             </Link>
           </div>
@@ -200,7 +200,7 @@ export default function EgyptianVaccineTracker() {
         style={{
           borderRadius: '20px',
           background: '#ffffff',
-          border: '2px solid #10b981',
+          border: '2px solid #84301A',
           padding: '22px',
           marginBottom: '22px',
           display: 'flex',
@@ -211,10 +211,10 @@ export default function EgyptianVaccineTracker() {
         }}
       >
         <div>
-          <label style={{ display: 'block', color: '#0D1F38', fontWeight: 900, fontSize: '1.1rem', marginBottom: '4px'}}>
+          <label style={{ display: 'block', color: '#3A2113', fontWeight: 900, fontSize: '1.1rem', marginBottom: '4px'}}>
  اختاري تاريخ ميلاد طفلك:
           </label>
-          <span style={{ fontSize: '0.84rem', color: '#64748b'}}>
+          <span style={{ fontSize: '0.84rem', color: '#7A5C44'}}>
             سيتم حساب تاريخ كل تطعيم باليوم والشهر والسنة في الجدول بالأسفل
           </span>
         </div>
@@ -227,10 +227,10 @@ export default function EgyptianVaccineTracker() {
             style={{
               padding: '10px 16px',
               borderRadius: '12px',
-              border: '2px solid #0f766e',
+              border: '2px solid #5C3420',
               fontSize: '1.05rem',
               fontWeight: 900,
-              color: '#0D1F38',
+              color: '#3A2113',
             }}
           />
         </div>
@@ -245,9 +245,9 @@ export default function EgyptianVaccineTracker() {
             flex: '1 1 240px',
             padding: '14px 18px',
             borderRadius: '16px',
-            border: activeTab === 'mandatory'? '2.5px solid #059669': '1.5px solid #cbd5e1',
-            background: activeTab === 'mandatory'? 'linear-gradient(135deg, #0D1F38 0%, #059669 100%)': '#ffffff',
-            color: activeTab === 'mandatory'? '#ffffff': '#0D1F38',
+            border: activeTab === 'mandatory'? '2.5px solid #84301A': '1.5px solid #F3C6A5',
+            background: activeTab === 'mandatory'? 'linear-gradient(135deg, #3A2113 0%, #84301A 100%)': '#ffffff',
+            color: activeTab === 'mandatory'? '#ffffff': '#3A2113',
             fontWeight: 900,
             fontSize: '1rem',
             cursor: 'pointer',
@@ -262,9 +262,9 @@ export default function EgyptianVaccineTracker() {
             flex: '1 1 240px',
             padding: '14px 18px',
             borderRadius: '16px',
-            border: activeTab === 'optional'? '2.5px solid #059669': '1.5px solid #cbd5e1',
-            background: activeTab === 'optional'? 'linear-gradient(135deg, #0D1F38 0%, #059669 100%)': '#ffffff',
-            color: activeTab === 'optional'? '#ffffff': '#0D1F38',
+            border: activeTab === 'optional'? '2.5px solid #84301A': '1.5px solid #F3C6A5',
+            background: activeTab === 'optional'? 'linear-gradient(135deg, #3A2113 0%, #84301A 100%)': '#ffffff',
+            color: activeTab === 'optional'? '#ffffff': '#3A2113',
             fontWeight: 900,
             fontSize: '1rem',
             cursor: 'pointer',
@@ -283,18 +283,18 @@ export default function EgyptianVaccineTracker() {
               className="card"
               style={{
                 borderRadius: '20px',
-                border: dose.isDueSoon ? '2.5px solid #f59e0b': '1.5px solid #cbd5e1',
+                border: dose.isDueSoon ? '2.5px solid #f59e0b': '1.5px solid #F3C6A5',
                 padding: '20px',
-                background: dose.isPast ? '#f8fafc': '#ffffff',
-                boxShadow: '0 6px 18px rgba(13, 31, 56, 0.05)',
+                background: dose.isPast ? '#FBF3E9': '#ffffff',
+                boxShadow: '0 6px 18px rgba(58, 33, 19, 0.05)',
               }}
             >
               <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', flexWrap: 'wrap', gap: '8px', marginBottom: '10px'}}>
                 <div style={{ display: 'flex', alignItems: 'center', gap: '10px'}}>
                   <span style={{ fontSize: '1.4rem'}}><Icon name="syringe"size={18} /></span>
                   <div>
-                    <span style={{ fontSize: '0.8rem', fontWeight: 800, color: '#0f766e'}}>{dose.ageLabelAr}</span>
-                    <h3 style={{ margin: '2px 0 0', color: '#0D1F38', fontSize: '1.2rem', fontWeight: 900 }}>
+                    <span style={{ fontSize: '0.8rem', fontWeight: 800, color: '#5C3420'}}>{dose.ageLabelAr}</span>
+                    <h3 style={{ margin: '2px 0 0', color: '#3A2113', fontSize: '1.2rem', fontWeight: 900 }}>
                       {dose.vaccineNameAr}
                     </h3>
                   </div>
@@ -305,8 +305,8 @@ export default function EgyptianVaccineTracker() {
                     style={{
                       padding: '6px 14px',
                       borderRadius: '14px',
-                      background: dose.isPast ? '#e2e8f0': dose.isDueSoon ? '#fef3c7': '#dcfce7',
-                      color: dose.isPast ? '#475569': dose.isDueSoon ? '#92400e': '#166534',
+                      background: dose.isPast ? '#F9E4D8': dose.isDueSoon ? '#fef3c7': '#dcfce7',
+                      color: dose.isPast ? '#6B4E36': dose.isDueSoon ? '#92400e': '#166534',
                       fontWeight: 900,
                       fontSize: '0.88rem',
                     }}
@@ -324,11 +324,11 @@ export default function EgyptianVaccineTracker() {
               </div>
 
               <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(260px, 1fr))', gap: '12px', marginTop: '12px'}}>
-                <div style={{ background: '#f0fdf4', borderRight: '4px solid #10b981', padding: '12px 14px', borderRadius: '12px'}}>
-                  <strong style={{ color: '#065f46', fontSize: '0.88rem', display: 'block', marginBottom: '4px'}}>
+                <div style={{ background: '#f0fdf4', borderRight: '4px solid #84301A', padding: '12px 14px', borderRadius: '12px'}}>
+                  <strong style={{ color: '#3A2113', fontSize: '0.88rem', display: 'block', marginBottom: '4px'}}>
   خطة التعامل مع السخونية ومكان الحقنة:
                   </strong>
-                  <span style={{ color: '#1e293b', fontSize: '0.88rem', lineHeight: 1.6 }}>
+                  <span style={{ color: '#3A2113', fontSize: '0.88rem', lineHeight: 1.6 }}>
                     {dose.expectedFeverCareAr}
                   </span>
                 </div>
@@ -343,9 +343,9 @@ export default function EgyptianVaccineTracker() {
                 </div>
               </div>
 
-              <div style={{ marginTop: '12px', display: 'flex', justifyContent: 'space-between', alignItems: 'center', fontSize: '0.84rem', color: '#475569'}}>
+              <div style={{ marginTop: '12px', display: 'flex', justifyContent: 'space-between', alignItems: 'center', fontSize: '0.84rem', color: '#6B4E36'}}>
                 <span>طريقة الإعطاء: <b>{dose.adminRouteAr}</b></span>
-                <span style={{ color: '#0f766e', fontWeight: 800 }}>الأمراض المستهدفة: {dose.targetDiseasesAr}</span>
+                <span style={{ color: '#5C3420', fontWeight: 800 }}>الأمراض المستهدفة: {dose.targetDiseasesAr}</span>
               </div>
             </article>
           ))}
@@ -361,24 +361,24 @@ export default function EgyptianVaccineTracker() {
               className="card"
               style={{
                 borderRadius: '20px',
-                border: '1.5px solid #93c5fd',
+                border: '1.5px solid #F0A173',
                 padding: '20px',
                 background: '#ffffff',
-                boxShadow: '0 6px 18px rgba(13, 31, 56, 0.05)',
+                boxShadow: '0 6px 18px rgba(58, 33, 19, 0.05)',
               }}
             >
               <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', flexWrap: 'wrap', gap: '8px', marginBottom: '8px'}}>
-                <h3 style={{ margin: 0, color: '#1e40af', fontSize: '1.2rem', fontWeight: 900 }}>
+                <h3 style={{ margin: 0, color: '#A63D21', fontSize: '1.2rem', fontWeight: 900 }}>
   {op.nameAr}
                 </h3>
-                <span style={{ background: '#dbeafe', color: '#1e40af', padding: '4px 12px', borderRadius: '14px', fontSize: '0.8rem', fontWeight: 800 }}>
+                <span style={{ background: '#F9E4D8', color: '#A63D21', padding: '4px 12px', borderRadius: '14px', fontSize: '0.8rem', fontWeight: 800 }}>
                   {op.recommendedAgeAr}
                 </span>
               </div>
-              <p style={{ margin: '0 0 10px', color: '#334155', fontSize: '0.92rem', lineHeight: 1.65 }}>
+              <p style={{ margin: '0 0 10px', color: '#5C3420', fontSize: '0.92rem', lineHeight: 1.65 }}>
                 <b>الأمراض التي يقي منها:</b> {op.diseasesAr}
               </p>
-              <div style={{ background: '#eff6ff', padding: '10px 14px', borderRadius: '12px', border: '1px solid #bfdbfe', fontSize: '0.88rem', color: '#1e3a8a'}}>
+              <div style={{ background: '#FBF3E9', padding: '10px 14px', borderRadius: '12px', border: '1px solid #F3C6A5', fontSize: '0.88rem', color: '#84301A'}}>
  <b>لماذا يُوصى به بشدة؟</b> {op.whyCrucialAr}
               </div>
             </article>
@@ -391,7 +391,7 @@ export default function EgyptianVaccineTracker() {
         className="card"
         style={{
           borderRadius: '20px',
-          background: 'linear-gradient(135deg, #0D1F38 0%, #1e3a5f 100%)',
+          background: 'linear-gradient(135deg, #3A2113 0%, #5C3420 100%)',
           color: '#ffffff',
           padding: '22px',
           marginBottom: '20px',
@@ -402,7 +402,7 @@ export default function EgyptianVaccineTracker() {
             <h3 style={{ margin: '0 0 4px', fontSize: '1.15rem', fontWeight: 900, color: '#fde047'}}>
   طفلك سخن بعد التطعيم؟ احسبي جرعة السيتال والباراسيتامول بدقة!
             </h3>
-            <p style={{ margin: 0, color: '#cbd5e1', fontSize: '0.9rem'}}>
+            <p style={{ margin: 0, color: '#F3C6A5', fontSize: '0.9rem'}}>
               ممنوع إعطاء خافض حرارة بالبركة؛ استخدمي حاسبة دوايا لحساب الجرعة بالسنتي (مل) بالسرنجة الفموية حسب وزن طفلك بدقة.
             </p>
           </div>
@@ -410,7 +410,7 @@ export default function EgyptianVaccineTracker() {
             to="/pediatric-helper"
             className="btn"
             style={{
-              background: '#10b981',
+              background: '#84301A',
               color: '#ffffff',
               fontWeight: 900,
               borderRadius: '14px',

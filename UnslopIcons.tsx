@@ -9,7 +9,7 @@ export interface UnslopIconProps {
 
 /**
  * Clean Monoline & Duotone Enterprise Medical Vector SVG Icon Suite (UnslopIcons)
- * Zero emojis — sharp vector icons matching DAWAYA palette (#0D1F38, #138866, #0097A7, #CFD29D).
+ * Zero emojis — sharp vector icons matching DAWAYA palette (#3A2113, #84301A, #84301A, #CFD29D).
  */
 export function UnslopIcon({
   name,

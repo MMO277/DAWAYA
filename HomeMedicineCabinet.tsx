@@ -234,18 +234,18 @@ export default function HomeMedicineCabinet() {
  <section
  className="card"
  style={{
- background: 'linear-gradient(135deg, #0D1F38 0%, #152E52 55%, #138866 100%)',
+ background: 'linear-gradient(135deg, #3A2113 0%, #3A2113 55%, #84301A 100%)',
  color: '#ffffff',
  borderRadius: '20px',
  border: '1.5px solid #CFD29D',
- boxShadow: '0 12px 34px rgba(13, 31, 56, 0.35)',
+ boxShadow: '0 12px 34px rgba(58, 33, 19, 0.35)',
  }}
  >
  <div className="head"style={{ marginBottom: '8px'}}>
  <div>
  <span
  className="badge"
- style={{ background: '#CFD29D', color: '#0D1F38', fontWeight: 800, marginBottom: '6px'}}
+ style={{ background: '#CFD29D', color: '#3A2113', fontWeight: 800, marginBottom: '6px'}}
  >
  {tr(lang, 'خدمة حصرية لمنصة دوايا (DAWAYA)', 'Exclusive DAWAYA Healthcare Feature')}
  </span>
@@ -260,7 +260,7 @@ export default function HomeMedicineCabinet() {
  </div>
  </div>
 
- <p className="small"style={{ color: '#E2E8F0', maxWidth: '78ch', margin: '4px 0 14px'}}>
+ <p className="small"style={{ color: '#F9E4D8', maxWidth: '78ch', margin: '4px 0 14px'}}>
  {tr(
  lang,
  'أداة التفتيش المنزلي الذكية لفرز أدوية الدرج والأشرطة المتبقية: اعرف كل دواء يُستخدم لإيه بالضبط، واكتشف الأدوية التي فسدت بعد فتحها (كالقطرات التي تفسد بعد 28 يوماً) واحمي عائلتك من التسمم الدوائي.',
@@ -304,7 +304,7 @@ export default function HomeMedicineCabinet() {
  <label
  className="btn small"
  style={{
- background: 'linear-gradient(135deg, #0D1F38 0%, #138866 100%)',
+ background: 'linear-gradient(135deg, #3A2113 0%, #84301A 100%)',
  color: '#ffffff',
  fontWeight: 800,
  cursor: scanningBox ? 'wait': 'pointer',
@@ -326,9 +326,9 @@ export default function HomeMedicineCabinet() {
  marginBottom: '8px',
  padding: '7px 11px',
  borderRadius: '9px',
- background: (scanFeedback.startsWith('تمت إضافة') || scanFeedback.startsWith('Added')) ? '#ecfdf5': '#eff6ff',
- border: '1px solid #138866',
- color: '#0D1F38',
+ background: (scanFeedback.startsWith('تمت إضافة') || scanFeedback.startsWith('Added')) ? '#FBF3E9': '#FBF3E9',
+ border: '1px solid #84301A',
+ color: '#3A2113',
  fontSize: '0.82rem',
  fontWeight: 800,
  }}
@@ -353,7 +353,7 @@ export default function HomeMedicineCabinet() {
  position: 'absolute',
  top: 'calc(100% + 4px)',
  insetInline: 0,
- background: '#0D1F38',
+ background: '#3A2113',
  borderRadius: '12px',
  border: '1.5px solid #CFD29D',
  boxShadow: '0 12px 30px rgba(0,0,0,0.5)',
@@ -382,9 +382,9 @@ export default function HomeMedicineCabinet() {
  >
  <div>
  <b style={{ color: '#CFD29D'}}>{isAr ? res.a || res.n : res.n}</b>
- <div className="small"style={{ color: '#cbd5e1'}}>{res.g} · {res.s}</div>
+ <div className="small"style={{ color: '#F3C6A5'}}>{res.g} · {res.s}</div>
  </div>
- <span className="badge"style={{ background: '#138866', color: '#fff', fontWeight: 800 }}>
+ <span className="badge"style={{ background: '#84301A', color: '#fff', fontWeight: 800 }}>
  + {isAr ? 'أضف للصيدلية': 'Add'}
  </span>
  </button>
@@ -439,7 +439,7 @@ export default function HomeMedicineCabinet() {
  ? '6px solid #dc2626'
  : med.isLiquidOrDrop
  ? '6px solid #d97706'
- : '6px solid #138866',
+ : '6px solid #84301A',
  background: med.isExpiredAfterOpen ? 'rgba(239, 68, 68, 0.05)': 'var(--card-bg)',
  justifyContent: 'space-between',
  }}
@@ -470,7 +470,7 @@ export default function HomeMedicineCabinet() {
 
  {/* Indication / Use Case */}
  <div style={{ marginTop: '10px', padding: '10px', borderRadius: '10px', background: 'var(--tint)'}}>
- <b style={{ color: '#0D1F38', fontSize: '0.86rem', display: 'block'}}>
+ <b style={{ color: '#3A2113', fontSize: '0.86rem', display: 'block'}}>
  {isAr ? 'دواعي الاستعمال في البيت:': 'Indication & Home Use:'}
  </b>
  <p className="small"style={{ margin: '4px 0 0'}}>
@@ -483,7 +483,7 @@ export default function HomeMedicineCabinet() {
  <b style={{ color: '#b45309', fontSize: '0.84rem'}}>
  <Icon name="triangleAlert"size={15} style={{ verticalAlign: "-0.15em"}} /> {isAr ? 'تحذير السلامة والاستخدام:': 'Safety Warning:'}
  </b>
- <p className="small"style={{ margin: '2px 0 0', color: '#64748b'}}>
+ <p className="small"style={{ margin: '2px 0 0', color: '#7A5C44'}}>
  {isAr ? med.warningsAr : med.warningsEn}
  </p>
  </div>

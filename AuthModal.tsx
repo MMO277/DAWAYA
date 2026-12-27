@@ -112,8 +112,8 @@ function GoogleAccountAvatar({
  height: '100%',
  borderRadius: '50%',
  objectFit: 'cover',
- border: '2px solid rgba(45, 212, 191, 0.7)',
- background: '#0f172a',
+ border: '2px solid rgba(184, 74, 38, 0.7)',
+ background: '#241610',
  display: 'block',
  }}
  />
@@ -123,14 +123,14 @@ function GoogleAccountAvatar({
  width: '100%',
  height: '100%',
  borderRadius: '50%',
- background: 'linear-gradient(135deg, #14b8a6 0%, #0284c7 100%)',
+ background: 'linear-gradient(135deg, #A63D21 0%, #84301A 100%)',
  color: '#fff',
  display: 'flex',
  alignItems: 'center',
  justifyContent: 'center',
  fontWeight: 900,
  fontSize: `${Math.round(size * 0.44)}px`,
- border: '2px solid rgba(45, 212, 191, 0.7)',
+ border: '2px solid rgba(184, 74, 38, 0.7)',
  }}
  >
  {initial}
@@ -167,7 +167,7 @@ function GoogleAccountAvatar({
  d="M24 44c5.166 0 9.86-1.977 13.409-5.192l-6.19-5.238A11.91 11.91 0 0 1 24 36c-5.202 0-9.619-3.317-11.283-7.946l-6.522 5.025C9.505 39.556 16.227 44 24 44z"
  />
  <path
- fill="#1976D2"
+ fill="#A63D21"
  d="M43.611 20.083H42V20H24v8h11.303a12.04 12.04 0 0 1-4.087 5.571l.003-.002 6.19 5.238C36.971 39.205 44 34 44 24c0-1.341-.138-2.65-.389-3.917z"
  />
  </svg>
@@ -242,11 +242,11 @@ function Lamp({
  <div className="lamp-glow"/>
  <div className="lamp-cone"/>
  <svg className="lamp-svg"viewBox="0 0 300 260"aria-hidden="true"focusable="false">
- <rect x="148"y="-600"width="4"height="668"fill="#2a3338"/>
- <rect x="138"y="62"width="24"height="16"rx="3"fill="#161d21"/>
- <path d="M52 142 Q52 80 150 80 Q248 80 248 142 Z"fill="#10171b"stroke="#222c31"strokeWidth="2"/>
- <path d="M70 128 Q90 92 150 90"fill="none"stroke="#2c373d"strokeWidth="3"strokeLinecap="round"/>
- <ellipse className="lamp-rim"cx="150"cy="142"rx="98"ry="7"fill="#1a2328"/>
+ <rect x="148"y="-600"width="4"height="668"fill="#4A3423"/>
+ <rect x="138"y="62"width="24"height="16"rx="3"fill="#2C1B11"/>
+ <path d="M52 142 Q52 80 150 80 Q248 80 248 142 Z"fill="#241610"stroke="#4A3423"strokeWidth="2"/>
+ <path d="M70 128 Q90 92 150 90"fill="none"stroke="#4A3423"strokeWidth="3"strokeLinecap="round"/>
+ <ellipse className="lamp-rim"cx="150"cy="142"rx="98"ry="7"fill="#2C1B11"/>
  <circle className="lamp-bulb"cx="150"cy="150"r="16"/>
  </svg>
  <div className={'lamp-chain'+ (interactive && !dragging && dy === 0 ? ' hint': '')}>
@@ -329,7 +329,7 @@ function Vault3DLockWidget({
  borderRadius: '50%',
  background: isDanger
  ? 'radial-gradient(circle, rgba(239,68,68,0.65) 0%, transparent 72%)'
- : 'radial-gradient(circle, rgba(36,200,184,0.45) 0%, transparent 72%)',
+ : 'radial-gradient(circle, rgba(166, 61, 33, 0.45) 0%, transparent 72%)',
  filter: 'blur(10px)',
  opacity: unlocked ? 0.9 : isDanger ? 0.9 : 0.7 - progress * 0.45,
  transition: 'all 0.4s ease',
@@ -345,9 +345,9 @@ function Vault3DLockWidget({
  borderRadius: '24px 5px 5px 24px',
  background: isDanger
  ? 'linear-gradient(180deg, #DC2626 0%, #991B1B 100%)'
- : 'linear-gradient(180deg, #169B74 0%, #0D644B 55%, #07382B 100%)',
+ : 'linear-gradient(180deg, #84301A 0%, #5C3420 55%, #241610 100%)',
  border: isDanger ? '1.5px solid rgba(254,202,202,0.75)': '1px solid rgba(255,255,255,0.22)',
- borderRight: isDanger ? '2px solid #FCA5A5': '2px solid rgba(226,234,230,0.4)',
+ borderRight: isDanger ? '2px solid #FCA5A5': '2px solid rgba(246, 232, 216, 0.4)',
  boxShadow: '0 10px 24px rgba(0,0,0,0.45), inset 0 4px 8px rgba(255,255,255,0.22)',
  transform: `translateX(${-gap}px) rotateZ(${-tilt}deg)`,
  transition: 'transform 0.42s cubic-bezier(0.22, 1, 0.36, 1), background 0.25s ease',
@@ -366,9 +366,9 @@ function Vault3DLockWidget({
  borderRadius: '5px 24px 24px 5px',
  background: isDanger
  ? 'linear-gradient(180deg, #DC2626 0%, #991B1B 100%)'
- : 'linear-gradient(180deg, #F1F5F3 0%, #CBD5D0 58%, #8FA099 100%)',
+ : 'linear-gradient(180deg, #F1F5F3 0%, #EAD9C6 58%, #8FA099 100%)',
  border: isDanger ? '1.5px solid rgba(254,202,202,0.75)': '1px solid rgba(255,255,255,0.45)',
- borderLeft: isDanger ? '2px solid #FCA5A5': '2px solid rgba(15,118,89,0.45)',
+ borderLeft: isDanger ? '2px solid #FCA5A5': '2px solid rgba(92, 52, 32, 0.45)',
  boxShadow: '0 10px 24px rgba(0,0,0,0.45), inset 0 4px 8px rgba(255,255,255,0.55)',
  transform: `translateX(${gap}px) rotateZ(${tilt}deg)`,
  transition: 'transform 0.42s cubic-bezier(0.22, 1, 0.36, 1), background 0.25s ease',
@@ -388,15 +388,15 @@ function Vault3DLockWidget({
  width: '38px',
  height: '38px',
  borderRadius: '50%',
- background: '#07141E',
- border: '2px solid #24C8B8',
+ background: '#241610',
+ border: '2px solid #A63D21',
  display: 'flex',
  alignItems: 'center',
  justifyContent: 'center',
  boxShadow: '0 6px 18px rgba(0,0,0,0.55)',
  }}
  >
- <svg width="19"height="19"viewBox="0 0 24 24"fill="none"stroke="#5EEAD4"strokeWidth="2.8"strokeLinecap="round"strokeLinejoin="round">
+ <svg width="19"height="19"viewBox="0 0 24 24"fill="none"stroke="#D97B4F"strokeWidth="2.8"strokeLinecap="round"strokeLinejoin="round">
  <polyline points="20 6 9 17 4 12"/>
  </svg>
  </div>
@@ -439,7 +439,7 @@ function Vault3DLockWidget({
  width: '18px',
  height: '3px',
  borderRadius: '99px',
- background: isDanger ? '#EF4444': lit ? '#24C8B8': 'rgba(255,255,255,0.14)',
+ background: isDanger ? '#EF4444': lit ? '#A63D21': 'rgba(255,255,255,0.14)',
  transition: 'background 0.25s ease',
  }}
  />
@@ -451,7 +451,7 @@ function Vault3DLockWidget({
  style={{
  fontSize: '0.78rem',
  fontWeight: 700,
- color: isDanger ? '#FCA5A5': unlocked ? '#5EEAD4': '#9FB4C4',
+ color: isDanger ? '#FCA5A5': unlocked ? '#D97B4F': '#D97B4F',
  textAlign: 'center',
  }}
  >
@@ -636,7 +636,7 @@ export default function AuthModal() {
  position: 'fixed',
  inset: 0,
  zIndex: 1000020,
- background: 'rgba(6, 15, 28, 0.92)',
+ background: 'rgba(29, 18, 12, 0.92)',
  backdropFilter: 'blur(12px)',
  display: 'flex',
  alignItems: 'center',
@@ -648,8 +648,8 @@ export default function AuthModal() {
  style={{
  width: '100%',
  maxWidth: '420px',
- background: '#0f172a',
- border: '2px solid #14b8a6',
+ background: '#241610',
+ border: '2px solid #A63D21',
  borderRadius: '24px',
  padding: '24px 20px',
  textAlign: 'center',
@@ -674,7 +674,7 @@ export default function AuthModal() {
  ? 'تأكيد تشغيل حسابك على التطبيق'
  : 'Confirm Account for Mobile App'}
  </h2>
- <p style={{ margin: '0 0 16px', color: '#5eead4', fontWeight: 800, direction: 'ltr'}}>
+ <p style={{ margin: '0 0 16px', color: '#D97B4F', fontWeight: 800, direction: 'ltr'}}>
  {targetEmail}
  </p>
  {bridgeSuccessDone ? (
@@ -685,7 +685,7 @@ export default function AuthModal() {
  </p>
  ) : (
  <>
- <p style={{ fontSize: '0.85rem', color: '#cbd5e1', marginBottom: '16px', lineHeight: 1.6 }}>
+ <p style={{ fontSize: '0.85rem', color: '#F3C6A5', marginBottom: '16px', lineHeight: 1.6 }}>
  {isAr
  ? 'اضغط الزر بالأسفل لتأكيد حسابك في Google لمرة واحدة فقط، وسيتم فتح نفس حسابك بكل بياناته وصلاحياته داخل التطبيق فوراً بدون أي باسورد:'
  : 'Tap the button below once to authorize your Google account, and your mobile app will sign into this exact account immediately:'}
@@ -696,7 +696,7 @@ export default function AuthModal() {
  disabled={googleSubmitting}
  style={{
  width: '100%',
- background: 'linear-gradient(90deg, #059669 0%, #0d9488 100%)',
+ background: 'linear-gradient(90deg, #84301A 0%, #84301A 100%)',
  color: '#fff',
  border: 'none',
  borderRadius: '14px',
@@ -721,7 +721,7 @@ export default function AuthModal() {
  style={{
  background: 'transparent',
  border: 'none',
- color: '#94a3b8',
+ color: '#A98A6D',
  fontSize: '0.82rem',
  cursor: 'pointer',
  }}
@@ -747,8 +747,8 @@ export default function AuthModal() {
  maxWidth: '520px',
  marginInline: 'auto',
  zIndex: 9999,
- background: 'linear-gradient(135deg, #0f172a 0%, #1e293b 100%)',
- border: '2px solid #14b8a6',
+ background: 'linear-gradient(135deg, #241610 0%, #3A2113 100%)',
+ border: '2px solid #A63D21',
  borderRadius: '16px',
  padding: '12px 16px',
  color: '#fff',
@@ -768,10 +768,10 @@ export default function AuthModal() {
  size={38}
  />
  <div style={{ fontSize: '0.8rem', lineHeight: 1.4 }}>
- <strong style={{ display: 'block', color: '#5eead4'}}>
+ <strong style={{ display: 'block', color: '#D97B4F'}}>
  {isAr ? 'مزامنة حسابك مع تطبيق الأندرويد': 'Sync Account with Android App'}
  </strong>
- <span style={{ color: '#cbd5e1'}}>
+ <span style={{ color: '#F3C6A5'}}>
  {isAr
  ? 'اضغط لتفعيل الدخول المباشر بنفس حسابك في التطبيق بدون باسورد'
  : 'Tap once to enable 1-tap passwordless sign-in on the mobile app'}
@@ -783,7 +783,7 @@ export default function AuthModal() {
  onClick={handleConfirmOneTapSync}
  disabled={googleSubmitting}
  style={{
- background: '#0d9488',
+ background: '#84301A',
  color: '#fff',
  border: 'none',
  borderRadius: '10px',
@@ -1089,9 +1089,9 @@ appId: "1:..."`}
  borderRadius: '10px',
  padding: '8px',
  fontSize: '0.78rem',
- background: 'rgba(15, 23, 42, 0.9)',
- color: '#5eead4',
- border: '1px solid #14b8a6',
+ background: 'rgba(36, 22, 16, 0.9)',
+ color: '#D97B4F',
+ border: '1px solid #A63D21',
  fontFamily: 'monospace',
  }}
  />
@@ -1106,7 +1106,7 @@ appId: "1:..."`}
  void dawayaAlert(isAr ? 'يرجى لصق كود firebaseConfig المحتوي على apiKey و projectId.': 'Please paste valid firebaseConfig containing apiKey and projectId.');
  }
  }}
- style={{ background: '#00BFD0', color: '#101E36', fontWeight: 900 }}
+ style={{ background: '#A63D21', color: '#3A2113', fontWeight: 900 }}
  >
  {isAr ? 'حفظ وتفعيل الفايربيز الآن': 'Save & Activate Firebase'}
  </button>
@@ -1152,8 +1152,8 @@ appId: "1:..."`}
  {pendingBridgeEmail && (
  <div
  style={{
- background: 'rgba(15, 23, 42, 0.96)',
- border: '2px solid #10b981',
+ background: 'rgba(36, 22, 16, 0.96)',
+ border: '2px solid #84301A',
  borderRadius: '16px',
  padding: '14px',
  marginBottom: '12px',
@@ -1169,12 +1169,12 @@ appId: "1:..."`}
  <strong style={{ color: '#fff', fontSize: '0.9rem', display: 'block'}}>
  {formatDisplayNameFromEmail(pendingBridgeEmail)}
  </strong>
- <span style={{ color: '#6ee7b7', fontSize: '0.77rem', direction: 'ltr', display: 'block'}}>
+ <span style={{ color: '#D97B4F', fontSize: '0.77rem', direction: 'ltr', display: 'block'}}>
  {pendingBridgeEmail}
  </span>
  </div>
  </div>
- <p style={{ fontSize: '0.8rem', color: '#cbd5e1', margin: '0 0 10px', lineHeight: 1.55 }}>
+ <p style={{ fontSize: '0.8rem', color: '#F3C6A5', margin: '0 0 10px', lineHeight: 1.55 }}>
  {isAr
  ? 'لتشغيل نفس حسابك المسجل على الموقع داخل التطبيق بكامل صلاحياته وبياناته بدون كتابة باسورد، اضغط الزر الأخضر بالأسفل لتأكيده بضغطة واحدة فقط:'
  : 'To activate your exact website account & admin permissions inside the app without a password, tap the green button below once:'}
@@ -1184,7 +1184,7 @@ appId: "1:..."`}
  onClick={() => handleOpenChromeOneTimeBridge(pendingBridgeEmail)}
  style={{
  width: '100%',
- background: 'linear-gradient(90deg, #059669 0%, #0d9488 100%)',
+ background: 'linear-gradient(90deg, #84301A 0%, #84301A 100%)',
  color: '#fff',
  border: 'none',
  borderRadius: '12px',
@@ -1209,7 +1209,7 @@ appId: "1:..."`}
  <path fill="#FFC107"d="M43.611 20.083H42V20H24v8h11.303c-1.649 4.657-6.08 8-11.303 8-6.627 0-12-5.373-12-12s5.373-12 12-12c3.059 0 5.842 1.154 7.961 3.039l5.657-5.657C34.046 6.053 29.268 4 24 4 12.955 4 4 12.955 4 24s8.955 20 20 20 20-8.955 20-20c0-1.341-.138-2.65-.389-3.917z"/>
  <path fill="#FF3D00"d="m6.306 14.691 6.571 4.819C14.655 15.108 18.961 12 24 12c3.059 0 5.842 1.154 7.961 3.039l5.657-5.657C34.046 6.053 29.268 4 24 4 16.318 4 9.656 8.337 6.306 14.691z"/>
  <path fill="#4CAF50"d="M24 44c5.166 0 9.86-1.977 13.409-5.192l-6.19-5.238A11.91 11.91 0 0 1 24 36c-5.202 0-9.619-3.317-11.283-7.946l-6.522 5.025C9.505 39.556 16.227 44 24 44z"/>
- <path fill="#1976D2"d="M43.611 20.083H42V20H24v8h11.303a12.04 12.04 0 0 1-4.087 5.571l.003-.002 6.19 5.238C36.971 39.205 44 34 44 24c0-1.341-.138-2.65-.389-3.917z"/>
+ <path fill="#A63D21"d="M43.611 20.083H42V20H24v8h11.303a12.04 12.04 0 0 1-4.087 5.571l.003-.002 6.19 5.238C36.971 39.205 44 34 44 24c0-1.341-.138-2.65-.389-3.917z"/>
  </svg>
  {googleSubmitting
  ? isAr ? 'جاري تسجيل الدخول بحسابك في Google...': 'Signing in with Google...'
@@ -1457,7 +1457,7 @@ appId: "1:..."`}
  transform: 'translateY(-50%)',
  background: 'transparent',
  border: 'none',
- color: '#5eead4',
+ color: '#D97B4F',
  fontSize: '0.75rem',
  fontWeight: 700,
  cursor: 'pointer',

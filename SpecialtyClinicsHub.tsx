@@ -41,7 +41,7 @@ export const SPECIALTY_CLINICS_LIST: SpecialtyClinicCard[] = [
  consultantBadgeAr: 'استشاري الصيدلة السريرية وسلامة الدواء',
  consultantBadgeEn: 'Senior Clinical Pharmacy & Dose Safety',
  color: '#b91c1c',
- gradient: 'linear-gradient(135deg, #0D1F38 0%, #7f1d1d 100%)',
+ gradient: 'linear-gradient(135deg, #3A2113 0%, #7f1d1d 100%)',
  descriptionAr: 'اعرف فوراً التصرف الطبي السليم بالساعة عند نسيان حبة منع الحمل أو جرعة الأنسولين أو دواء الضغط والمضادات بدون مضاعفة الجرعة.',
  descriptionEn: 'Immediate action protocols for missed medication doses across contraceptives, insulin, antihypertensives, and antibiotics.',
  modulesAr: [
@@ -67,8 +67,8 @@ export const SPECIALTY_CLINICS_LIST: SpecialtyClinicCard[] = [
  titleEn: 'Smart Doctor Visit & Clinical Brief Prep (11 Specialties)',
  consultantBadgeAr: 'استشاري التواصل الطبي وجودة الرعاية',
  consultantBadgeEn: 'Medical Communication & Patient Advocacy',
- color: '#0284c7',
- gradient: 'linear-gradient(135deg, #0D1F38 0%, #0369a1 100%)',
+ color: '#84301A',
+ gradient: 'linear-gradient(135deg, #3A2113 0%, #84301A 100%)',
  descriptionAr: 'جهز كشفك في دقيقتين: رتب شكوتك وتاريخك المرضي واطبع أهم 5 أسئلة طبية لازم تسألها للدكتور في 11 عيادة تخصصية.',
  descriptionEn: 'Prepare for your doctor appointment: organize chief complaints, active medications, and 5 vital questions to ask across 11 specialties.',
  modulesAr: [
@@ -94,8 +94,8 @@ export const SPECIALTY_CLINICS_LIST: SpecialtyClinicCard[] = [
  titleEn: 'Egyptian Mandatory & Recommended Vaccine Tracker by Birthdate',
  consultantBadgeAr: 'استشاري طب الأطفال والوقاية والمناعة',
  consultantBadgeEn: 'Pediatric Preventive Medicine & Vaccinology',
- color: '#059669',
- gradient: 'linear-gradient(135deg, #0D1F38 0%, #047857 100%)',
+ color: '#84301A',
+ gradient: 'linear-gradient(135deg, #3A2113 0%, #5C3420 100%)',
  descriptionAr: 'حساب دقيق لمواعيد تطعيمات مكاتب الصحة الإلزامية المجانية حتى 18 شهراً حسب تاريخ ميلاد طفلك مع بروتوكول كمادات وخافض السخونية.',
  descriptionEn: 'Calculate exact dates for childhood mandatory vaccines by birthdate with post-vaccination fever management guidelines.',
  modulesAr: [
@@ -121,8 +121,8 @@ export const SPECIALTY_CLINICS_LIST: SpecialtyClinicCard[] = [
  titleEn: 'Egyptian Chronic Disease Smart Meal Planner & Carb Tracker',
  consultantBadgeAr: 'استشاري التغذية العلاجية والأمراض المزمنة',
  consultantBadgeEn: 'Senior Clinical Dietitian & Chronic Care',
- color: '#059669',
- gradient: 'linear-gradient(135deg, #0D1F38 0%, #065f46 100%)',
+ color: '#84301A',
+ gradient: 'linear-gradient(135deg, #3A2113 0%, #3A2113 100%)',
  descriptionAr: 'خطة وجبات متوازنة ليوم كامل (فطار، غداء، عشاء، وسناك) بأكلات مصرية شعبية محسوبة النشويات والأملاح والبوتاسيوم مع جدول الممنوعات ومشاركة واتساب.',
  descriptionEn: 'Daily meal planning with authentic Egyptian foods tailored for diabetes, hypertension, kidney disease, lipid management, and gout.',
  modulesAr: [
@@ -150,8 +150,8 @@ export const SPECIALTY_CLINICS_LIST: SpecialtyClinicCard[] = [
  titleEn: 'Interactive Front/Back Human Body Symptom Map',
  consultantBadgeAr: 'التشخيص البصري التفاعلي باللمس',
  consultantBadgeEn: 'Interactive Touch Anatomy Triage',
- color: '#0f766e',
- gradient: 'linear-gradient(135deg, #0D1F38 0%, #0f766e 100%)',
+ color: '#5C3420',
+ gradient: 'linear-gradient(135deg, #3A2113 0%, #5C3420 100%)',
  descriptionAr: 'مجسم تشريحي تفاعلي لجسم الإنسان من الأمام والخلف (رجل، سيدة، طفل)؛ اضغط مباشرة على النقطة المضيئة مكان الألم ليبدأ حوار الطبيب الذكي وفحص علامات الخطورة.',
  descriptionEn: 'Interactive front and back anatomical map: tap any glowing body zone for red-flag screening, first-aid steps, and instant clinic routing.',
  modulesAr: [
@@ -178,7 +178,7 @@ export const SPECIALTY_CLINICS_LIST: SpecialtyClinicCard[] = [
  consultantBadgeAr: 'استشاري الصيدلة الإكلينيكية والتغذية العلاجية',
  consultantBadgeEn: 'Clinical Pharmacy & Food-Drug Interactions',
  color: '#d97706',
- gradient: 'linear-gradient(135deg, #0D1F38 0%, #b45309 100%)',
+ gradient: 'linear-gradient(135deg, #3A2113 0%, #b45309 100%)',
  descriptionAr: 'اعرف فوراً إيه الأكلات والمشروبات اللي بتبطل مفعول أدويتك (الحديد، التروكسين الغدة، المضادات، السيولة، والضغط) وتفصل بينهم بكام ساعة بالضبط.',
  descriptionEn: 'Discover which common foods and drinks block drug absorption or spike blood pressure, with exact hour-by-hour separation rules.',
  modulesAr: [
@@ -204,8 +204,8 @@ export const SPECIALTY_CLINICS_LIST: SpecialtyClinicCard[] = [
  titleEn: 'AI Lab Report & Prescription Photo Scanner with Visual Gauges',
  consultantBadgeAr: 'محرك الذكاء الاصطناعي لقراءة التحاليل والروشتات',
  consultantBadgeEn: 'AI Medical Vision & Lab Gauge Decoder',
- color: '#2563eb',
- gradient: 'linear-gradient(135deg, #0D1F38 0%, #1d4ed8 100%)',
+ color: '#B84A26',
+ gradient: 'linear-gradient(135deg, #3A2113 0%, #A63D21 100%)',
  descriptionAr: 'صوّر ورقة التحليل أو الروشتة بالكاميرا أو حرك المؤشرات التفاعلية لترى نتيجتك بالألوان (أخضر، أصفر، أحمر) مع التفسير الطبي البسيط بالعربي.',
  descriptionEn: 'Snap a photo of your lab report or prescription or test values on interactive color-coded gauges.',
  modulesAr: [
@@ -231,8 +231,8 @@ export const SPECIALTY_CLINICS_LIST: SpecialtyClinicCard[] = [
  titleEn: 'Interactive Visual Organ & Drug Reaction Simulator',
  consultantBadgeAr: 'محاكاة الفسيولوجيا وعلم الأدوية المرئي',
  consultantBadgeEn: 'Visual Pharmacology & Organ Safety Simulator',
- color: '#4f46e5',
- gradient: 'linear-gradient(135deg, #0D1F38 0%, #4338ca 100%)',
+ color: '#B84A26',
+ gradient: 'linear-gradient(135deg, #3A2113 0%, #B84A26 100%)',
  descriptionAr: 'شاهد بعينك داخل الكلى والمعدة والرئتين كيف تحدث «الضربة الثلاثية للكلى» و«كارثة حقنة البرد»، وكيف يفتح البخاخ الشعب الهوائية وتحمي كبسولة المعدة جدارها.',
  descriptionEn: 'Step inside human organs to visualize Triple-Whammy kidney injury, 3-in-1 cold shot damage, and therapeutic inhaler/PPI action.',
  modulesAr: [
@@ -258,8 +258,8 @@ export const SPECIALTY_CLINICS_LIST: SpecialtyClinicCard[] = [
  titleEn: 'Smart Symptom Triage & Medical Specialty Finder',
  consultantBadgeAr: 'استشاري الفرز الإكلينيكي والطوارئ',
  consultantBadgeEn: 'Senior Clinical Triage & ER',
- color: '#138866',
- gradient: 'linear-gradient(135deg, #0D1F38 0%, #138866 100%)',
+ color: '#84301A',
+ gradient: 'linear-gradient(135deg, #3A2113 0%, #84301A 100%)',
  descriptionAr: 'محتار تكشف عند تخصص إيه؟ اختر مكان الوجع من الجسم ليحدد لك النظام التشخيص الأقرب، درجة الخطورة (طوارئ أم عيادة)، ويحولك للعيادة المختصة فوراً.',
  descriptionEn: 'Not sure which specialist to visit? Select your symptom zone to get clinical urgency triage, exact specialty recommendation, and direct clinic routing.',
  modulesAr: [
@@ -324,8 +324,8 @@ export const SPECIALTY_CLINICS_LIST: SpecialtyClinicCard[] = [
  titleEn: 'Pediatrics, Neonatology & First-Year Clinic',
  consultantBadgeAr: 'استشاري طب الأطفال وحديثي الولادة',
  consultantBadgeEn: 'Senior Neonatology & Pediatrics',
- color: '#0284c7',
- gradient: 'linear-gradient(135deg, #0369a1 0%, #0284c7 100%)',
+ color: '#84301A',
+ gradient: 'linear-gradient(135deg, #84301A 0%, #84301A 100%)',
  descriptionAr: 'الدليل الكامل للأم مع رضيعها: الممنوعات القاتلة قبل عمر سنة، التطعيمات، إدخال الطعام، ألوان البراز، منحنى النمو، وحاسبات الجرعات والألبان.',
  descriptionEn: 'Complete infant care hub: under-1 forbidden items, Egypt immunization tracker, weaning guide, stool color decoder, and emergency rescue.',
  modulesAr: [
@@ -394,8 +394,8 @@ export const SPECIALTY_CLINICS_LIST: SpecialtyClinicCard[] = [
  titleEn: 'Gastroenterology, H. Pylori, IBS & Reflux Clinic',
  consultantBadgeAr: 'استشاري الجهاز الهضمي والكبد والمناظير',
  consultantBadgeEn: 'Senior Gastroenterology Consultant',
- color: '#059669',
- gradient: 'linear-gradient(135deg, #047857 0%, #059669 100%)',
+ color: '#84301A',
+ gradient: 'linear-gradient(135deg, #5C3420 0%, #84301A 100%)',
  descriptionAr: 'البروتوكول النهائي للقضاء على جرثومة المعدة ومنع انتكاستها، خريطة أكلات القولون العصبي والانتفاخ، علاج ارتجاع المريء، وإدارة النزلات المعوية.',
  descriptionEn: 'Complete GI care: H. Pylori eradication rules, Egyptian FODMAP diet for IBS, GERD reflux management, and acute food poisoning.',
  modulesAr: [
@@ -427,8 +427,8 @@ export const SPECIALTY_CLINICS_LIST: SpecialtyClinicCard[] = [
  titleEn: 'Dermatology, Burns & Wound Care Clinic',
  consultantBadgeAr: 'استشاري الأمراض الجلدية والتجميل والحروق',
  consultantBadgeEn: 'Senior Dermatology & Burn Specialist',
- color: '#7c3aed',
- gradient: 'linear-gradient(135deg, #6d28d9 0%, #7c3aed 100%)',
+ color: '#B84A26',
+ gradient: 'linear-gradient(135deg, #B84A26 0%, #B84A26 100%)',
  descriptionAr: 'كاشف مصيدة مراهم الكورتيزون والخلطات الشعبية، طوارئ الحروق والسمط بالماء المغلي، التفرقة بين الفطريات والإكزيما، والغيار الطبي الصحيح على الجروح.',
  descriptionEn: 'Topical steroid safety, emergency thermal/chemical burn care, fungal vs. eczema rash differentiation, diaper rash, and wound dressing.',
  modulesAr: [
@@ -460,8 +460,8 @@ export const SPECIALTY_CLINICS_LIST: SpecialtyClinicCard[] = [
  titleEn: 'Dental Emergency, Endodontics & Oral Surgery Clinic',
  consultantBadgeAr: 'استشاري طب وجراحة الفم والأسنان',
  consultantBadgeEn: 'Senior Dental & Oral Surgery Consultant',
- color: '#0891b2',
- gradient: 'linear-gradient(135deg, #0e7490 0%, #0891b2 100%)',
+ color: '#84301A',
+ gradient: 'linear-gradient(135deg, #84301A 0%, #84301A 100%)',
  descriptionAr: 'بروتوكول إنقاذ ألم عصب الضرس الليلي، طوارئ خراج الأسنان وتورم الوجه، إعادة زرع السنة الدائمة المكسورة، وتعليمات الـ 24 ساعة بعد الخلع.',
  descriptionEn: '3 AM pulpitis pain relief, dental abscess & facial swelling triage, avulsed permanent tooth rescue, and post-extraction dry-socket prevention.',
  modulesAr: [
@@ -526,8 +526,8 @@ export const SPECIALTY_CLINICS_LIST: SpecialtyClinicCard[] = [
  titleEn: 'Internal Medicine, Diabetes, Hypertension & Anticoagulation Clinic',
  consultantBadgeAr: 'استشاري الباطنة والغدد الصماء والقلب',
  consultantBadgeEn: 'Senior Internal Medicine & Cardiology Consultant',
- color: '#4f46e5',
- gradient: 'linear-gradient(135deg, #3730a3 0%, #4f46e5 100%)',
+ color: '#B84A26',
+ gradient: 'linear-gradient(135deg, #A63D21 0%, #B84A26 100%)',
  descriptionAr: 'إدارة السكري ومقاومة الإنسولين والقدم السكري، قراءات الضغط والأدوية والأكلات الخفية التي ترفعه، وضوابط أدوية السيولة (الماريفان) والغدة الدرقية.',
  descriptionEn: 'Complete chronic care: Egyptian Glycemic Index & insulin storage, BP crisis triage & hidden pressors, Warfarin/Eliquis rules, and thyroid timing.',
  modulesAr: [
@@ -564,8 +564,8 @@ export const SPECIALTY_CLINICS_LIST: SpecialtyClinicCard[] = [
  titleEn: 'Ophthalmology, Cornea & Eye Emergency Clinic',
  consultantBadgeAr: 'استشاري طب وجراحة العيون والقرنية',
  consultantBadgeEn: 'Senior Ophthalmology & Cornea',
- color: '#0284c7',
- gradient: 'linear-gradient(135deg, #0369a1 0%, #0284c7 100%)',
+ color: '#84301A',
+ gradient: 'linear-gradient(135deg, #84301A 0%, #84301A 100%)',
  descriptionAr: 'التحذير من فخ قطرات الكورتيزون وتبييض العين، إسعاف دخول الكلور أو رايش الحديد بالعين في 60 ثانية، دستور العدسات اللاصقة، وجفاف الشاشات.',
  descriptionEn: 'Topical steroid eye drop hazards, 60-sec chemical burn irrigation, contact lens keratitis rules, dry eye 20-20-20 protocol, and 28-day expiry.',
  modulesAr: [
@@ -597,8 +597,8 @@ export const SPECIALTY_CLINICS_LIST: SpecialtyClinicCard[] = [
  titleEn: 'ENT, Sinusitis, Epistaxis & Vertigo Clinic',
  consultantBadgeAr: 'استشاري الأنف والأذن والحنجرة والاتزان',
  consultantBadgeEn: 'Senior ENT & Vestibular Consultant',
- color: '#0f766e',
- gradient: 'linear-gradient(135deg, #0f766e 0%, #14b8a6 100%)',
+ color: '#5C3420',
+ gradient: 'linear-gradient(135deg, #5C3420 0%, #A63D21 100%)',
  descriptionAr: 'بروتوكول إيقاف نزيف الأنف (الرعاف)، علاج إدمان نقط الأنف (الأوتريفين)، مناورة الدوار والأذن الوسطى، التفرقة بين لوز الفيروس والصديد، وأضرار الودانات.',
  descriptionEn: 'Nosebleed Trotter position, Otrivin rebound addiction weaning, BPPV vertigo maneuver, viral vs bacterial tonsillitis, and earwax care.',
  modulesAr: [
@@ -630,8 +630,8 @@ export const SPECIALTY_CLINICS_LIST: SpecialtyClinicCard[] = [
  titleEn: 'Smart Lab Test Decoder & Pre-Test Preparation Clinic',
  consultantBadgeAr: 'استشاري الباثولوجيا الإكلينيكية والتحاليل الطبية',
  consultantBadgeEn: 'Senior Clinical Pathology Consultant',
- color: '#2563eb',
- gradient: 'linear-gradient(135deg, #1e40af 0%, #3b82f6 100%)',
+ color: '#B84A26',
+ gradient: 'linear-gradient(135deg, #A63D21 0%, #B84A26 100%)',
  descriptionAr: 'مترجم أرقام التحاليل التفاعلي، ساعات الصيام الصحيحة لكل تحليل (وهل الماء مسموح؟)، الأدوية التي تزيف نتائج المعمل، وشروط مزرعة البول والهرمونات.',
  descriptionEn: 'Interactive lab value interpreter, fasting hours & water rules, biotin/drug interference alerts, urine culture prep, and cycle-day hormone guide.',
  modulesAr: [
@@ -696,8 +696,8 @@ export const SPECIALTY_CLINICS_LIST: SpecialtyClinicCard[] = [
  titleEn: 'Neurology, Migraine, Stroke Rescue & Sleep Clinic',
  consultantBadgeAr: 'استشاري المخ والأعصاب والطب النفسي',
  consultantBadgeEn: 'Senior Neurology & Sleep Consultant',
- color: '#6d28d9',
- gradient: 'linear-gradient(135deg, #4c1d95 0%, #8b5cf6 100%)',
+ color: '#B84A26',
+ gradient: 'linear-gradient(135deg, #84301A 0%, #D97B4F 100%)',
  descriptionAr: 'المفرّق الذكي لأنواع الصداع، رادار الساعة الذهبية لإنقاذ جلطة المخ (FAST)، إسعاف نوبة التشنج والصرع، العصب السابع، ونوبة الهلع مقابل الذبحة.',
  descriptionEn: 'Migraine vs tension headache, FAST stroke golden-hour radar, seizure first-aid, Bell’s palsy eye protection, panic attack vs heart attack, and sleep.',
  modulesAr: [
@@ -897,8 +897,8 @@ export const SPECIALTY_CLINICS_LIST: SpecialtyClinicCard[] = [
  titleEn: 'Pulmonology, Nebulizer Masterclass, Asthma & Smoking Cessation Clinic',
  consultantBadgeAr: 'استشاري الأمراض الصدرية والحساسية والتنفس',
  consultantBadgeEn: 'Senior Pulmonology & Asthma Consultant',
- color: '#059669',
- gradient: 'linear-gradient(135deg, #065f46 0%, #10b981 100%)',
+ color: '#84301A',
+ gradient: 'linear-gradient(135deg, #3A2113 0%, #84301A 100%)',
  descriptionAr: 'الدليل العملي لتحضير جلسات البخار المنزلية بأمان، مفرّق الكحة المزمنة (الصدر مقابل المعدة ودواء الضغط)، تقنية البخاخات الصحيحة، وخطة الإقلاع عن التدخين.',
  descriptionEn: 'Home nebulizer dilution rules, chronic cough differentiator, inhaler rinsing rules, and smoking/vape cessation timeline.',
  modulesAr: [
@@ -950,11 +950,11 @@ export default function SpecialtyClinicsHub() {
       <section
         className="card"
         style={{
- background: 'linear-gradient(135deg, #0D1F38 0%, #1e3a5f 50%, #138866 100%)',
+ background: 'linear-gradient(135deg, #3A2113 0%, #5C3420 50%, #84301A 100%)',
  color: '#ffffff',
  borderRadius: '22px',
  padding: '32px 26px',
- boxShadow: '0 14px 40px rgba(13, 31, 56, 0.28)',
+ boxShadow: '0 14px 40px rgba(58, 33, 19, 0.28)',
  marginBottom: '24px',
         }}
       >
@@ -974,7 +974,7 @@ export default function SpecialtyClinicsHub() {
           </span>
           <span
             style={{
- background: 'rgba(19, 136, 102, 0.45)',
+ background: 'rgba(132, 48, 26, 0.45)',
  color: '#dcfce7',
  padding: '6px 14px',
  borderRadius: '30px',
@@ -1016,7 +1016,7 @@ export default function SpecialtyClinicsHub() {
  fontSize: '1rem',
  fontWeight: 600,
  background: '#ffffff',
- color: '#0f172a',
+ color: '#241610',
  outline: 'none',
             }}
           />
@@ -1033,13 +1033,13 @@ export default function SpecialtyClinicsHub() {
  borderRadius: '12px',
  padding: '0',
  overflow: 'hidden',
- border: '1px solid #e3e8ef',
+ border: '1px solid #F9E4D8',
  borderTop: `3px solid ${clinic.color}`,
  display: 'flex',
  flexDirection: 'column',
  justifyContent: 'space-between',
  background: '#ffffff',
- boxShadow: '0 1px 2px rgba(13, 31, 56, 0.05)',
+ boxShadow: '0 1px 2px rgba(58, 33, 19, 0.05)',
             }}
           >
             <div>
@@ -1047,7 +1047,7 @@ export default function SpecialtyClinicsHub() {
               <div
                 style={{
  background: 'transparent',
- color: '#16233a',
+ color: '#3A2113',
  padding: '16px 18px 0',
                 }}
               >
@@ -1096,9 +1096,9 @@ export default function SpecialtyClinicsHub() {
                   <span
                     key={kw}
                     style={{
- border: '1px solid #b9d8cc',
- background: '#f0fdf7',
- color: '#075e45',
+ border: '1px solid #F0A173',
+ background: '#FBF3E9',
+ color: '#3A2113',
  borderRadius: '999px',
  padding: '4px 10px',
  fontWeight: 800,
@@ -1112,38 +1112,38 @@ export default function SpecialtyClinicsHub() {
  <div style={{ display: 'flex', justifyContent: 'flex-end', alignItems: 'center', marginBottom: '8px'}}>
                   <span
                     style={{
- background: '#f1f4f8',
+ background: '#FBF3E9',
  padding: '4px 10px',
  borderRadius: '6px',
  fontSize: '0.74rem',
  fontWeight: 500,
- color: '#16233a',
+ color: '#3A2113',
                     }}
                   >
  {isAr ? clinic.consultantBadgeAr : clinic.consultantBadgeEn}
                   </span>
                 </div>
- <h2 style={{ fontSize: '1.1rem', fontWeight: 600, margin: '10px 0 0', color: '#16233a', lineHeight: 1.45 }}>
+ <h2 style={{ fontSize: '1.1rem', fontWeight: 600, margin: '10px 0 0', color: '#3A2113', lineHeight: 1.45 }}>
  {isAr ? clinic.titleAr : clinic.titleEn}
                 </h2>
               </div>
 
               {/* Card Body */}
  <div style={{ padding: '14px 18px 18px'}}>
- <p className="small"style={{ margin: '0 0 14px', color: '#5b6b80', lineHeight: 1.6, fontWeight: 400, fontSize: '0.9rem'}}>
+ <p className="small"style={{ margin: '0 0 14px', color: '#7A5C44', lineHeight: 1.6, fontWeight: 400, fontSize: '0.9rem'}}>
  {isAr ? clinic.descriptionAr : clinic.descriptionEn}
                 </p>
 
                 <div
                   style={{
- background: '#f8fafc',
+ background: '#FBF3E9',
  borderRadius: '8px',
  padding: '12px 14px',
- border: '1px solid #e3e8ef',
+ border: '1px solid #F9E4D8',
  marginBottom: '14px',
                   }}
                 >
- <b style={{ fontSize: '0.82rem', color: '#16233a', fontWeight: 600, display: 'block', marginBottom: '8px'}}>
+ <b style={{ fontSize: '0.82rem', color: '#3A2113', fontWeight: 600, display: 'block', marginBottom: '8px'}}>
  {tr(lang, 'الأقسام الـ 6 داخل هذه العيادة:', '6 Clinical Modules Inside:')}
                   </b>
                   <ul
@@ -1160,7 +1160,7 @@ export default function SpecialtyClinicsHub() {
                         key={mIdx}
                         style={{
  fontSize: '0.81rem',
- color: '#1e293b',
+ color: '#3A2113',
  fontWeight: 600,
  display: 'flex',
  alignItems: 'flex-start',
@@ -1190,10 +1190,10 @@ export default function SpecialtyClinicsHub() {
  fontWeight: 700,
  padding: '5px 10px',
  borderRadius: '8px',
- background: '#f1f5f9',
- color: '#0D1F38',
+ background: '#FBF3E9',
+ color: '#3A2113',
  textDecoration: 'none',
- border: '1px solid #cbd5e1',
+ border: '1px solid #F3C6A5',
                           }}
                         >
  <Icon name={glyphName(st.icon)} size={18} style={{ verticalAlign: '-0.15em', marginInlineEnd: 4 }} /> {isAr ? st.labelAr : st.labelEn}

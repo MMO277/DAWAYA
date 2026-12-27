@@ -185,7 +185,7 @@ export function QuickProductEditorModal({
  style={{
  position: 'fixed',
  inset: 0,
- background: 'rgba(15, 23, 42, 0.72)',
+ background: 'rgba(36, 22, 16, 0.72)',
  display: 'flex',
  alignItems: 'center',
  justifyContent: 'center',
@@ -204,14 +204,14 @@ export function QuickProductEditorModal({
  overflowY: 'auto',
  padding: '22px',
  background: 'var(--card-bg, #ffffff)',
- borderTop: '4px solid #0a6b4e',
+ borderTop: '4px solid #5C3420',
  }}
  onClick={(e) => e.stopPropagation()}
  onSubmit={handleSubmit}
  >
  <div className="row"style={{ justifyContent: 'space-between', alignItems: 'flex-start'}}>
  <div>
- <span className="badge"style={{ background: '#e0f2fe', color: '#0369a1', fontWeight: 700, marginBottom: '4px'}}>
+ <span className="badge"style={{ background: '#F9E4D8', color: '#84301A', fontWeight: 700, marginBottom: '4px'}}>
  {isNew ? `${tr(lang, 'إضافة دواء جديد', 'New Commercial Product')}`: `${draft.productId}`}
  </span>
  <h2 style={{ margin: '4px 0 0'}}>
@@ -307,7 +307,7 @@ export function QuickProductEditorModal({
  padding: '14px',
  borderRadius: '12px',
  background: 'var(--tint)',
- border: '1.5px solid #0a6b4e',
+ border: '1.5px solid #5C3420',
  }}
  >
  <div>
@@ -343,7 +343,7 @@ export function QuickProductEditorModal({
  </div>
 
  <div>
- <label className="small"style={{ fontWeight: 800, color: '#0369a1', display: 'block', marginBottom: '4px'}}>
+ <label className="small"style={{ fontWeight: 800, color: '#84301A', display: 'block', marginBottom: '4px'}}>
  {tr(lang, 'الباركود الخطي للعلبة (EAN-13 / 622...):', 'Linear Carton Barcode (EAN-13):')}
  </label>
  <input
@@ -619,7 +619,7 @@ export default function CommercialCatalogTab({ uid }: { uid: string }) {
  }}
  >
  <div className="card"style={{ padding: '10px', textAlign: 'center'}}>
- <strong style={{ fontSize: '1.35rem', color: '#0284c7'}}>{products.length}</strong>
+ <strong style={{ fontSize: '1.35rem', color: '#84301A'}}>{products.length}</strong>
  <div className="small muted">{tr(lang, 'إجمالي الأدوية النشطة', 'Total Active Packages')}</div>
  </div>
  <div className="card"style={{ padding: '10px', textAlign: 'center'}}>
@@ -709,14 +709,14 @@ export default function CommercialCatalogTab({ uid }: { uid: string }) {
  <tr
  key={p.productId}
  style={{
- background: isDirty ? 'rgba(22, 163, 74, 0.08)': isModified ? 'rgba(14, 154, 167, 0.06)': undefined,
+ background: isDirty ? 'rgba(22, 163, 74, 0.08)': isModified ? 'rgba(132, 48, 26, 0.06)': undefined,
  }}
  >
  <td>
  <div className="row"style={{ gap: '6px', alignItems: 'center'}}>
  <b>{isAr ? p.tradeNameAr : p.tradeNameEn}</b>
  {isModified && (
- <span className="badge"style={{ background: '#e0f2fe', color: '#0369a1', fontSize: '0.7rem'}}>
+ <span className="badge"style={{ background: '#F9E4D8', color: '#84301A', fontSize: '0.7rem'}}>
  {tr(lang, 'معدّل سحابياً ', 'Edited ')}
  </span>
  )}
@@ -772,7 +772,7 @@ export default function CommercialCatalogTab({ uid }: { uid: string }) {
  type="button"
  className="btn small"
  style={{
- background: isDirty ? '#16a34a': '#0a6b4e',
+ background: isDirty ? '#16a34a': '#5C3420',
  padding: '6px 10px',
  }}
  disabled={savingRowId === p.productId}

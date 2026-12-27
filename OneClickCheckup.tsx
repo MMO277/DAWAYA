@@ -220,8 +220,8 @@ export default function OneClickCheckup() {
  }
  return {
  level: 'safe'as const,
- color: '#0d9488',
- bg: '#f0fdfa',
+ color: '#84301A',
+ bg: '#FBF3E9',
  labelAr: 'آمن للاستخدام القياسي (Green / Safe)',
  labelEn: 'Green / Safe for Standard Dosing',
  angle: 35,
@@ -305,19 +305,19 @@ export default function OneClickCheckup() {
  <section
  className="card"
  style={{
- background: 'linear-gradient(135deg, #101E36 0%, #0f4c5c 100%)',
+ background: 'linear-gradient(135deg, #3A2113 0%, #3A2113 100%)',
  color: '#fff',
  borderRadius: '22px',
  padding: '24px 26px',
- borderBottom: '4px solid #138866',
+ borderBottom: '4px solid #84301A',
  }}
  >
  <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', flexWrap: 'wrap', gap: '14px'}}>
  <div>
  <span
  style={{
- background: '#138866',
- color: '#0f172a',
+ background: '#84301A',
+ color: '#241610',
  padding: '4px 12px',
  borderRadius: '99px',
  fontSize: '0.78rem',
@@ -333,7 +333,7 @@ export default function OneClickCheckup() {
  'One-Click Complete Medication Checkup Dashboard'
  )}
  </h1>
- <p className="small"style={{ margin: 0, color: '#cbd5e1'}}>
+ <p className="small"style={{ margin: 0, color: '#F3C6A5'}}>
  {tr(
  lang,
  'ابحث عن أي دواء من 26,572 مستحضر لفحص التحذيرات والتداخلات، مقارنة المثيل الأرخص، وضبط ساعة الجرعات الـ 24 ساعة في شاشة واحدة.',
@@ -345,9 +345,9 @@ export default function OneClickCheckup() {
  to="/scan"
  className="btn"
  style={{
- background: '#138866',
- color: '#101E36',
- border: '1px solid #9AE8E8',
+ background: '#84301A',
+ color: '#3A2113',
+ border: '1px solid #F0A173',
  fontWeight: 900,
  borderRadius: '12px',
  }}
@@ -358,7 +358,7 @@ export default function OneClickCheckup() {
 
  {/* Universal 26,572 DAWAYA Search Bar */}
  <div style={{ marginTop: '16px'}}>
- <label className="small"style={{ color: '#9AE8E8', fontWeight: 800, display: 'block', marginBottom: '6px'}}>
+ <label className="small"style={{ color: '#F0A173', fontWeight: 800, display: 'block', marginBottom: '6px'}}>
  <Icon name="search"size={15} style={{ verticalAlign: "-0.15em"}} /> {tr(lang, 'ابحث في جميع أدوية السوق المصري (26,572+ دواء):', 'Search All 26,572+ Egyptian Medicines:')}
  </label>
  <input
@@ -370,9 +370,9 @@ export default function OneClickCheckup() {
  width: '100%',
  padding: '11px 14px',
  borderRadius: '12px',
- background: '#0f172a',
+ background: '#241610',
  color: '#fff',
- border: '1.5px solid #138866',
+ border: '1.5px solid #84301A',
  fontWeight: 700,
  }}
  />
@@ -383,7 +383,7 @@ export default function OneClickCheckup() {
  key={it.i}
  type="button"
  className="chip"
- style={{ background: '#1e293b', color: '#fff', border: '1px solid #138866'}}
+ style={{ background: '#3A2113', color: '#fff', border: '1px solid #84301A'}}
  onClick={() => {
  setSelectedDawayaItem(it);
  setDawayaQuery('');
@@ -403,14 +403,14 @@ export default function OneClickCheckup() {
  gridTemplateColumns: 'repeat(auto-fit, minmax(220px, 1fr))',
  gap: '12px',
  marginTop: '14px',
- background: 'rgba(15, 23, 42, 0.65)',
+ background: 'rgba(36, 22, 16, 0.65)',
  padding: '14px',
  borderRadius: '16px',
  border: '1px solid rgba(255,255,255,0.14)',
  }}
  >
  <div>
- <label className="small"style={{ color: '#99f6e4', fontWeight: 800, display: 'block', marginBottom: '4px'}}>
+ <label className="small"style={{ color: '#F0A173', fontWeight: 800, display: 'block', marginBottom: '4px'}}>
  1. {tr(lang, 'أو اختر من المواد الفعالة المرجعية:', 'Or Select Reference Active Ingredient:')}
  </label>
  <SmartNativeSelect
@@ -424,9 +424,9 @@ export default function OneClickCheckup() {
  width: '100%',
  padding: '9px 12px',
  borderRadius: '10px',
- background: '#0f172a',
+ background: '#241610',
  color: '#fff',
- border: '1px solid #14b8a6',
+ border: '1px solid #A63D21',
  fontWeight: 700,
  }}
  >
@@ -439,7 +439,7 @@ export default function OneClickCheckup() {
  </div>
 
  <div>
- <label className="small"style={{ color: '#99f6e4', fontWeight: 800, display: 'block', marginBottom: '4px'}}>
+ <label className="small"style={{ color: '#F0A173', fontWeight: 800, display: 'block', marginBottom: '4px'}}>
  2. {tr(lang, 'اختر العبوة التجارية المصرية:', 'Select Commercial Package:')}
  </label>
  <SmartNativeSelect
@@ -452,9 +452,9 @@ export default function OneClickCheckup() {
  width: '100%',
  padding: '9px 12px',
  borderRadius: '10px',
- background: '#0f172a',
+ background: '#241610',
  color: '#fff',
- border: '1px solid #38bdf8',
+ border: '1px solid #B84A26',
  fontWeight: 700,
  }}
  >
@@ -467,7 +467,7 @@ export default function OneClickCheckup() {
  </div>
 
  <div>
- <label className="small"style={{ color: '#99f6e4', fontWeight: 800, display: 'block', marginBottom: '4px'}}>
+ <label className="small"style={{ color: '#F0A173', fontWeight: 800, display: 'block', marginBottom: '4px'}}>
  3. {tr(lang, 'فلاتر الأمان السريعة للمريض:', 'Quick Patient Safety Checks:')}
  </label>
  <div style={{ display: 'flex', gap: '6px', flexWrap: 'wrap'}}>
@@ -475,9 +475,9 @@ export default function OneClickCheckup() {
  type="button"
  onClick={() => setTakesCalciumIron((v) => !v)}
  style={{
- background: takesCalciumIron ? '#d97706': '#1e293b',
+ background: takesCalciumIron ? '#d97706': '#3A2113',
  color: '#fff',
- border: '1px solid #475569',
+ border: '1px solid #6B4E36',
  borderRadius: '8px',
  padding: '6px 10px',
  fontSize: '0.78rem',
@@ -491,9 +491,9 @@ export default function OneClickCheckup() {
  type="button"
  onClick={() => setHasPenicillinAllergy((v) => !v)}
  style={{
- background: hasPenicillinAllergy ? '#dc2626': '#1e293b',
+ background: hasPenicillinAllergy ? '#dc2626': '#3A2113',
  color: '#fff',
- border: '1px solid #475569',
+ border: '1px solid #6B4E36',
  borderRadius: '8px',
  padding: '6px 10px',
  fontSize: '0.78rem',
@@ -507,9 +507,9 @@ export default function OneClickCheckup() {
  type="button"
  onClick={() => setTakesWarfarin((v) => !v)}
  style={{
- background: takesWarfarin ? '#7c3aed': '#1e293b',
+ background: takesWarfarin ? '#B84A26': '#3A2113',
  color: '#fff',
- border: '1px solid #475569',
+ border: '1px solid #6B4E36',
  borderRadius: '8px',
  padding: '6px 10px',
  fontSize: '0.78rem',
@@ -539,7 +539,7 @@ export default function OneClickCheckup() {
  style={{
  gridColumn: 'span 1',
  borderRadius: '20px',
- border: '1.5px solid #cbd5e1',
+ border: '1.5px solid #F3C6A5',
  display: 'flex',
  flexDirection: 'column',
  justifyContent: 'space-between',
@@ -548,8 +548,8 @@ export default function OneClickCheckup() {
  >
  <div
  style={{
- background: 'linear-gradient(135deg, #f8fafc 0%, #f0fdfa 100%)',
- border: '2px dashed #138866',
+ background: 'linear-gradient(135deg, #FBF3E9 0%, #FBF3E9 100%)',
+ border: '2px dashed #84301A',
  borderRadius: '18px',
  padding: '20px',
  textAlign: 'center',
@@ -563,23 +563,23 @@ export default function OneClickCheckup() {
  justifyContent: 'space-between',
  width: '100%',
  maxWidth: '330px',
- background: 'linear-gradient(135deg, #ffffff 0%, #f1f5f9 80%)',
- border: '2px solid #138866',
- borderRight: '18px solid #138866',
+ background: 'linear-gradient(135deg, #ffffff 0%, #FBF3E9 80%)',
+ border: '2px solid #84301A',
+ borderRight: '18px solid #84301A',
  borderRadius: '14px',
  padding: '16px 18px',
- boxShadow: '0 14px 28px rgba(0, 191, 208, 0.16)',
+ boxShadow: '0 14px 28px rgba(166, 61, 33, 0.16)',
  textAlign: isAr ? 'right': 'left',
  }}
  >
  <div>
- <div style={{ fontSize: '0.72rem', fontWeight: 800, color: '#008B99', textTransform: 'uppercase'}}>
+ <div style={{ fontSize: '0.72rem', fontWeight: 800, color: '#84301A', textTransform: 'uppercase'}}>
  {displayedCompany || 'DAWAYA Verified'}
  </div>
- <div style={{ fontSize: '1.25rem', fontWeight: 900, color: '#0f172a', marginTop: '2px'}}>
+ <div style={{ fontSize: '1.25rem', fontWeight: 900, color: '#241610', marginTop: '2px'}}>
  {isAr ? displayedBrandAr : displayedBrandEn}
  </div>
- <div style={{ fontSize: '0.82rem', color: '#475569', fontWeight: 700, marginTop: '2px'}}>
+ <div style={{ fontSize: '0.82rem', color: '#6B4E36', fontWeight: 700, marginTop: '2px'}}>
  {displayedGeneric}
  </div>
  {displayedBarcode && (
@@ -587,7 +587,7 @@ export default function OneClickCheckup() {
  style={{
  fontFamily: 'monospace',
  fontSize: '0.78rem',
- color: '#0f766e',
+ color: '#5C3420',
  marginTop: '6px',
  fontWeight: 800,
  }}
@@ -598,8 +598,8 @@ export default function OneClickCheckup() {
  </div>
  <div
  style={{
- background: '#138866',
- color: '#101E36',
+ background: '#84301A',
+ color: '#3A2113',
  padding: '10px 12px',
  borderRadius: '10px',
  fontWeight: 900,
@@ -616,7 +616,7 @@ export default function OneClickCheckup() {
  <Link
  to={`/medicine/${displayedLinkId}`}
  className="btn small"
- style={{ background: '#101E36', color: '#fff', borderRadius: '99px'}}
+ style={{ background: '#3A2113', color: '#fff', borderRadius: '99px'}}
  >
  {tr(lang, 'فتح البطاقة الإكلينيكية الكاملة', 'Open Full Drug Profile')}
  </Link>
@@ -627,14 +627,14 @@ export default function OneClickCheckup() {
  {/* 24-Hour Circular Clock Schedule */}
  <div
  style={{
- background: '#f8fafc',
- border: '1px solid #e2e8f0',
+ background: '#FBF3E9',
+ border: '1px solid #F9E4D8',
  borderRadius: '16px',
  padding: '16px',
  }}
  >
  <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', flexWrap: 'wrap', gap: '6px', marginBottom: '10px'}}>
- <b style={{ fontSize: '1rem', color: '#0f172a'}}>
+ <b style={{ fontSize: '1rem', color: '#241610'}}>
  {tr(lang, 'ساعة مواعيد الجرعات الـ 24 ساعة', '24-Hour Dose Schedule')}
  </b>
  <div style={{ display: 'flex', gap: '4px', flexWrap: 'wrap'}}>
@@ -644,8 +644,8 @@ export default function OneClickCheckup() {
  type="button"
  onClick={() => setIntervalHours(h)}
  style={{
- background: intervalHours === h ? '#138866': '#e2e8f0',
- color: intervalHours === h ? '#ffffff': '#334155',
+ background: intervalHours === h ? '#84301A': '#F9E4D8',
+ color: intervalHours === h ? '#ffffff': '#5C3420',
  border: 'none',
  borderRadius: '6px',
  padding: '4px 8px',
@@ -666,19 +666,19 @@ export default function OneClickCheckup() {
  width: '96px',
  height: '96px',
  borderRadius: '50%',
- border: '6px solid #138866',
+ border: '6px solid #84301A',
  background: '#fff',
  display: 'flex',
  flexDirection: 'column',
  alignItems: 'center',
  justifyContent: 'center',
- boxShadow: '0 6px 16px rgba(0,191,208,0.15)',
+ boxShadow: '0 6px 16px rgba(166, 61, 33, 0.15)',
  }}
  >
- <span style={{ fontSize: '0.7rem', color: '#64748b', fontWeight: 700 }}>
+ <span style={{ fontSize: '0.7rem', color: '#7A5C44', fontWeight: 700 }}>
  {tr(lang, 'أول جرعة', 'First Dose')}
  </span>
- <span style={{ fontSize: '1.15rem', fontWeight: 900, color: '#0f172a', direction: 'ltr'}}>
+ <span style={{ fontSize: '1.15rem', fontWeight: 900, color: '#241610', direction: 'ltr'}}>
  {doseTimes[0]}
  </span>
  </div>
@@ -692,7 +692,7 @@ export default function OneClickCheckup() {
  <span
  key={t}
  style={{
- background: idx === 0 ? '#138866': '#101E36',
+ background: idx === 0 ? '#84301A': '#3A2113',
  color: '#fff',
  padding: '5px 11px',
  borderRadius: '99px',
@@ -713,7 +713,7 @@ export default function OneClickCheckup() {
  max={12}
  value={wakeUpHour}
  onChange={(e) => setWakeUpHour(Math.min(12, Math.max(5, parseInt(e.target.value, 10) || 8)))}
- style={{ width: '56px', padding: '3px 6px', borderRadius: '6px', border: '1px solid #cbd5e1', fontWeight: 800 }}
+ style={{ width: '56px', padding: '3px 6px', borderRadius: '6px', border: '1px solid #F3C6A5', fontWeight: 800 }}
  />
  <span className="small">{tr(lang, 'صباحاً', 'AM')}</span>
  </div>
@@ -727,7 +727,7 @@ export default function OneClickCheckup() {
  className="btn small"
  style={{
  flex: 1,
- background: 'linear-gradient(135deg, #0D1F38 0%, #138866 100%)',
+ background: 'linear-gradient(135deg, #3A2113 0%, #84301A 100%)',
  color: '#ffffff',
  fontWeight: 900,
  borderRadius: '10px',
@@ -757,7 +757,7 @@ export default function OneClickCheckup() {
  }}
  >
  <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center'}}>
- <b style={{ fontSize: '1.02rem', color: '#0f172a'}}>
+ <b style={{ fontSize: '1.02rem', color: '#241610'}}>
  {tr(lang, 'مؤشر أمان التداخلات والتحذيرات السريرية', 'Safety & Clinical Warnings Gauge')}
  </b>
  <span
@@ -779,7 +779,7 @@ export default function OneClickCheckup() {
  <path
  d="M 15 75 A 65 65 0 0 1 145 75"
  fill="none"
- stroke="#e2e8f0"
+ stroke="#F9E4D8"
  strokeWidth="14"
  strokeLinecap="round"
  />
@@ -792,13 +792,13 @@ export default function OneClickCheckup() {
  strokeDasharray="204"
  strokeDashoffset={safetyStatus.level === 'safe'? '60': safetyStatus.level === 'warning'? '30': '5'}
  />
- <circle cx="80"cy="75"r="7"fill="#0f172a"/>
+ <circle cx="80"cy="75"r="7"fill="#241610"/>
  <line
  x1="80"
  y1="75"
  x2={80 - 46 * Math.cos((safetyStatus.angle * Math.PI) / 180)}
  y2={75 - 46 * Math.sin((safetyStatus.angle * Math.PI) / 180)}
- stroke="#0f172a"
+ stroke="#241610"
  strokeWidth="4"
  strokeLinecap="round"
  />
@@ -813,7 +813,7 @@ export default function OneClickCheckup() {
  borderRadius: '12px',
  padding: '10px 12px',
  fontSize: '0.82rem',
- color: '#1e293b',
+ color: '#3A2113',
  fontWeight: 600,
  lineHeight: 1.5,
  }}
@@ -827,9 +827,9 @@ export default function OneClickCheckup() {
  style={{
  marginTop: '10px',
  paddingTop: '8px',
- borderTop: '1px dashed #cbd5e1',
+ borderTop: '1px dashed #F3C6A5',
  fontSize: '0.78rem',
- color: '#475569',
+ color: '#6B4E36',
  display: 'flex',
  justifyContent: 'space-between',
  flexWrap: 'wrap',
@@ -857,12 +857,12 @@ export default function OneClickCheckup() {
  }}
  >
  <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center'}}>
- <b style={{ fontSize: '1.02rem', color: '#0f172a'}}>
+ <b style={{ fontSize: '1.02rem', color: '#241610'}}>
  {tr(lang, 'موفر التكلفة بسعر الوحدة لنفس المادة والتركيز والشكل', 'Per-Unit Generic Saver')}
  </b>
  <span
  style={{
- background: '#0d9488',
+ background: '#84301A',
  color: '#fff',
  padding: '5px 14px',
  borderRadius: '99px',
@@ -894,7 +894,7 @@ export default function OneClickCheckup() {
  <div style={{ fontWeight: 900, fontSize: '1.05rem', color: '#166534'}}>
  {isAr ? cheapestGeneric.tradeNameAr : cheapestGeneric.tradeNameEn} ({cheapestGeneric.strength})
  </div>
- <div className="small"style={{ color: '#475569', marginTop: '2px'}}>
+ <div className="small"style={{ color: '#6B4E36', marginTop: '2px'}}>
  {tr(lang, 'السعر المرجعي:', 'Reference:')} <s>{displayedPrice || 198} EGP</s> →{''}
  <b style={{ color: '#15803d'}}>
  {tr(lang, 'سعر المثيل:', 'Generic:')} {cheapestGeneric.priceEgp} EGP
@@ -904,7 +904,7 @@ export default function OneClickCheckup() {
  <Link
  to="/cost-saver"
  className="btn small"
- style={{ background: '#0d9488', color: '#fff', borderRadius: '10px', fontWeight: 800 }}
+ style={{ background: '#84301A', color: '#fff', borderRadius: '10px', fontWeight: 800 }}
  >
  {tr(lang, 'عرض كل البدائل ←', 'View All Alternatives →')}
  </Link>
@@ -914,14 +914,14 @@ export default function OneClickCheckup() {
  </div>
  </div>
  <div className="card"style={{ padding: '14px 16px', display: 'flex', flexWrap: 'wrap', gap: '8px', alignItems: 'center', justifyContent: 'space-between'}}>
- <span style={{ fontSize: '0.84rem', fontWeight: 700, color: '#0D1F38'}}>
+ <span style={{ fontSize: '0.84rem', fontWeight: 700, color: '#3A2113'}}>
  {isAr ? 'خطوات إضافية سريعة لهذا الدواء:': 'Quick next actions for this medication:'}
  </span>
  <div style={{ display: 'flex', flexWrap: 'wrap', gap: '8px'}}>
- <Link to="/tracker"className="btn"style={{ background: '#138866', color: '#FFFFFF', textDecoration: 'none', fontWeight: 700 }}>
+ <Link to="/tracker"className="btn"style={{ background: '#84301A', color: '#FFFFFF', textDecoration: 'none', fontWeight: 700 }}>
  {isAr ? 'ضبط منبه الجرعات': 'Set Dose Alarm'}
  </Link>
- <Link to="/pharmacies"className="btn"style={{ background: '#0D1F38', color: '#FFFFFF', textDecoration: 'none', fontWeight: 700 }}>
+ <Link to="/pharmacies"className="btn"style={{ background: '#3A2113', color: '#FFFFFF', textDecoration: 'none', fontWeight: 700 }}>
  {isAr ? 'البحث في الصيدليات': 'Find in Pharmacies'}
  </Link>
  </div>

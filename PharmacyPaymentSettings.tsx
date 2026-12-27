@@ -126,7 +126,7 @@ export default function PharmacyPaymentSettings({
 
   if (loading) {
     return (
-      <div style={{ background: '#FFFFFF', padding: '16px', borderRadius: '14px', border: '1px solid #E2E8F0' }}>
+      <div style={{ background: '#FFFFFF', padding: '16px', borderRadius: '14px', border: '1px solid #F9E4D8' }}>
         بنحمّل إعدادات الدفع…
       </div>
     );
@@ -140,14 +140,14 @@ export default function PharmacyPaymentSettings({
   }
 
   const inputStyle: React.CSSProperties = {
-    border: '1px solid #CBD5E1', borderRadius: '10px', padding: '9px 12px',
+    border: '1px solid #F3C6A5', borderRadius: '10px', padding: '9px 12px',
     fontWeight: 700, fontSize: '0.86rem', width: '100%', boxSizing: 'border-box',
   };
 
   return (
-    <div style={{ background: '#FFFFFF', padding: '16px', borderRadius: '14px', border: '1px solid #E2E8F0', display: 'grid', gap: '12px' }}>
-      <strong style={{ fontSize: '0.92rem', color: '#0D1F38' }}>وسائل الدفع اللي العميل يختار منها</strong>
-      <div style={{ fontSize: '0.78rem', color: '#475569', fontWeight: 700, lineHeight: 1.8 }}>
+    <div style={{ background: '#FFFFFF', padding: '16px', borderRadius: '14px', border: '1px solid #F9E4D8', display: 'grid', gap: '12px' }}>
+      <strong style={{ fontSize: '0.92rem', color: '#3A2113' }}>وسائل الدفع اللي العميل يختار منها</strong>
+      <div style={{ fontSize: '0.78rem', color: '#6B4E36', fontWeight: 700, lineHeight: 1.8 }}>
         التحويل بيتم مباشرة لحساب صيدليتك، ودوايا ما بتستلمش الفلوس ولا بتخصم من العميل.
         إعدادات الحساب دي للمالك/المدير بس. ورقم الحساب مش بيظهر للعامة ولا للإدارة ولا للمندوب — بيظهر بس للعميل اللي عنده طلب مقبول عندك، بعد تأكيد الإجمالي النهائي.
       </div>
@@ -156,19 +156,19 @@ export default function PharmacyPaymentSettings({
           key={m}
           style={{
             display: 'flex', alignItems: 'center', gap: '10px', cursor: 'pointer',
-            border: methods[m] ? '2px solid #0a6b4e' : '1px solid #CBD5E1',
-            background: methods[m] ? '#ECFDF5' : '#FFFFFF',
-            borderRadius: '12px', padding: '11px 12px', fontWeight: 800, fontSize: '0.86rem', color: '#0D1F38',
+            border: methods[m] ? '2px solid #5C3420' : '1px solid #F3C6A5',
+            background: methods[m] ? '#FBF3E9' : '#FFFFFF',
+            borderRadius: '12px', padding: '11px 12px', fontWeight: 800, fontSize: '0.86rem', color: '#3A2113',
           }}
         >
           <input type="checkbox" checked={methods[m]} onChange={() => toggle(m)} />
           {PAYMENT_METHOD_LABELS[m]}
-          <span style={{ marginInlineStart: 'auto', fontSize: '0.74rem', color: methods[m] ? '#065F46' : '#64748B' }}>
+          <span style={{ marginInlineStart: 'auto', fontSize: '0.74rem', color: methods[m] ? '#3A2113' : '#7A5C44' }}>
             {methods[m] ? 'مفعّلة للعميل' : 'موقوفة'}
           </span>
         </label>
       ))}
-      <label style={{ display: 'grid', gap: '4px', fontSize: '0.8rem', fontWeight: 800, color: '#0D1F38' }}>
+      <label style={{ display: 'grid', gap: '4px', fontSize: '0.8rem', fontWeight: 800, color: '#3A2113' }}>
         رقم فودافون كاش بتاع الصيدلية
         <input
           type="tel" dir="ltr" inputMode="tel" autoComplete="off"
@@ -176,7 +176,7 @@ export default function PharmacyPaymentSettings({
           onChange={(e) => setVodafone(e.target.value)} style={inputStyle}
         />
       </label>
-      <label style={{ display: 'grid', gap: '4px', fontSize: '0.8rem', fontWeight: 800, color: '#0D1F38' }}>
+      <label style={{ display: 'grid', gap: '4px', fontSize: '0.8rem', fontWeight: 800, color: '#3A2113' }}>
         معرّف إنستاباي (InstaPay)
         <input
           type="text" dir="ltr" autoComplete="off"
@@ -184,7 +184,7 @@ export default function PharmacyPaymentSettings({
           onChange={(e) => setInstapay(e.target.value)} style={inputStyle}
         />
       </label>
-      <label style={{ display: 'grid', gap: '4px', fontSize: '0.8rem', fontWeight: 800, color: '#0D1F38' }}>
+      <label style={{ display: 'grid', gap: '4px', fontSize: '0.8rem', fontWeight: 800, color: '#3A2113' }}>
         اسم صاحب الحساب (بيظهر للعميل قبل التحويل عشان يتأكد)
         <input
           type="text" autoComplete="off" maxLength={80}
@@ -195,7 +195,7 @@ export default function PharmacyPaymentSettings({
       <button
         type="button" disabled={saving} onClick={() => void save()}
         style={{
-          background: '#138866', color: '#FFFFFF', border: 'none', borderRadius: '10px',
+          background: '#84301A', color: '#FFFFFF', border: 'none', borderRadius: '10px',
           padding: '11px', fontWeight: 800, fontSize: '0.86rem',
           cursor: saving ? 'not-allowed' : 'pointer', opacity: saving ? 0.65 : 1,
         }}

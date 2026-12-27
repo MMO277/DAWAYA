@@ -19,7 +19,7 @@ export default function PoisonFirstAidClinic() {
  <section
  className="card"
  style={{
- background: 'linear-gradient(135deg, #0D1F38 0%, #7f1d1d 55%, #dc2626 100%)',
+ background: 'linear-gradient(135deg, #3A2113 0%, #7f1d1d 55%, #dc2626 100%)',
  color: '#ffffff',
  borderRadius: '20px',
  padding: '28px 24px',
@@ -30,7 +30,7 @@ export default function PoisonFirstAidClinic() {
  <span style={{ background: 'rgba(255,255,255,0.2)', padding: '6px 14px', borderRadius: '30px', fontSize: '0.84rem', fontWeight: 700, color: '#fecaca'}}>
  {tr(lang, 'عيادة واستشاري السموم الإكلينيكية وطب الطوارئ (خبرة 40 عاماً)', 'Senior Clinical Toxicology & Emergency ER Clinic')}
  </span>
- <Link to="/clinics"className="btn small"style={{ background: '#ffffff', color: '#0D1F38', fontWeight: 800, textDecoration: 'none', borderRadius: '20px'}}>
+ <Link to="/clinics"className="btn small"style={{ background: '#ffffff', color: '#3A2113', fontWeight: 800, textDecoration: 'none', borderRadius: '20px'}}>
  {tr(lang, 'العودة لمجمع العيادات (14 عيادة)', 'Back to Clinics Hub')}
  </Link>
  </div>
@@ -51,7 +51,7 @@ export default function PoisonFirstAidClinic() {
  <a href="tel:123"className="btn small"style={{ background: '#ffffff', color: '#991b1b', fontWeight: 900, textDecoration: 'none', borderRadius: '10px'}}>
  إسعاف مصر الطارئ: 123
  </a>
- <a href="tel:137"className="btn small"style={{ background: '#CFD29D', color: '#0D1F38', fontWeight: 900, textDecoration: 'none', borderRadius: '10px'}}>
+ <a href="tel:137"className="btn small"style={{ background: '#CFD29D', color: '#3A2113', fontWeight: 900, textDecoration: 'none', borderRadius: '10px'}}>
  طوارئ وزارة الصحة والسموم: 137 / 0223640402
  </a>
  </div>
@@ -78,8 +78,8 @@ export default function PoisonFirstAidClinic() {
  padding: '14px',
  borderRadius: '14px',
  border: sel ? '2px solid #dc2626': '1px solid var(--line)',
- background: sel ? 'linear-gradient(135deg, #0D1F38 0%, #dc2626 100%)': '#ffffff',
- color: sel ? '#ffffff': '#0f172a',
+ background: sel ? 'linear-gradient(135deg, #3A2113 0%, #dc2626 100%)': '#ffffff',
+ color: sel ? '#ffffff': '#241610',
  cursor: 'pointer',
  }}
  >
@@ -115,7 +115,7 @@ export default function PoisonFirstAidClinic() {
 
  {activeTab === 'pill_overdose'&& (
  <section className="card"style={{ borderRadius: '16px', padding: '22px', marginBottom: '28px'}}>
- <h2 style={{ margin: '0 0 12px', fontSize: '1.35rem', fontWeight: 900, color: '#0D1F38'}}>
+ <h2 style={{ margin: '0 0 12px', fontSize: '1.35rem', fontWeight: 900, color: '#3A2113'}}>
  طوارئ بلع الطفل لشريط دواء (أدوية ضغط أو سكر الجد) أو بطارية مسطحة
  </h2>
  <p className="small"style={{ fontWeight: 600, lineHeight: 1.7 }}>
@@ -139,7 +139,7 @@ export default function PoisonFirstAidClinic() {
  </p>
  </div>
  <div style={{ background: 'var(--tint)', padding: '14px', borderRadius: '12px', border: '1px solid var(--line)'}}>
- <b style={{ color: '#0D1F38'}}> جدول الـ 5 جرعات لمصل السعار في مستشفى الحميات (تُؤخذ في عضلة الكتف وليس البطن!):</b>
+ <b style={{ color: '#3A2113'}}> جدول الـ 5 جرعات لمصل السعار في مستشفى الحميات (تُؤخذ في عضلة الكتف وليس البطن!):</b>
  <p className="small"style={{ margin: '4px 0 0', fontWeight: 700 }}>
  • الجرعة الأولى: اليوم 0 (يوم العضة فوراً).<br />
  • الجرعة الثانية: اليوم 3.<br />
@@ -153,7 +153,7 @@ export default function PoisonFirstAidClinic() {
 
  {activeTab === 'scorpion_jellyfish'&& (
  <section className="card"style={{ borderRadius: '16px', padding: '22px', marginBottom: '28px'}}>
- <h2 style={{ margin: '0 0 12px', fontSize: '1.35rem', fontWeight: 900, color: '#0D1F38'}}>
+ <h2 style={{ margin: '0 0 12px', fontSize: '1.35rem', fontWeight: 900, color: '#3A2113'}}>
  إسعاف لسعة قنديل البحر في المصيف، لدغة العقرب والثعبان، وحساسية النحل
  </h2>
  <p className="small"style={{ fontWeight: 600, lineHeight: 1.7 }}>
@@ -177,7 +177,7 @@ export default function PoisonFirstAidClinic() {
 
  {activeTab === 'heatstroke_electric'&& (
  <section className="card"style={{ borderRadius: '16px', padding: '22px', marginBottom: '28px'}}>
- <h2 style={{ margin: '0 0 12px', fontSize: '1.35rem', fontWeight: 900, color: '#0D1F38'}}>
+ <h2 style={{ margin: '0 0 12px', fontSize: '1.35rem', fontWeight: 900, color: '#3A2113'}}>
  إسعاف ضربة الشمس الحادة والصعق الكهربائي
  </h2>
  <p className="small"style={{ fontWeight: 600, lineHeight: 1.7 }}>

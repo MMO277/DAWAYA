@@ -185,7 +185,7 @@ export const NURSING_PROCEDURES: NursingProcedureRecord[] = [
  ar: 'تمارين التنفس العلاجي وتوسيع الرئة (Breathing Exercises)',
  en: 'Therapeutic Breathing & Airway Expansion Exercises',
  },
- domainColor: '#008B99',
+ domainColor: '#84301A',
  icon: 'lungs',
  title: {
  ar: 'تمارين التنفس الحجابي العميق والتنفس بشفاه مضمومة (Diaphragmatic & Pursed-Lip Breathing)',
@@ -262,7 +262,7 @@ export const NURSING_PROCEDURES: NursingProcedureRecord[] = [
  ar: 'تطبيقات الحرارة والبرودة (Heat & Cold Applications)',
  en: 'Heat & Cold Nursing Applications',
  },
- domainColor: '#0284c7',
+ domainColor: '#84301A',
  icon: '',
  title: {
  ar: 'الكمادات الفاترة والباردة لخفض الحرارة وتسكين الصداع (Tepid Sponge & Cold Compress)',
@@ -339,7 +339,7 @@ export const NURSING_PROCEDURES: NursingProcedureRecord[] = [
  ar: 'تطبيقات الحرارة والبرودة (Heat & Cold Applications)',
  en: 'Heat & Cold Nursing Applications',
  },
- domainColor: '#0284c7',
+ domainColor: '#84301A',
  icon: '',
  title: {
  ar: 'الكمادات الدافئة الرطبة للجيوب الأنفية والعضلات (Moist Heat Application)',
@@ -412,7 +412,7 @@ export const NURSING_PROCEDURES: NursingProcedureRecord[] = [
  ar: 'العلاج الطبيعي للصدر (Chest Physiotherapy - CPT)',
  en: 'Chest Physiotherapy (CPT) & Airway Clearance',
  },
- domainColor: '#0d9488',
+ domainColor: '#84301A',
  icon: 'lungs',
  title: {
  ar: 'العلاج الطبيعي للصدر: الأوضاع التصريفية والتربيت الكفي والسعال الموجّه (CPT & Huff Coughing)',
@@ -489,7 +489,7 @@ export const NURSING_PROCEDURES: NursingProcedureRecord[] = [
  ar: 'تسكين الألم غير الدوائي (Non-Pharmacological Pain Relief)',
  en: 'Non-Pharmacological Pain Relief Techniques',
  },
- domainColor: '#7c3aed',
+ domainColor: '#B84A26',
  icon: '',
  title: {
  ar: 'تقنيات تسكين الألم غير الدوائية: الاسترخاء التدريجي، الغرغرة الملحية، والوضعيات المريحة',
@@ -597,7 +597,7 @@ export default function SymptomNursingCareSystem() {
  className="card"
  style={{
  borderRadius: '20px',
- border: '2px solid #059669',
+ border: '2px solid #84301A',
  background: 'linear-gradient(180deg, #ffffff 0%, #f0fdf4 100%)',
  padding: '22px',
  }}
@@ -615,7 +615,7 @@ export default function SymptomNursingCareSystem() {
  <div>
  <span
  style={{
- background: '#059669',
+ background: '#84301A',
  color: '#fff',
  padding: '4px 12px',
  borderRadius: '99px',
@@ -625,7 +625,7 @@ export default function SymptomNursingCareSystem() {
  >
  {tr(lang, 'نظام الرعاية غير الدوائية والتدخلات التمريضية المبني على الأعراض', 'SYMPTOM-BASED NON-PHARMACOLOGICAL & NURSING CARE SYSTEM')}
  </span>
- <h2 style={{ margin: '8px 0 4px', color: '#064e3b', fontSize: '1.38rem'}}>
+ <h2 style={{ margin: '8px 0 4px', color: '#3A2113', fontSize: '1.38rem'}}>
  {tr(
  lang,
  '1. اختر الأعراض التي تعاني منها لعرض خطة الرعاية غير الدوائية والإجراءات التمريضية:',
@@ -680,9 +680,9 @@ export default function SymptomNursingCareSystem() {
  gap: '12px',
  padding: '14px',
  borderRadius: '16px',
- background: active ? '#ecfdf5': '#ffffff',
- border: active ? '2.5px solid #059669': '1.5px solid #cbd5e1',
- boxShadow: active ? '0 8px 20px rgba(5, 150, 105, 0.14)': 'none',
+ background: active ? '#FBF3E9': '#ffffff',
+ border: active ? '2.5px solid #84301A': '1.5px solid #F3C6A5',
+ boxShadow: active ? '0 8px 20px rgba(132, 48, 26, 0.14)': 'none',
  cursor: 'pointer',
  textAlign: isAr ? 'right': 'left',
  transition: 'all 0.2s ease',
@@ -691,7 +691,7 @@ export default function SymptomNursingCareSystem() {
  <span
  style={{
  fontSize: '1.65rem',
- background: active ? '#d1fae5': '#f1f5f9',
+ background: active ? '#d1fae5': '#FBF3E9',
  width: '44px',
  height: '44px',
  borderRadius: '12px',
@@ -705,13 +705,13 @@ export default function SymptomNursingCareSystem() {
  </span>
  <div style={{ flex: 1 }}>
  <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', gap: '6px'}}>
- <b style={{ fontSize: '0.98rem', color: '#0f172a'}}>{pick(sym.label, lang)}</b>
+ <b style={{ fontSize: '0.98rem', color: '#241610'}}>{pick(sym.label, lang)}</b>
  <span
  style={{
  width: '20px',
  height: '20px',
  borderRadius: '6px',
- background: active ? '#059669': '#e2e8f0',
+ background: active ? '#84301A': '#F9E4D8',
  color: active ? '#fff': 'transparent',
  display: 'inline-flex',
  alignItems: 'center',
@@ -740,11 +740,11 @@ export default function SymptomNursingCareSystem() {
  className="card"
  style={{
  borderRadius: '18px',
- borderTop: '4px solid #0d9488',
+ borderTop: '4px solid #84301A',
  padding: '20px',
  }}
  >
- <h3 style={{ margin: '0 0 12px', color: '#0f172a', fontSize: '1.2rem'}}>
+ <h3 style={{ margin: '0 0 12px', color: '#241610', fontSize: '1.2rem'}}>
  {tr(lang, '2. وسائل الرعاية غير الدوائية المباشرة للأعراض المختارة:', '2. Direct Non-Pharmacological Care Measures for Your Selected Symptoms:')}
  </h3>
  <div
@@ -758,16 +758,16 @@ export default function SymptomNursingCareSystem() {
  <div
  key={sym.id}
  style={{
- background: '#f8fafc',
- border: '1px solid #cbd5e1',
+ background: '#FBF3E9',
+ border: '1px solid #F3C6A5',
  borderRadius: '14px',
  padding: '14px',
  }}
  >
- <div style={{ fontWeight: 900, color: '#0f766e', fontSize: '0.96rem', marginBottom: '8px'}}>
+ <div style={{ fontWeight: 900, color: '#5C3420', fontSize: '0.96rem', marginBottom: '8px'}}>
  <Icon name={glyphName(sym.icon)} size={18} style={{ verticalAlign: '-0.15em', marginInlineEnd: 4 }} /> {pick(sym.label, lang)}
  </div>
- <ul style={{ margin: 0, paddingInlineStart: '18px', fontSize: '0.86rem', color: '#334155', lineHeight: 1.65 }}>
+ <ul style={{ margin: 0, paddingInlineStart: '18px', fontSize: '0.86rem', color: '#5C3420', lineHeight: 1.65 }}>
  {sym.nonPharmQuickTips.map((tip, i) => (
  <li key={i} style={{ marginBottom: '4px'}}>
  {pick(tip, lang)}
@@ -785,7 +785,7 @@ export default function SymptomNursingCareSystem() {
  <div
  className="card"
  style={{
- background: '#0f172a',
+ background: '#241610',
  color: '#fff',
  borderRadius: '18px',
  padding: '18px 20px',
@@ -797,10 +797,10 @@ export default function SymptomNursingCareSystem() {
  }}
  >
  <div>
- <h3 style={{ margin: 0, color: '#5eead4', fontSize: '1.25rem'}}>
+ <h3 style={{ margin: 0, color: '#D97B4F', fontSize: '1.25rem'}}>
  {tr(lang, '3. الإجراءات التمريضية المرتبطة بالأعراض (Clinical Nursing Procedures)', '3. Evidence-Based Clinical Nursing Procedures')}
  </h3>
- <p className="small"style={{ margin: '4px 0 0', color: '#cbd5e1'}}>
+ <p className="small"style={{ margin: '4px 0 0', color: '#F3C6A5'}}>
  {tr(
  lang,
  'يشمل كل إجراء تمريضي: دواعي الاستخدام، موانع الاستخدام، خطوات التنفيذ، الاحتياطات، والعلامات التحذيرية لمراجعة الطبيب.',
@@ -823,9 +823,9 @@ export default function SymptomNursingCareSystem() {
  type="button"
  onClick={() => setActiveDomainFilter(tab.id)}
  style={{
- background: activeDomainFilter === tab.id ? '#14b8a6': '#1e293b',
- color: activeDomainFilter === tab.id ? '#0f172a': '#e2e8f0',
- border: '1px solid #334155',
+ background: activeDomainFilter === tab.id ? '#A63D21': '#3A2113',
+ color: activeDomainFilter === tab.id ? '#241610': '#F9E4D8',
+ border: '1px solid #5C3420',
  borderRadius: '99px',
  padding: '6px 12px',
  fontSize: '0.8rem',
@@ -848,7 +848,7 @@ export default function SymptomNursingCareSystem() {
  borderRadius: '20px',
  borderTop: `5px solid ${proc.domainColor}`,
  padding: '22px',
- boxShadow: '0 10px 28px rgba(15, 23, 42, 0.05)',
+ boxShadow: '0 10px 28px rgba(36, 22, 16, 0.05)',
  }}
  >
  <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-start', flexWrap: 'wrap', gap: '10px', marginBottom: '14px'}}>
@@ -865,7 +865,7 @@ export default function SymptomNursingCareSystem() {
  >
  <Icon name={glyphName(proc.icon)} size={18} style={{ verticalAlign: '-0.15em', marginInlineEnd: 4 }} /> {pick(proc.domainBadge, lang)}
  </span>
- <h3 style={{ margin: '8px 0 4px', fontSize: '1.28rem', color: '#0f172a'}}>
+ <h3 style={{ margin: '8px 0 4px', fontSize: '1.28rem', color: '#241610'}}>
  {pick(proc.title, lang)}
  </h3>
  <p className="small muted"style={{ margin: 0 }}>
@@ -931,14 +931,14 @@ export default function SymptomNursingCareSystem() {
  {/* 3. Step-by-Step Execution */}
  <div
  style={{
- background: '#f8fafc',
- border: '1.5px solid #cbd5e1',
+ background: '#FBF3E9',
+ border: '1.5px solid #F3C6A5',
  borderRadius: '14px',
  padding: '16px',
  marginTop: '12px',
  }}
  >
- <b style={{ color: '#0f172a', fontSize: '0.98rem', display: 'block', marginBottom: '8px'}}>
+ <b style={{ color: '#241610', fontSize: '0.98rem', display: 'block', marginBottom: '8px'}}>
  {tr(lang, '3. خطوات التنفيذ التمريضية خطوة بخطوة (Step-by-Step Procedure):', '3. Step-by-Step Nursing Procedure Execution:')}
  </b>
  <div style={{ display: 'flex', flexDirection: 'column', gap: '8px'}}>
@@ -947,11 +947,11 @@ export default function SymptomNursingCareSystem() {
  key={i}
  style={{
  background: '#ffffff',
- border: '1px solid #e2e8f0',
+ border: '1px solid #F9E4D8',
  borderRadius: '10px',
  padding: '10px 12px',
  fontSize: '0.88rem',
- color: '#1e293b',
+ color: '#3A2113',
  fontWeight: 600,
  lineHeight: 1.55,
  }}
@@ -973,16 +973,16 @@ export default function SymptomNursingCareSystem() {
  {/* 4. Nursing Precautions */}
  <div
  style={{
- background: '#eff6ff',
- border: '1px solid #bfdbfe',
+ background: '#FBF3E9',
+ border: '1px solid #F3C6A5',
  borderRadius: '14px',
  padding: '14px',
  }}
  >
- <b style={{ color: '#1e40af', fontSize: '0.95rem', display: 'block', marginBottom: '6px'}}>
+ <b style={{ color: '#A63D21', fontSize: '0.95rem', display: 'block', marginBottom: '6px'}}>
  {tr(lang, '4. الاحتياطات ومعايير الأمان (Precautions):', '4. Nursing Precautions & Safety:')}
  </b>
- <ul style={{ margin: 0, paddingInlineStart: '18px', fontSize: '0.86rem', color: '#1e3a8a', lineHeight: 1.6 }}>
+ <ul style={{ margin: 0, paddingInlineStart: '18px', fontSize: '0.86rem', color: '#84301A', lineHeight: 1.6 }}>
  {proc.precautions.map((item, i) => (
  <li key={i} style={{ marginBottom: '4px'}}>{pick(item, lang)}</li>
  ))}
@@ -1016,15 +1016,15 @@ export default function SymptomNursingCareSystem() {
  className="card"
  style={{
  borderRadius: '18px',
- border: '1.5px solid #cbd5e1',
- background: '#f8fafc',
+ border: '1.5px solid #F3C6A5',
+ background: '#FBF3E9',
  padding: '18px 20px',
  }}
  >
- <b style={{ fontSize: '1rem', color: '#0f172a', display: 'block', marginBottom: '8px'}}>
+ <b style={{ fontSize: '1rem', color: '#241610', display: 'block', marginBottom: '8px'}}>
  {tr(lang, 'المراجع العلمية والتمريضية المعتمدة لهذا النظام (Evidence-Based Nursing References):', 'Evidence-Based Nursing & Clinical References:')}
  </b>
- <ul style={{ margin: 0, paddingInlineStart: '20px', fontSize: '0.85rem', color: '#334155', lineHeight: 1.7 }}>
+ <ul style={{ margin: 0, paddingInlineStart: '20px', fontSize: '0.85rem', color: '#5C3420', lineHeight: 1.7 }}>
  <li>
  <b>Perry, A. G., &amp; Potter, P. A.</b> — <i>Clinical Nursing Skills &amp; Techniques</i> (10th Ed., Elsevier): Heat &amp; Cold Applications, Tepid Sponge Bath, and Chest Physiotherapy (Postural Drainage, Percussion &amp; Huff Coughing).
  </li>

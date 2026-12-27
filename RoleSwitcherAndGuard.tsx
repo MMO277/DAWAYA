@@ -14,7 +14,7 @@ import { UnslopIcon } from './UnslopIcons';
 
 /**
  * Drawer & Dashboard "Switch Mode / تغيير الوضع"Control (Section 5)
- * Styled strictly in DAWAYA's Navy (#0D1F38), Emerald (#059669), and Sage-Gold (#CFD29D) palette.
+ * Styled strictly in DAWAYA's Navy (#3A2113), Emerald (#84301A), and Sage-Gold (#CFD29D) palette.
  */
 export function RoleModeSwitcher({ fullWidth = false }: { fullWidth?: boolean }) {
  const {
@@ -73,7 +73,7 @@ export function RoleModeSwitcher({ fullWidth = false }: { fullWidth?: boolean })
  padding: fullWidth ? '10px 14px': '7px 14px',
  borderRadius: fullWidth ? '14px': '999px',
  border: '1.5px solid rgba(207, 210, 157, 0.5)',
- background: 'linear-gradient(135deg, #0D1F38 0%, #0f5132 100%)',
+ background: 'linear-gradient(135deg, #3A2113 0%, #3A2113 100%)',
  color: '#ffffff',
  fontSize: '0.82rem',
  fontWeight: 800,
@@ -101,7 +101,7 @@ export function RoleModeSwitcher({ fullWidth = false }: { fullWidth?: boolean })
  position: 'fixed',
  inset: 0,
  zIndex: 999990,
- background: 'rgba(13, 31, 56, 0.75)',
+ background: 'rgba(58, 33, 19, 0.75)',
  backdropFilter: 'blur(6px)',
  display: 'flex',
  alignItems: 'center',
@@ -118,16 +118,16 @@ export function RoleModeSwitcher({ fullWidth = false }: { fullWidth?: boolean })
  maxHeight: '86vh',
  overflowY: 'auto',
  background: 'var(--card-bg, #ffffff)',
- color: 'var(--text, #0f172a)',
+ color: 'var(--text, #241610)',
  borderRadius: '22px',
- border: '2px solid #059669',
+ border: '2px solid #84301A',
  boxShadow: '0 24px 60px rgba(0, 0, 0, 0.45)',
  padding: '20px',
  }}
  >
  <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: '12px', marginBottom: '14px'}}>
  <div style={{ display: 'flex', alignItems: 'center', gap: '10px'}}>
- <UnslopIcon name="shield"size={24} color="#059669"/>
+ <UnslopIcon name="shield"size={24} color="#84301A"/>
  <div>
  <h3 style={{ margin: 0, fontSize: '1.08rem'}}>
  {isAr ? 'تغيير الوضع والواجهة النشطة (Switch Mode)': 'Switch Active Interface Mode'}
@@ -170,8 +170,8 @@ export function RoleModeSwitcher({ fullWidth = false }: { fullWidth?: boolean })
  textAlign: isAr ? 'right': 'left',
  padding: '14px 16px',
  borderRadius: '16px',
- border: isSelected ? '2px solid #059669': '1.5px solid var(--line)',
- background: isSelected ? 'rgba(16, 185, 129, 0.1)': 'var(--bg)',
+ border: isSelected ? '2px solid #84301A': '1.5px solid var(--line)',
+ background: isSelected ? 'rgba(132, 48, 26, 0.1)': 'var(--bg)',
  cursor: 'pointer',
  display: 'flex',
  alignItems: 'center',
@@ -184,7 +184,7 @@ export function RoleModeSwitcher({ fullWidth = false }: { fullWidth?: boolean })
  <UnslopIcon
  name={item.mode === 'admin'? 'shield': item.mode === 'pharmacy'? 'hospital': 'user'}
  size={18}
- color="#059669"
+ color="#84301A"
  />
  <span>{isAr ? item.labelAr : item.labelEn}</span>
  </div>
@@ -200,7 +200,7 @@ export function RoleModeSwitcher({ fullWidth = false }: { fullWidth?: boolean })
  borderRadius: '999px',
  fontSize: '0.72rem',
  fontWeight: 800,
- background: isSelected ? '#059669': 'rgba(15, 23, 42, 0.08)',
+ background: isSelected ? '#84301A': 'rgba(36, 22, 16, 0.08)',
  color: isSelected ? '#ffffff': 'var(--text)',
  flexShrink: 0,
  }}
@@ -258,12 +258,12 @@ export function RoleModeSwitcher({ fullWidth = false }: { fullWidth?: boolean })
  style={{
  padding: '12px',
  borderRadius: '14px',
- background: 'rgba(13, 148, 136, 0.06)',
- border: '1px solid rgba(13, 148, 136, 0.25)',
+ background: 'rgba(132, 48, 26, 0.06)',
+ border: '1px solid rgba(132, 48, 26, 0.25)',
  marginBottom: '12px',
  }}
  >
- <div className="small"style={{ fontWeight: 800, marginBottom: '6px', color: '#0f766e'}}>
+ <div className="small"style={{ fontWeight: 800, marginBottom: '6px', color: '#5C3420'}}>
  {isAr ? 'عضويات الصيدليات المعتمدة لحسابك:': 'Authorized Pharmacy Memberships:'}
  </div>
  <div style={{ display: 'grid', gap: '6px'}}>
@@ -282,7 +282,7 @@ export function RoleModeSwitcher({ fullWidth = false }: { fullWidth?: boolean })
  justifyContent: 'space-between',
  padding: '8px 12px',
  borderRadius: '10px',
- border: isCurrentPharm ? '1.5px solid #0d9488': '1px solid var(--line)',
+ border: isCurrentPharm ? '1.5px solid #84301A': '1px solid var(--line)',
  background: 'var(--card-bg)',
  cursor: 'pointer',
  textAlign: isAr ? 'right': 'left',
@@ -308,12 +308,12 @@ export function RoleModeSwitcher({ fullWidth = false }: { fullWidth?: boolean })
  style={{
  padding: '12px',
  borderRadius: '14px',
- background: 'rgba(16, 185, 129, 0.06)',
- border: '1px solid rgba(16, 185, 129, 0.25)',
+ background: 'rgba(132, 48, 26, 0.06)',
+ border: '1px solid rgba(132, 48, 26, 0.25)',
  marginBottom: '12px',
  }}
  >
- <div className="small"style={{ fontWeight: 800, marginBottom: '6px', color: '#059669'}}>
+ <div className="small"style={{ fontWeight: 800, marginBottom: '6px', color: '#84301A'}}>
  {isAr ? 'النطاق الجغرافي المعين (Regional Scope):': 'Assigned Regional Scope:'}
  </div>
  <div style={{ display: 'flex', flexWrap: 'wrap', gap: '6px'}}>
@@ -472,8 +472,8 @@ export function ProtectedRoute({
  if (requiredMode && activeMode !== requiredMode && authorizedRoles.length > 1) {
  return (
  <main className="wrap narrow"dir={isAr ? 'rtl': 'ltr'}>
- <div className="card stack"style={{ border: '1.5px solid #0d9488'}}>
- <h2 style={{ margin: 0, color: '#0f766e'}}>
+ <div className="card stack"style={{ border: '1.5px solid #84301A'}}>
+ <h2 style={{ margin: 0, color: '#5C3420'}}>
  {isAr ? 'تبديل الوضع مطلوب': 'Mode Switch Required'}
  </h2>
  <p className="muted">

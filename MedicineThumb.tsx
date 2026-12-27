@@ -89,7 +89,7 @@ function OfflineMedicineVectorFallback({ form, size }: { form?: string; size: nu
         width: '100%',
         height: '100%',
         borderRadius: 10,
-        background: 'linear-gradient(135deg, #f0fdf9 0%, #e0f2fe 100%)',
+        background: 'linear-gradient(135deg, #FBF3E9 0%, #F9E4D8 100%)',
         display: 'flex',
         flexDirection: 'column',
         alignItems: 'center',
@@ -99,36 +99,36 @@ function OfflineMedicineVectorFallback({ form, size }: { form?: string; size: nu
     >
       {isSyrup ? (
         <svg width={iconSize} height={iconSize} viewBox="0 0 48 48"fill="none">
-          <rect x="18"y="6"width="12"height="6"rx="2"fill="#0f766e"/>
-          <path d="M16 14h16l3 6v19a4 4 0 0 1-4 4H17a4 4 0 0 1-4-4V20l3-6Z"fill="#14b8a6"fillOpacity="0.18"stroke="#0f766e"strokeWidth="2.4"/>
-          <rect x="16"y="23"width="16"height="12"rx="2"fill="#ffffff"stroke="#0f766e"strokeWidth="1.6"/>
-          <path d="M24 26v6M21 29h6"stroke="#0d9488"strokeWidth="2.2"strokeLinecap="round"/>
+          <rect x="18"y="6"width="12"height="6"rx="2"fill="#5C3420"/>
+          <path d="M16 14h16l3 6v19a4 4 0 0 1-4 4H17a4 4 0 0 1-4-4V20l3-6Z"fill="#A63D21"fillOpacity="0.18"stroke="#5C3420"strokeWidth="2.4"/>
+          <rect x="16"y="23"width="16"height="12"rx="2"fill="#ffffff"stroke="#5C3420"strokeWidth="1.6"/>
+          <path d="M24 26v6M21 29h6"stroke="#84301A"strokeWidth="2.2"strokeLinecap="round"/>
         </svg>
       ) : isCream ? (
         <svg width={iconSize} height={iconSize} viewBox="0 0 48 48"fill="none">
-          <path d="M14 10h20l-2 24H16l-2-24Z"fill="#0ea5e9"fillOpacity="0.16"stroke="#0369a1"strokeWidth="2.4"strokeLinejoin="round"/>
-          <rect x="19"y="34"width="10"height="6"rx="2"fill="#0369a1"/>
-          <path d="M20 21h8M24 17v8"stroke="#0284c7"strokeWidth="2.2"strokeLinecap="round"/>
+          <path d="M14 10h20l-2 24H16l-2-24Z"fill="#A63D21"fillOpacity="0.16"stroke="#84301A"strokeWidth="2.4"strokeLinejoin="round"/>
+          <rect x="19"y="34"width="10"height="6"rx="2"fill="#84301A"/>
+          <path d="M20 21h8M24 17v8"stroke="#84301A"strokeWidth="2.2"strokeLinecap="round"/>
         </svg>
       ) : isVial ? (
         <svg width={iconSize} height={iconSize} viewBox="0 0 48 48"fill="none">
-          <rect x="17"y="7"width="14"height="5"rx="2"fill="#0f766e"/>
-          <rect x="15"y="14"width="18"height="26"rx="4"fill="#10b981"fillOpacity="0.16"stroke="#0f766e"strokeWidth="2.4"/>
-          <path d="M15 27h18"stroke="#0f766e"strokeWidth="1.8"strokeDasharray="3 2"/>
-          <path d="M24 18v6M21 21h6"stroke="#0d9488"strokeWidth="2.1"strokeLinecap="round"/>
+          <rect x="17"y="7"width="14"height="5"rx="2"fill="#5C3420"/>
+          <rect x="15"y="14"width="18"height="26"rx="4"fill="#84301A"fillOpacity="0.16"stroke="#5C3420"strokeWidth="2.4"/>
+          <path d="M15 27h18"stroke="#5C3420"strokeWidth="1.8"strokeDasharray="3 2"/>
+          <path d="M24 18v6M21 21h6"stroke="#84301A"strokeWidth="2.1"strokeLinecap="round"/>
         </svg>
       ) : isDrop ? (
         <svg width={iconSize} height={iconSize} viewBox="0 0 48 48"fill="none">
-          <path d="M24 8c5 7 11 14 11 21a11 11 0 1 1-22 0c0-7 6-14 11-21Z"fill="#0ea5e9"fillOpacity="0.18"stroke="#0284c7"strokeWidth="2.4"/>
-          <path d="M20 31a4 4 0 0 0 4 4"stroke="#0284c7"strokeWidth="2.2"strokeLinecap="round"/>
+          <path d="M24 8c5 7 11 14 11 21a11 11 0 1 1-22 0c0-7 6-14 11-21Z"fill="#A63D21"fillOpacity="0.18"stroke="#84301A"strokeWidth="2.4"/>
+          <path d="M20 31a4 4 0 0 0 4 4"stroke="#84301A"strokeWidth="2.2"strokeLinecap="round"/>
         </svg>
       ) : (
         <svg width={iconSize} height={iconSize} viewBox="0 0 48 48"fill="none">
-          <rect x="8"y="12"width="32"height="24"rx="6"fill="#14b8a6"fillOpacity="0.16"stroke="#0f766e"strokeWidth="2.4"/>
-          <path d="M24 12v24"stroke="#0f766e"strokeWidth="2.2"/>
-          <rect x="12"y="17"width="8"height="4"rx="2"fill="#0f766e"/>
-          <circle cx="32"cy="24"r="5"fill="#ffffff"stroke="#0d9488"strokeWidth="2"/>
-          <path d="M30 24h4M32 22v4"stroke="#0d9488"strokeWidth="1.8"strokeLinecap="round"/>
+          <rect x="8"y="12"width="32"height="24"rx="6"fill="#A63D21"fillOpacity="0.16"stroke="#5C3420"strokeWidth="2.4"/>
+          <path d="M24 12v24"stroke="#5C3420"strokeWidth="2.2"/>
+          <rect x="12"y="17"width="8"height="4"rx="2"fill="#5C3420"/>
+          <circle cx="32"cy="24"r="5"fill="#ffffff"stroke="#84301A"strokeWidth="2"/>
+          <path d="M30 24h4M32 22v4"stroke="#84301A"strokeWidth="1.8"strokeLinecap="round"/>
         </svg>
       )}
     </div>
@@ -251,7 +251,7 @@ export function Realistic3DMedicineThumb({
         height: size,
         borderRadius: 14,
         background: '#ffffff',
-        border: '1px solid #e2e8f0',
+        border: '1px solid #F9E4D8',
         padding: 4,
         display: 'inline-flex',
         alignItems: 'center',

@@ -828,8 +828,8 @@ export default function ChatWidget({ initialOpen = null }: { initialOpen?: 'assi
                 justifyContent: 'space-between',
                 gap: '8px',
                 flexWrap: 'wrap',
-                background: 'var(--tint, #f1f5f9)',
-                border: '1px solid var(--line, #cbd5e1)',
+                background: 'var(--tint, #FBF3E9)',
+                border: '1px solid var(--line, #F3C6A5)',
                 borderRadius: '10px',
                 padding: '8px 10px',
                 fontSize: '0.84rem',
@@ -860,9 +860,9 @@ export default function ChatWidget({ initialOpen = null }: { initialOpen?: 'assi
                 style={{
                   padding: '4px 8px',
                   borderRadius: '6px',
-                  border: '1px solid var(--line, #cbd5e1)',
+                  border: '1px solid var(--line, #F3C6A5)',
                   background: 'var(--card-bg, #fff)',
-                  color: 'var(--ink, #12303f)',
+                  color: 'var(--ink, #3A2113)',
                   fontSize: '0.8rem',
                   fontWeight: 600,
                   maxWidth: '185px',
@@ -946,7 +946,7 @@ export default function ChatWidget({ initialOpen = null }: { initialOpen?: 'assi
                 type="button"
                 className="expand-btn"
                 onClick={() => setVoiceCallOpen(true)}
-                style={{ background: '#10b981', color: '#ffffff', borderColor: '#059669'}}
+                style={{ background: '#84301A', color: '#ffffff', borderColor: '#84301A'}}
                 title={isAr ? 'مكالمة صوتية': 'Voice Call'}
                 aria-label={isAr ? 'مكالمة صوتية': 'Voice Call'}
               >
@@ -1084,14 +1084,14 @@ export default function ChatWidget({ initialOpen = null }: { initialOpen?: 'assi
                         padding: '12px 14px',
                         borderRadius: '14px',
                         background: 'var(--ai-triage-bg)',
-                        border: '1.5px solid #138866',
+                        border: '1.5px solid #84301A',
                       }}
                     >
                       <div
                         style={{
                           fontSize: '0.8rem',
                           fontWeight: 900,
-                          color: '#0D1F38',
+                          color: '#3A2113',
                           marginBottom: '8px',
                         }}
                       >
@@ -1107,14 +1107,14 @@ export default function ChatWidget({ initialOpen = null }: { initialOpen?: 'assi
                             style={{
                               padding: '7px 12px',
                               borderRadius: '12px',
-                              border: '1.5px solid #0f766e',
+                              border: '1.5px solid #5C3420',
                               background: 'var(--ai-triage-chip-bg)',
-                              color: '#0D1F38',
+                              color: '#3A2113',
                               fontWeight: 800,
                               fontSize: '0.8rem',
                               cursor: loading ? 'not-allowed': 'pointer',
                               textAlign: 'right',
-                              boxShadow: '0 2px 5px rgba(13, 31, 56, 0.06)',
+                              boxShadow: '0 2px 5px rgba(58, 33, 19, 0.06)',
                             }}
                           >
                             {isAr ? fp.labelAr : fp.labelEn}
@@ -1131,7 +1131,7 @@ export default function ChatWidget({ initialOpen = null }: { initialOpen?: 'assi
                           gap: '6px',
                           marginTop: '10px',
                           paddingTop: '8px',
-                          borderTop: '1px solid rgba(19, 136, 102, 0.2)',
+                          borderTop: '1px solid rgba(132, 48, 26, 0.2)',
                         }}
                       >
                         {m.links.map((l, k) => {
@@ -1147,12 +1147,12 @@ export default function ChatWidget({ initialOpen = null }: { initialOpen?: 'assi
                                 alignItems: 'center',
                                 padding: '6px 12px',
                                 borderRadius: '18px',
-                                background: 'linear-gradient(135deg, #0D1F38 0%, #138866 100%)',
+                                background: 'linear-gradient(135deg, #3A2113 0%, #84301A 100%)',
                                 color: '#ffffff',
                                 fontWeight: 800,
                                 fontSize: '0.78rem',
                                 textDecoration: 'none',
-                                boxShadow: '0 2px 6px rgba(13, 31, 56, 0.15)',
+                                boxShadow: '0 2px 6px rgba(58, 33, 19, 0.15)',
                               }}
                             >
                               {hasEmoji ? lbl : `${lbl}`}
@@ -1211,7 +1211,7 @@ export default function ChatWidget({ initialOpen = null }: { initialOpen?: 'assi
                 <div
                   style={{
                     height: '6px',
-                    background: '#e2e8f0',
+                    background: '#F9E4D8',
                     borderRadius: '999px',
                     overflow: 'hidden',
                   }}
@@ -1220,7 +1220,7 @@ export default function ChatWidget({ initialOpen = null }: { initialOpen?: 'assi
                     style={{
                       width: `${uploadProgress}%`,
                       height: '100%',
-                      background: '#0284c7',
+                      background: '#84301A',
                       transition: 'width 0.25s ease',
                     }}
                   />
@@ -1257,9 +1257,9 @@ export default function ChatWidget({ initialOpen = null }: { initialOpen?: 'assi
                 onClick={() => ask(sc.prompt)}
                 disabled={loading}
                 style={{
-                  background: sc.isUploadTrigger ? '#e0f2fe': '#f0fdf4',
-                  borderColor: sc.isUploadTrigger ? '#0284c7': '#16a34a',
-                  color: sc.isUploadTrigger ? '#0369a1': '#15803d',
+                  background: sc.isUploadTrigger ? '#F9E4D8': '#f0fdf4',
+                  borderColor: sc.isUploadTrigger ? '#84301A': '#16a34a',
+                  color: sc.isUploadTrigger ? '#84301A': '#15803d',
                   fontWeight: 700,
                   whiteSpace: 'nowrap',
                   flexShrink: 0,

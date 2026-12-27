@@ -185,7 +185,7 @@ export default function ListenLearn() {
  <button
  type="button"
  className="btn"
- style={{ background: '#0284c7', borderColor: '#0284c7', color: '#fff'}}
+ style={{ background: '#84301A', borderColor: '#84301A', color: '#fff'}}
  onClick={resumePlayback}
  >
  ▶ {lang === 'ar'? 'استئناف': 'Resume'}

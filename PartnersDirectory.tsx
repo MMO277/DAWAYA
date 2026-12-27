@@ -233,7 +233,7 @@ export default function PartnersDirectoryPage() {
  <header
  className="card"
  style={{
- background: 'linear-gradient(135deg, #0f172a 0%, #115e59 100%)',
+ background: 'linear-gradient(135deg, #241610 0%, #5C3420 100%)',
  color: '#ffffff',
  padding: '24px',
  borderRadius: '18px',
@@ -244,9 +244,9 @@ export default function PartnersDirectoryPage() {
  <span
  className="badge"
  style={{
- background: 'rgba(20, 184, 166, 0.25)',
- color: '#5eead4',
- border: '1px solid rgba(94, 234, 212, 0.4)',
+ background: 'rgba(166, 61, 33, 0.25)',
+ color: '#D97B4F',
+ border: '1px solid rgba(217, 123, 79, 0.4)',
  fontWeight: 700,
  }}
  >
@@ -259,7 +259,7 @@ export default function PartnersDirectoryPage() {
  'Participating Pharmacy Network & Healthcare Partners'
  )}
  </h1>
- <p className="small"style={{ margin: 0, color: '#cbd5e1', maxWidth: '70ch'}}>
+ <p className="small"style={{ margin: 0, color: '#F3C6A5', maxWidth: '70ch'}}>
  {isAr
  ? 'استكشف الصيدليات المعتمدة ومعامل التحاليل والمراكز الصحية المشاركة في محافظتك، وتحقق من الفروع القريبة وخدمات التوصيل المنزلي وفق معايير السلامة الدوائية.'
  : 'Discover participating pharmacies, laboratories, and healthcare providers covering your governorate and city.'}
@@ -267,7 +267,7 @@ export default function PartnersDirectoryPage() {
  </div>
 
  <div className="row wrapRow"style={{ gap: '8px'}}>
- <Link to="/pharmacy-portal"className="btn"style={{ background: '#10b981', borderColor: '#10b981', color: '#ffffff', fontWeight: 800 }}>
+ <Link to="/pharmacy-portal"className="btn"style={{ background: '#84301A', borderColor: '#84301A', color: '#ffffff', fontWeight: 800 }}>
  {isAr ? 'بوابة الصيدليات والفرنشايز': 'Pharmacy Owner Portal'}
  </Link>
  <Link to="/medicines"className="btn light"style={{ fontWeight: 800 }}>
@@ -283,7 +283,7 @@ export default function PartnersDirectoryPage() {
  className="btn small"
  style={{
  background: activeTab === 'directory'? '#ffffff': 'rgba(255,255,255,0.12)',
- color: activeTab === 'directory'? '#0f172a': '#ffffff',
+ color: activeTab === 'directory'? '#241610': '#ffffff',
  fontWeight: 700,
  }}
  onClick={() => setSp({ tab: 'directory'})}
@@ -296,7 +296,7 @@ export default function PartnersDirectoryPage() {
  className="btn small"
  style={{
  background: activeTab === 'nearby'? '#ffffff': 'rgba(255,255,255,0.12)',
- color: activeTab === 'nearby'? '#0f172a': '#ffffff',
+ color: activeTab === 'nearby'? '#241610': '#ffffff',
  fontWeight: 700,
  }}
  onClick={() => setSp({ tab: 'nearby'})}
@@ -309,7 +309,7 @@ export default function PartnersDirectoryPage() {
  className="btn small"
  style={{
  background: activeTab === 'orders'? '#ffffff': 'rgba(255,255,255,0.12)',
- color: activeTab === 'orders'? '#0f172a': '#ffffff',
+ color: activeTab === 'orders'? '#241610': '#ffffff',
  fontWeight: 700,
  }}
  onClick={() => setSp({ tab: 'orders'})}
@@ -577,7 +577,7 @@ export default function PartnersDirectoryPage() {
  <div key={b.id} className="card stack"style={{ justifyContent: 'space-between', gap: '10px'}}>
  <div>
  <div className="row wrapRow"style={{ justifyContent: 'space-between', gap: '6px'}}>
- <span className="badge"style={{ background: '#e0f2fe', color: '#0369a1', fontWeight: 700 }}>
+ <span className="badge"style={{ background: '#F9E4D8', color: '#84301A', fontWeight: 700 }}>
  {govMeta ? (isAr ? govMeta.nameAr : govMeta.nameEn) : b.governorateId} — {b.city}
  </span>
  {distKm !== null && (
@@ -591,7 +591,7 @@ export default function PartnersDirectoryPage() {
  {isAr ? b.nameAr : b.nameEn}
  </h3>
  {parentPartner && (
- <div className="small"style={{ color: '#0d9488', fontWeight: 700 }}>
+ <div className="small"style={{ color: '#84301A', fontWeight: 700 }}>
  {isAr ? parentPartner.nameAr : parentPartner.nameEn}
  </div>
  )}
@@ -612,7 +612,7 @@ export default function PartnersDirectoryPage() {
  <a
  href={`tel:${b.phone.replace(/\s+/g, '')}`}
  className="btn small"
- style={{ flex: '1 1 125px', textAlign: 'center', background: '#0D1F38', borderColor: '#0D1F38', color: '#CFD29D', fontWeight: 900 }}
+ style={{ flex: '1 1 125px', textAlign: 'center', background: '#3A2113', borderColor: '#3A2113', color: '#CFD29D', fontWeight: 900 }}
  >
  {b.phone}
  </a>
@@ -668,7 +668,7 @@ export default function PartnersDirectoryPage() {
  </div>
 
  <div style={{ padding: '14px', borderRadius: '12px', background: 'var(--tint)', border: '1px solid var(--line)'}}>
- <b style={{ color: '#0D1F38', fontSize: '1.05rem', display: 'block'}}> {isAr ? 'طوارئ وزارة الصحة وبنوك الدم': 'MOH Emergency & Blood Bank'}</b>
+ <b style={{ color: '#3A2113', fontSize: '1.05rem', display: 'block'}}> {isAr ? 'طوارئ وزارة الصحة وبنوك الدم': 'MOH Emergency & Blood Bank'}</b>
  <span className="small muted">{isAr ? 'أماكن أسرّة الرعاية المركزة وبنوك الدم': 'ICU beds and emergency blood supply'}</span>
  <div style={{ marginTop: '8px'}}>
  <a href="tel:137"className="btn small ghost"style={{ fontWeight: 800 }}>
@@ -678,7 +678,7 @@ export default function PartnersDirectoryPage() {
  </div>
 
  <div style={{ padding: '14px', borderRadius: '12px', background: 'var(--tint)', border: '1px solid var(--line)'}}>
- <b style={{ color: '#0D1F38', fontSize: '1.05rem', display: 'block'}}> {isAr ? 'هيئة الدواء المصرية (EDA)': 'Egyptian Drug Authority Hotline'}</b>
+ <b style={{ color: '#3A2113', fontSize: '1.05rem', display: 'block'}}> {isAr ? 'هيئة الدواء المصرية (EDA)': 'Egyptian Drug Authority Hotline'}</b>
  <span className="small muted">{isAr ? 'البلاغ عن الأدوية المغشوشة والنواقص والأعراض': 'Report shortages & adverse drug reactions'}</span>
  <div style={{ marginTop: '8px'}}>
  <a href="tel:15301"className="btn small ghost"style={{ fontWeight: 800 }}>
@@ -705,7 +705,7 @@ export default function PartnersDirectoryPage() {
  <b>{pc.nameAr}</b>
  <div className="small muted"> {pc.loc} · 24 ساعة مجاناً</div>
  <div style={{ marginTop: '8px'}}>
- <a href={`tel:${pc.tel}`} className="btn small"style={{ background: '#138866', color: '#fff', fontWeight: 800 }}>
+ <a href={`tel:${pc.tel}`} className="btn small"style={{ background: '#84301A', color: '#fff', fontWeight: 800 }}>
  {isAr ? `اتصال سريع (${pc.tel})`: `Call ${pc.tel}`}
  </a>
  </div>
@@ -732,10 +732,10 @@ export default function PartnersDirectoryPage() {
  <div className="small muted">الخط الساخن الموحد: {ph.tel}</div>
  </div>
  <div className="row wrapRow"style={{ gap: '6px'}}>
- <a href={`tel:${ph.tel}`} className="btn small"style={{ background: '#0D1F38', color: '#CFD29D', fontWeight: 800 }}>
+ <a href={`tel:${ph.tel}`} className="btn small"style={{ background: '#3A2113', color: '#CFD29D', fontWeight: 800 }}>
  {ph.tel}
  </a>
- <a href={`https://wa.me/${ph.wa}`} target="_blank"rel="noopener noreferrer"className="btn small"style={{ background: '#138866', color: '#fff', fontWeight: 800 }}>
+ <a href={`https://wa.me/${ph.wa}`} target="_blank"rel="noopener noreferrer"className="btn small"style={{ background: '#84301A', color: '#fff', fontWeight: 800 }}>
  واتساب
  </a>
  </div>
@@ -784,7 +784,7 @@ export default function PartnersDirectoryPage() {
  const activeIdx = stages.findIndex((s) => s.key === normStatus);
 
  return (
- <div key={ord.id} className="subcard stack"style={{ borderInlineStart: '4px solid #0d9488', gap: '12px'}}>
+ <div key={ord.id} className="subcard stack"style={{ borderInlineStart: '4px solid #84301A', gap: '12px'}}>
  <div className="row wrapRow"style={{ justifyContent: 'space-between', alignItems: 'center'}}>
  <div>
  <b dir="ltr">{ord.orderNumber}</b> —{''}
@@ -818,11 +818,11 @@ export default function PartnersDirectoryPage() {
  style={{
  padding: '8px 10px',
  borderRadius: '10px',
- border: isCurrent ? '2px solid #059669': '1px solid var(--line)',
- background: isDone ? 'rgba(16, 185, 129, 0.12)': 'var(--card-bg)',
+ border: isCurrent ? '2px solid #84301A': '1px solid var(--line)',
+ background: isDone ? 'rgba(132, 48, 26, 0.12)': 'var(--card-bg)',
  fontSize: '0.76rem',
  fontWeight: isDone ? 800 : 600,
- color: isDone ? '#047857': '#64748b',
+ color: isDone ? '#5C3420': '#7A5C44',
  textAlign: 'center',
  }}
  >
@@ -932,14 +932,14 @@ export function PartnerPublicProfilePage() {
  </div>
 
  {/* Partner Profile Hero Card */}
- <section className="card stack"style={{ borderTop: '4px solid #0d9488', gap: '16px'}}>
+ <section className="card stack"style={{ borderTop: '4px solid #84301A', gap: '16px'}}>
  {partner.display.showCoverImage && partner.coverImageUrl && (
  <div
  style={{
  height: '180px',
  borderRadius: '12px',
  overflow: 'hidden',
- background: '#0f172a',
+ background: '#241610',
  }}
  >
  <img
@@ -959,7 +959,7 @@ export function PartnerPublicProfilePage() {
  height: '72px',
  borderRadius: '14px',
  border: '1px solid var(--line)',
- background: '#f8fafc',
+ background: '#FBF3E9',
  display: 'flex',
  alignItems: 'center',
  justifyContent: 'center',
@@ -1017,7 +1017,7 @@ export function PartnerPublicProfilePage() {
  target="_blank"
  rel="noopener noreferrer"
  className="btn"
- style={{ background: '#0d9488'}}
+ style={{ background: '#84301A'}}
  >
  
  {isAr
@@ -1245,13 +1245,13 @@ export function PublicPartnerPlacementSection({
  // linking to the Partner & Pharmacy Network Directory without any fake/hardcoded companies.
  if (matchingPartners.length === 0) {
  return (
- <section className="card highlight-card"style={{ borderTop: '3px solid #0d9488'}}>
+ <section className="card highlight-card"style={{ borderTop: '3px solid #84301A'}}>
  <div
  className="row wrapRow"
  style={{ justifyContent: 'space-between', alignItems: 'center', gap: '12px'}}
  >
  <div>
- <span className="badge"style={{ background: '#ccfbf1', color: '#0f766e', fontWeight: 700 }}>
+ <span className="badge"style={{ background: '#F9E4D8', color: '#5C3420', fontWeight: 700 }}>
  {tr(lang,'شبكة الصيدليات والشركاء الصحيين','Pharmacy & Healthcare Partner Network')}
  </span>
  <h2 style={{ margin: '6px 0 4px'}}>
@@ -1267,7 +1267,7 @@ export function PublicPartnerPlacementSection({
  : 'Explore participating pharmacies, nearby branches in your governorate, and our "Find This Medication"network.'}
  </p>
  </div>
- <Link to="/pharmacies"className="btn"style={{ background: '#0d9488'}}>
+ <Link to="/pharmacies"className="btn"style={{ background: '#84301A'}}>
  {tr(lang,'افتح دليل الشركاء والصيدليات ←','Open Partner Directory →')}
  </Link>
  </div>
@@ -1276,10 +1276,10 @@ export function PublicPartnerPlacementSection({
  }
 
  return (
- <section className="card highlight-card stack"style={{ borderTop: '4px solid #0d9488', gap: '14px'}}>
+ <section className="card highlight-card stack"style={{ borderTop: '4px solid #84301A', gap: '14px'}}>
  <div className="row wrapRow"style={{ justifyContent: 'space-between', alignItems: 'center', gap: '10px'}}>
  <div>
- <span className="badge"style={{ background: '#ccfbf1', color: '#0f766e', fontWeight: 700 }}>
+ <span className="badge"style={{ background: '#F9E4D8', color: '#5C3420', fontWeight: 700 }}>
  {tr(lang,'الشركاء الصحيون وشبكة الصيدليات المعتمدة','Approved Healthcare Partners & Pharmacies')}
  </span>
  <h2 style={{ margin: '4px 0 0'}}>

@@ -63,18 +63,18 @@ import {
 
 const STATUS_BADGE: Record<string, { label: string; bg: string; color: string }> = {
  pending: { label: 'طلب جديد — بانتظار رد الصيدلية', bg: '#FEF3C7', color: '#92400E'},
- ready: { label: 'تم التأكيد والتجهيز — ظهر العنوان تلقائيًا للمندوب', bg: '#D1FAE5', color: '#065F46'},
+ ready: { label: 'تم التأكيد والتجهيز — ظهر العنوان تلقائيًا للمندوب', bg: '#D1FAE5', color: '#3A2113'},
  awaiting_customer: { label: 'بانتظار موافقتك على المتوفر', bg: '#FEF3C7', color: '#92400E'},
  partial_ready: { label: 'تم تجهيز المتوفر فقط (توجد نواقص)', bg: '#FEF3C7', color: '#92400E'},
  customer_declined: { label: 'رفضت الطلب — رجع المخزون للصيدلية', bg: '#FEE2E2', color: '#991B1B'},
  rejected: { label: 'اعتذرت الصيدلية عن الطلب', bg: '#FEE2E2', color: '#991B1B'},
- picked_up: { label: 'استلمه المندوب — في الطريق إليك', bg: '#CFFAFE', color: '#155E75'},
- delivered: { label: 'تم التوصيل والاستلام بالكامل', bg: '#D1FAE5', color: '#065F46'},
- partial_return: { label: 'تم التسليم مع مرتجع للرف', bg: '#F3E8FF', color: '#6B21A8'},
+ picked_up: { label: 'استلمه المندوب — في الطريق إليك', bg: '#F9E4D8', color: '#5C3420'},
+ delivered: { label: 'تم التوصيل والاستلام بالكامل', bg: '#D1FAE5', color: '#3A2113'},
+ partial_return: { label: 'تم التسليم مع مرتجع للرف', bg: '#FBF3E9', color: '#84301A'},
  returned: { label: 'مرتجع بالكامل للرف', bg: '#FFE4E6', color: '#9F1239'},
- cancelled: { label: 'ملغي', bg: '#E2E8F0', color: '#334155'},
+ cancelled: { label: 'ملغي', bg: '#F9E4D8', color: '#5C3420'},
  seen: { label: 'الصيدلية شافت الطلب — بانتظار التأكيد', bg: '#FEF3C7', color: '#92400E'},
- expired: { label: 'انتهى — الصيدلية ما ردتش في المعاد', bg: '#E2E8F0', color: '#334155'},
+ expired: { label: 'انتهى — الصيدلية ما ردتش في المعاد', bg: '#F9E4D8', color: '#5C3420'},
 };
 
 function calcDistanceKm(lat1: number, lon1: number, lat2: number, lon2: number): number {
@@ -707,12 +707,12 @@ export default function DawayaUnifiedCommerceHub() {
  const delivered = ord.archivedAt || ord.updatedAt || ord.createdAt;
  const html = `<!doctype html><html dir="rtl"lang="ar"><head><meta charset="utf-8">
 <title>فاتورة ${esc(ord.id)}</title>
-<style>body{font-family:system-ui,'Segoe UI',Tahoma,sans-serif;padding:28px;color:#0D1F38}
-h1{font-size:20px;margin:0 0 4px}h2{font-size:14px;margin:0 0 18px;color:#475569;font-weight:600}
-table{width:100%;border-collapse:collapse;font-size:13px}th,td{border:1px solid #CBD5E1;padding:7px 9px;text-align:right}
-th{background:#F1F5F9}tr:nth-child(even) td{background:#F8FAFC}
+<style>body{font-family:system-ui,'Segoe UI',Tahoma,sans-serif;padding:28px;color:#3A2113}
+h1{font-size:20px;margin:0 0 4px}h2{font-size:14px;margin:0 0 18px;color:#6B4E36;font-weight:600}
+table{width:100%;border-collapse:collapse;font-size:13px}th,td{border:1px solid #F3C6A5;padding:7px 9px;text-align:right}
+th{background:#FBF3E9}tr:nth-child(even) td{background:#FBF3E9}
 .total{margin-top:14px;font-size:15px;font-weight:800}
-.muted{font-size:12px;color:#64748B;margin-top:18px;line-height:1.7}</style></head><body>
+.muted{font-size:12px;color:#7A5C44;margin-top:18px;line-height:1.7}</style></head><body>
 <h1>دوايا — فاتورة طلب</h1>
 <h2>${esc(ord.pharmacyName)} • رقم الطلب ${esc(ord.id)} • ${esc(new Date(delivered || Date.now()).toLocaleString('ar-EG'))}</h2>
 <table><thead><tr><th>الصنف</th><th>الكمية</th><th>سعر الوحدة (ج.م)</th><th>الإجمالي (ج.م)</th></tr></thead>
@@ -891,12 +891,12 @@ th{background:#F1F5F9}tr:nth-child(even) td{background:#F8FAFC}
  const note = rxQuoteNote(thread);
  const approving = quoteApprovingIds.has(thread.id);
  return (
- <div style={{ display: 'grid', gap: '6px', padding: '12px', borderRadius: '12px', background: '#F0FDF4', border: '1px solid #A7F3D0'}}>
- <div style={{ fontSize: '0.9rem', fontWeight: 900, color: '#065F46'}}>
+ <div style={{ display: 'grid', gap: '6px', padding: '12px', borderRadius: '12px', background: '#F0FDF4', border: '1px solid #F3C6A5'}}>
+ <div style={{ fontSize: '0.9rem', fontWeight: 900, color: '#3A2113'}}>
  تسعيرة الصيدلية: {total.toLocaleString('ar-EG')} ج.م
  </div>
  {note && (
- <div style={{ fontSize: '0.82rem', color: '#334155', fontWeight: 700 }}>
+ <div style={{ fontSize: '0.82rem', color: '#5C3420', fontWeight: 700 }}>
  ملاحظة الصيدلية: {note}
  </div>
  )}
@@ -906,15 +906,15 @@ th{background:#F1F5F9}tr:nth-child(even) td{background:#F8FAFC}
  type="button"
  disabled={approving}
  onClick={() => void handleApproveQuote(thread)}
- style={{ justifySelf: 'start', background: approving ? '#94A3B8' : '#0a6b4e', color: '#FFFFFF', border: 'none', borderRadius: '10px', padding: '9px 16px', fontSize: '0.84rem', fontWeight: 900, cursor: approving ? 'not-allowed' : 'pointer'}}
+ style={{ justifySelf: 'start', background: approving ? '#A98A6D' : '#5C3420', color: '#FFFFFF', border: 'none', borderRadius: '10px', padding: '9px 16px', fontSize: '0.84rem', fontWeight: 900, cursor: approving ? 'not-allowed' : 'pointer'}}
  >
  {approving ? 'جارٍ إرسال الموافقة...' : 'موافق على التسعيرة'}
  </button>
- <div style={{ fontSize: '0.76rem', color: '#475569', fontWeight: 700 }}>{QUOTE_APPROVAL_NOT_ORDER_MESSAGE}</div>
+ <div style={{ fontSize: '0.76rem', color: '#6B4E36', fontWeight: 700 }}>{QUOTE_APPROVAL_NOT_ORDER_MESSAGE}</div>
  </>
  )}
  {thread.status === 'approved' && (
- <div style={{ fontSize: '0.82rem', color: '#065F46', fontWeight: 900 }}>
+ <div style={{ fontSize: '0.82rem', color: '#3A2113', fontWeight: 900 }}>
  وافقت على التسعيرة دي — موافقة على السعر بس، مش طلب ومفيش دفع.
  </div>
  )}
@@ -1011,9 +1011,9 @@ th{background:#F1F5F9}tr:nth-child(even) td{background:#F8FAFC}
  bottom: '20px',
  left: '20px',
  zIndex: 90,
- background: '#0D1F38',
+ background: '#3A2113',
  color: '#FFFFFF',
- borderRight: '4px solid #0a6b4e',
+ borderRight: '4px solid #5C3420',
  padding: '12px 18px',
  borderRadius: '14px',
  fontWeight: 700,
@@ -1028,7 +1028,7 @@ th{background:#F1F5F9}tr:nth-child(even) td{background:#F8FAFC}
  {/* Clean Header */}
  <section
  style={{
- background: '#0D1F38',
+ background: '#3A2113',
  color: '#FFFFFF',
  borderRadius: '12px',
  padding: '18px',
@@ -1039,7 +1039,7 @@ th{background:#F1F5F9}tr:nth-child(even) td{background:#F8FAFC}
  <div style={{ display: 'flex', flexWrap: 'wrap', alignItems: 'center', justifyContent: 'space-between', gap: '12px'}}>
  <div>
  <h1 style={{ margin: 0, fontSize: '1.15rem', fontWeight: 600, color: '#ffffff'}}>{commerceClosed ? 'الرسائل والروشتات' : 'عربة التسوق وطلباتي'}</h1>
- <p style={{ margin: '4px 0 0', color: '#CBD5E1', fontSize: '0.82rem'}}>
+ <p style={{ margin: '4px 0 0', color: '#F3C6A5', fontSize: '0.82rem'}}>
  {commerceClosed
  ? 'الطلب والشراء أونلاين غير مفعّل حاليًا، لكن تقدر تتواصل مع الصيدلية وتبعت روشتتك وتتسعر من غير ما تعمل طلب.'
  : 'تظهر هنا فقط الأدوية التي أضفتها من موسوعة الأدوية — الدفع كاش عند الاستلام.'}
@@ -1067,7 +1067,7 @@ th{background:#F1F5F9}tr:nth-child(even) td{background:#F8FAFC}
  padding: '8px 13px',
  borderRadius: '12px',
  border: effectiveTab === tab.id ? '1.5px solid #CFD29D': '1px solid rgba(255,255,255,0.18)',
- background: effectiveTab === tab.id ? '#0a6b4e': 'rgba(255,255,255,0.08)',
+ background: effectiveTab === tab.id ? '#5C3420': 'rgba(255,255,255,0.08)',
  color: '#FFFFFF',
  fontWeight: 700,
  fontSize: '0.8rem',
@@ -1086,9 +1086,9 @@ th{background:#F1F5F9}tr:nth-child(even) td{background:#F8FAFC}
  {effectiveTab === 'cart'&& (
  <section className="card"style={{ padding: '20px', borderRadius: '20px', display: 'grid', gap: '16px'}}>
  {/* Interactive Nearby & Manual Pharmacy Selector (Never auto-sends to a random pharmacy) */}
- <div style={{ display: 'grid', gap: '10px', padding: '14px', borderRadius: '16px', background: '#F8FAFC', border: selectedPh ? '1.5px solid #0a6b4e': '1.5px solid #F59E0B'}}>
+ <div style={{ display: 'grid', gap: '10px', padding: '14px', borderRadius: '16px', background: '#FBF3E9', border: selectedPh ? '1.5px solid #5C3420': '1.5px solid #F59E0B'}}>
  <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', flexWrap: 'wrap', gap: '8px'}}>
- <label style={{ fontSize: '0.86rem', fontWeight: 900, color: '#0D1F38'}}>
+ <label style={{ fontSize: '0.86rem', fontWeight: 900, color: '#3A2113'}}>
  اختر الصيدلية التي تريد الطلب منها (الأقرب لك أو حسب اختيارك):
  </label>
  <button
@@ -1101,9 +1101,9 @@ th{background:#F1F5F9}tr:nth-child(even) td{background:#F8FAFC}
  gap: '6px',
  padding: '6px 12px',
  borderRadius: '999px',
- border: '1px solid #0284C7',
- background: userGps ? '#0284C7': '#E0F2FE',
- color: userGps ? '#FFFFFF': '#0369A1',
+ border: '1px solid #84301A',
+ background: userGps ? '#84301A': '#F9E4D8',
+ color: userGps ? '#FFFFFF': '#84301A',
  fontWeight: 800,
  fontSize: '0.78rem',
  cursor: 'pointer',
@@ -1131,7 +1131,7 @@ th{background:#F1F5F9}tr:nth-child(even) td{background:#F8FAFC}
  value={pharmacySearchQ}
  onChange={(e) => setPharmacySearchQ(e.target.value)}
  placeholder="ابحث باسم الصيدلية أو القرية / الحي..."
- style={{ width: '100%', border: '1px solid #CBD5E1', borderRadius: '10px', padding: '8px 12px', fontSize: '0.82rem', background: '#FFFFFF'}}
+ style={{ width: '100%', border: '1px solid #F3C6A5', borderRadius: '10px', padding: '8px 12px', fontSize: '0.82rem', background: '#FFFFFF'}}
  />
  </div>
 
@@ -1142,7 +1142,7 @@ th{background:#F1F5F9}tr:nth-child(even) td{background:#F8FAFC}
  )}
 
  {filteredPharmacies.length === 0 ? (
- <div style={{ padding: '12px', borderRadius: '10px', background: '#FFFFFF', border: '1px dashed #CBD5E1', fontSize: '0.82rem', color: '#475569'}}>
+ <div style={{ padding: '12px', borderRadius: '10px', background: '#FFFFFF', border: '1px dashed #F3C6A5', fontSize: '0.82rem', color: '#6B4E36'}}>
  لا توجد صيدليات مطابقة في هذه المنطقة حالياً — جرّب اختيار «كل المحافظات والمناطق» أو مسح البحث.
  </div>
  ) : (
@@ -1159,36 +1159,36 @@ th{background:#F1F5F9}tr:nth-child(even) td{background:#F8FAFC}
  textAlign: 'right',
  padding: '10px 12px',
  borderRadius: '12px',
- border: isPicked ? '2px solid #0a6b4e': '1px solid #CBD5E1',
- background: isPicked ? '#ECFDF5': '#FFFFFF',
+ border: isPicked ? '2px solid #5C3420': '1px solid #F3C6A5',
+ background: isPicked ? '#FBF3E9': '#FFFFFF',
  cursor: 'pointer',
  display: 'grid',
  gap: '4px',
  }}
  >
  <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', gap: '6px'}}>
- <strong style={{ fontSize: '0.86rem', color: '#0D1F38'}}>{p.name}</strong>
+ <strong style={{ fontSize: '0.86rem', color: '#3A2113'}}>{p.name}</strong>
  {isPicked && (
- <span style={{ fontSize: '0.72rem', fontWeight: 900, color: '#065F46', background: '#A7F3D0', padding: '2px 8px', borderRadius: '999px'}}>
+ <span style={{ fontSize: '0.72rem', fontWeight: 900, color: '#3A2113', background: '#F3C6A5', padding: '2px 8px', borderRadius: '999px'}}>
  <Icon name="check"size={15} style={{ verticalAlign: "-0.15em"}} /> مختارة
  </span>
  )}
  </div>
- <div style={{ fontSize: '0.76rem', color: '#475569'}}>
+ <div style={{ fontSize: '0.76rem', color: '#6B4E36'}}>
  {[govName, p.city, p.districts.slice(0, 2).join('، ')].filter(Boolean).join('— ') || 'صيدلية معتمدة'}
  </div>
  <div style={{ display: 'flex', flexWrap: 'wrap', gap: '6px', fontSize: '0.72rem', fontWeight: 800 }}>
  {p.distanceKm != null && (
- <span style={{ color: '#0369A1', background: '#E0F2FE', padding: '2px 7px', borderRadius: '999px'}}>
+ <span style={{ color: '#84301A', background: '#F9E4D8', padding: '2px 7px', borderRadius: '999px'}}>
  على بُعد {p.distanceKm} كم
  </span>
  )}
  {p.inUserArea && p.distanceKm == null && (
- <span style={{ color: '#065F46', background: '#D1FAE5', padding: '2px 7px', borderRadius: '999px'}}>
+ <span style={{ color: '#3A2113', background: '#D1FAE5', padding: '2px 7px', borderRadius: '999px'}}>
  في منطقتك
  </span>
  )}
- <span style={{ color: '#334155', background: '#F1F5F9', padding: '2px 7px', borderRadius: '999px'}}>
+ <span style={{ color: '#5C3420', background: '#FBF3E9', padding: '2px 7px', borderRadius: '999px'}}>
  التوصيل: {(state.salesSettings.deliveryFeeOverrideEgp ?? p.deliveryFee) === 0 ? 'مجاني': `${state.salesSettings.deliveryFeeOverrideEgp ?? p.deliveryFee} ج.م`}
  </span>
  </div>
@@ -1206,9 +1206,9 @@ th{background:#F1F5F9}tr:nth-child(even) td{background:#F8FAFC}
  </div>
 
  {ORDER_ASSISTANT_ENABLED && (
- <div style={{ display: 'grid', gap: '10px', padding: '14px', borderRadius: '16px', background: '#F8FAFC', border: '1.5px solid #0a6b4e' }}>
- <div style={{ fontWeight: 900, fontSize: '0.95rem', color: '#0D1F38' }}>مساعد الطلب</div>
- <div style={{ fontSize: '0.8rem', fontWeight: 700, color: '#475569', lineHeight: 1.7 }}>
+ <div style={{ display: 'grid', gap: '10px', padding: '14px', borderRadius: '16px', background: '#FBF3E9', border: '1.5px solid #5C3420' }}>
+ <div style={{ fontWeight: 900, fontSize: '0.95rem', color: '#3A2113' }}>مساعد الطلب</div>
+ <div style={{ fontSize: '0.8rem', fontWeight: 700, color: '#6B4E36', lineHeight: 1.7 }}>
  اكتب اللي محتاجه بكلامك، وراجع قبل ما تبعت. المساعد ما بيقراش شاتك مع الصيدلية.
  اللي في الكتالوج هيتضاف بسعره، واللي مش في الكتالوج (فرشة، معجون...) هيبقى طلب خاص:
  الصيدلية تسعّره أو تعتذر عنه، وانت توافق على الإجمالي النهائي قبل الدفع.
@@ -1218,21 +1218,21 @@ th{background:#F1F5F9}tr:nth-child(even) td{background:#F8FAFC}
  onChange={(e) => { setAssistantText(e.target.value); setAssistantPreview(null); }}
  placeholder="مثال: عايز 2 فرشة أسنان ومعجون أسنان وبانادول"
  rows={2}
- style={{ width: '100%', border: '1px solid #CBD5E1', borderRadius: '10px', padding: '10px 12px', fontSize: '0.88rem', fontWeight: 700, background: '#FFFFFF', resize: 'vertical' }}
+ style={{ width: '100%', border: '1px solid #F3C6A5', borderRadius: '10px', padding: '10px 12px', fontSize: '0.88rem', fontWeight: 700, background: '#FFFFFF', resize: 'vertical' }}
  />
  <button
  type="button"
  onClick={reviewAssistantText}
- style={{ justifySelf: 'start', background: '#0a6b4e', color: '#FFFFFF', border: 'none', borderRadius: '10px', padding: '10px 18px', fontWeight: 800, fontSize: '0.84rem', cursor: 'pointer' }}
+ style={{ justifySelf: 'start', background: '#5C3420', color: '#FFFFFF', border: 'none', borderRadius: '10px', padding: '10px 18px', fontWeight: 800, fontSize: '0.84rem', cursor: 'pointer' }}
  >
  راجع الطلب
  </button>
  {assistantPreview && (
  <div style={{ display: 'grid', gap: '8px' }}>
  {assistantPreview.map((line, idx) => (
- <div key={idx} style={{ display: 'flex', flexWrap: 'wrap', justifyContent: 'space-between', gap: '8px', padding: '9px 11px', borderRadius: '10px', background: line.kind === 'needsPharmacist' ? '#FFFBEB' : '#FFFFFF', border: `1px solid ${line.kind === 'needsPharmacist' ? '#FDE68A' : '#E2E8F0'}`, fontSize: '0.82rem', fontWeight: 700, color: '#0D1F38' }}>
+ <div key={idx} style={{ display: 'flex', flexWrap: 'wrap', justifyContent: 'space-between', gap: '8px', padding: '9px 11px', borderRadius: '10px', background: line.kind === 'needsPharmacist' ? '#FFFBEB' : '#FFFFFF', border: `1px solid ${line.kind === 'needsPharmacist' ? '#FDE68A' : '#F9E4D8'}`, fontSize: '0.82rem', fontWeight: 700, color: '#3A2113' }}>
  <span>{line.name} × {line.qty}</span>
- <span style={{ color: line.kind === 'custom' ? '#92400E' : line.kind === 'needsPharmacist' ? '#B45309' : '#065F46' }}>
+ <span style={{ color: line.kind === 'custom' ? '#92400E' : line.kind === 'needsPharmacist' ? '#B45309' : '#3A2113' }}>
  {line.kind === 'catalogue'
  ? `من الكتالوج${line.unitPrice != null ? ` — ${line.unitPrice} ج.م` : ''}`
  : line.kind === 'custom'
@@ -1244,7 +1244,7 @@ th{background:#F1F5F9}tr:nth-child(even) td{background:#F8FAFC}
  <button
  type="button"
  onClick={confirmAssistantPreview}
- style={{ background: '#0D1F38', color: '#FFFFFF', border: 'none', borderRadius: '10px', padding: '11px 18px', fontWeight: 800, fontSize: '0.86rem', cursor: 'pointer' }}
+ style={{ background: '#3A2113', color: '#FFFFFF', border: 'none', borderRadius: '10px', padding: '11px 18px', fontWeight: 800, fontSize: '0.86rem', cursor: 'pointer' }}
  >
  أكّد وضيف لطلبي
  </button>
@@ -1252,14 +1252,14 @@ th{background:#F1F5F9}tr:nth-child(even) td{background:#F8FAFC}
  )}
  {customCart.length > 0 && (
  <div style={{ display: 'grid', gap: '8px' }}>
- <div style={{ fontWeight: 900, fontSize: '0.84rem', color: '#0D1F38' }}>طلبات خاصة في طلبك</div>
+ <div style={{ fontWeight: 900, fontSize: '0.84rem', color: '#3A2113' }}>طلبات خاصة في طلبك</div>
  {customCart.map((c) => (
- <div key={c.name} style={{ display: 'flex', flexWrap: 'wrap', alignItems: 'center', justifyContent: 'space-between', gap: '8px', padding: '9px 11px', borderRadius: '10px', background: '#FFFBEB', border: '1px solid #FDE68A', fontSize: '0.82rem', fontWeight: 700, color: '#0D1F38' }}>
+ <div key={c.name} style={{ display: 'flex', flexWrap: 'wrap', alignItems: 'center', justifyContent: 'space-between', gap: '8px', padding: '9px 11px', borderRadius: '10px', background: '#FFFBEB', border: '1px solid #FDE68A', fontSize: '0.82rem', fontWeight: 700, color: '#3A2113' }}>
  <span>{c.name} — السعر عند الصيدلية</span>
  <span style={{ display: 'inline-flex', alignItems: 'center', gap: '8px' }}>
- <button type="button" aria-label={`قلل ${c.name}`} onClick={() => setCustomCart((prev) => prev.map((x) => x.name === c.name ? { ...x, qty: x.qty - 1 } : x).filter((x) => x.qty > 0))} style={{ border: '1px solid #CBD5E1', background: '#FFFFFF', borderRadius: '8px', width: '28px', height: '28px', fontWeight: 900, cursor: 'pointer' }}>-</button>
+ <button type="button" aria-label={`قلل ${c.name}`} onClick={() => setCustomCart((prev) => prev.map((x) => x.name === c.name ? { ...x, qty: x.qty - 1 } : x).filter((x) => x.qty > 0))} style={{ border: '1px solid #F3C6A5', background: '#FFFFFF', borderRadius: '8px', width: '28px', height: '28px', fontWeight: 900, cursor: 'pointer' }}>-</button>
  <strong>{c.qty}</strong>
- <button type="button" aria-label={`زود ${c.name}`} onClick={() => setCustomCart((prev) => prev.map((x) => x.name === c.name ? { ...x, qty: Math.min(20, x.qty + 1) } : x))} style={{ border: '1px solid #CBD5E1', background: '#FFFFFF', borderRadius: '8px', width: '28px', height: '28px', fontWeight: 900, cursor: 'pointer' }}>+</button>
+ <button type="button" aria-label={`زود ${c.name}`} onClick={() => setCustomCart((prev) => prev.map((x) => x.name === c.name ? { ...x, qty: Math.min(20, x.qty + 1) } : x))} style={{ border: '1px solid #F3C6A5', background: '#FFFFFF', borderRadius: '8px', width: '28px', height: '28px', fontWeight: 900, cursor: 'pointer' }}>+</button>
  <button type="button" onClick={() => setCustomCart((prev) => prev.filter((x) => x.name !== c.name))} style={{ border: 'none', background: 'transparent', color: '#B91C1C', fontWeight: 800, cursor: 'pointer' }}>شيل</button>
  </span>
  </div>
@@ -1271,10 +1271,10 @@ th{background:#F1F5F9}tr:nth-child(even) td{background:#F8FAFC}
 
  {/* Cart Items */}
  {cartSummary.rows.length === 0 && customCart.length === 0 ? (
- <div style={{ textAlign: 'center', padding: '32px 16px', background: '#F8FAFC', borderRadius: '16px', border: '1.5px dashed #CBD5E1', display: 'grid', gap: '12px', justifyItems: 'center'}}>
- <UnslopIcon name="cart"size={32} color="#94A3B8"/>
- <div style={{ fontWeight: 800, fontSize: '0.96rem', color: '#0D1F38'}}>عربة التسوق فارغة حاليًا</div>
- <div style={{ fontSize: '0.82rem', color: '#64748B'}}>
+ <div style={{ textAlign: 'center', padding: '32px 16px', background: '#FBF3E9', borderRadius: '16px', border: '1.5px dashed #F3C6A5', display: 'grid', gap: '12px', justifyItems: 'center'}}>
+ <UnslopIcon name="cart"size={32} color="#A98A6D"/>
+ <div style={{ fontWeight: 800, fontSize: '0.96rem', color: '#3A2113'}}>عربة التسوق فارغة حاليًا</div>
+ <div style={{ fontSize: '0.82rem', color: '#7A5C44'}}>
  ابحث عن الأدوية التي تحتاجها واضغط «أضف للعربة» لتظهر هنا تلقائيًا.
  </div>
  <Link
@@ -1283,7 +1283,7 @@ th{background:#F1F5F9}tr:nth-child(even) td{background:#F8FAFC}
  display: 'inline-flex',
  alignItems: 'center',
  gap: '7px',
- background: '#0a6b4e',
+ background: '#5C3420',
  color: '#FFFFFF',
  padding: '10px 18px',
  borderRadius: '12px',
@@ -1304,19 +1304,19 @@ th{background:#F1F5F9}tr:nth-child(even) td{background:#F8FAFC}
  style={{
  padding: '14px',
  borderRadius: '14px',
- background: '#F8FAFC',
- border: '1px solid #E2E8F0',
+ background: '#FBF3E9',
+ border: '1px solid #F9E4D8',
  display: 'grid',
  gap: '10px',
  }}
  >
  <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', gap: '10px'}}>
  <div>
- <div style={{ fontWeight: 800, fontSize: '0.9rem', color: '#0D1F38'}}>{r.medName}</div>
- {flags.unifiedPharmacyPrices && <div style={{ color: r.calc.priceUnavailable ? '#B91C1C': '#047857', fontSize: '0.78rem'}}>{r.calc.priceUnavailable ? 'السعر غير متاح، الطلب متوقف لهذا الصنف': 'سعر موحّد من الموسوعة'}</div>}
- <div style={{ fontSize: '0.78rem', color: '#475569'}}>
+ <div style={{ fontWeight: 800, fontSize: '0.9rem', color: '#3A2113'}}>{r.medName}</div>
+ {flags.unifiedPharmacyPrices && <div style={{ color: r.calc.priceUnavailable ? '#B91C1C': '#5C3420', fontSize: '0.78rem'}}>{r.calc.priceUnavailable ? 'السعر غير متاح، الطلب متوقف لهذا الصنف': 'سعر موحّد من الموسوعة'}</div>}
+ <div style={{ fontSize: '0.78rem', color: '#6B4E36'}}>
  {r.qty} {COMMERCE_UNIT_LABELS[r.unit]} × {r.unitPrice} ج.م ={''}
- <strong style={{ color: '#0097A7'}}>{r.lineTotal} ج.م</strong>
+ <strong style={{ color: '#84301A'}}>{r.lineTotal} ج.م</strong>
  </div>
  </div>
  <button
@@ -1350,9 +1350,9 @@ th{background:#F1F5F9}tr:nth-child(even) td{background:#F8FAFC}
  fontSize: '0.74rem',
  fontWeight: 800,
  cursor: 'pointer',
- border: r.unit === u.id ? '1.5px solid #0a6b4e': '1px solid #CBD5E1',
- background: r.unit === u.id ? '#0a6b4e': '#FFFFFF',
- color: r.unit === u.id ? '#FFFFFF': '#0D1F38',
+ border: r.unit === u.id ? '1.5px solid #5C3420': '1px solid #F3C6A5',
+ background: r.unit === u.id ? '#5C3420': '#FFFFFF',
+ color: r.unit === u.id ? '#FFFFFF': '#3A2113',
  }}
  >
  {COMMERCE_UNIT_LABELS[u.id]}
@@ -1364,7 +1364,7 @@ th{background:#F1F5F9}tr:nth-child(even) td{background:#F8FAFC}
  <button
  type="button"
  onClick={() => updateCartItem(r.cartKey, { qty: r.qty - 1 })}
- style={{ width: '28px', height: '28px', borderRadius: '8px', border: '1px solid #CBD5E1', background: '#FFFFFF', fontWeight: 800, cursor: 'pointer'}}
+ style={{ width: '28px', height: '28px', borderRadius: '8px', border: '1px solid #F3C6A5', background: '#FFFFFF', fontWeight: 800, cursor: 'pointer'}}
  >
  -
  </button>
@@ -1372,7 +1372,7 @@ th{background:#F1F5F9}tr:nth-child(even) td{background:#F8FAFC}
  <button
  type="button"
  onClick={() => updateCartItem(r.cartKey, { qty: r.qty + 1 })}
- style={{ width: '28px', height: '28px', borderRadius: '8px', border: '1px solid #CBD5E1', background: '#FFFFFF', fontWeight: 800, cursor: 'pointer'}}
+ style={{ width: '28px', height: '28px', borderRadius: '8px', border: '1px solid #F3C6A5', background: '#FFFFFF', fontWeight: 800, cursor: 'pointer'}}
  >
  +
  </button>
@@ -1391,7 +1391,7 @@ th{background:#F1F5F9}tr:nth-child(even) td{background:#F8FAFC}
  value={promoInput}
  onChange={(e) => setPromoInput(e.target.value.toUpperCase())}
  placeholder="أدخل كود الخصم إن وجد..."
- style={{ flex: 1, border: '1.5px solid #CBD5E1', borderRadius: '10px', padding: '9px 12px', fontSize: '0.82rem', fontWeight: 800 }}
+ style={{ flex: 1, border: '1.5px solid #F3C6A5', borderRadius: '10px', padding: '9px 12px', fontSize: '0.82rem', fontWeight: 800 }}
  />
  <button
  type="button"
@@ -1408,7 +1408,7 @@ th{background:#F1F5F9}tr:nth-child(even) td{background:#F8FAFC}
  setAppliedCode(match.code);
  notify(`الكود ${match.code} خصمه ${match.discountPct}% — هيتأكد ويتطبق على السيرفر وقت إرسال الطلب`);
  }}
- style={{ background: '#0D1F38', color: '#FFFFFF', border: 'none', borderRadius: '10px', padding: '9px 16px', fontSize: '0.8rem', fontWeight: 800, cursor: 'pointer'}}
+ style={{ background: '#3A2113', color: '#FFFFFF', border: 'none', borderRadius: '10px', padding: '9px 16px', fontSize: '0.8rem', fontWeight: 800, cursor: 'pointer'}}
  >
  تطبيق
  </button>
@@ -1421,14 +1421,14 @@ th{background:#F1F5F9}tr:nth-child(even) td{background:#F8FAFC}
  style={{
  padding: '14px',
  borderRadius: '14px',
- border: addrValid && phoneValid ? '1.5px solid #A7F3D0': '1.5px solid #FDA4AF',
- background: addrValid && phoneValid ? '#ECFDF5': '#FFF1F2',
+ border: addrValid && phoneValid ? '1.5px solid #F3C6A5': '1.5px solid #FDA4AF',
+ background: addrValid && phoneValid ? '#FBF3E9': '#FFF1F2',
  display: 'grid',
  gap: '8px',
  }}
  >
- <div style={{ display: 'flex', alignItems: 'center', gap: '6px', fontWeight: 800, fontSize: '0.82rem', color: '#0D1F38'}}>
- <UnslopIcon name="map_pin"size={15} color="#0a6b4e"/>
+ <div style={{ display: 'flex', alignItems: 'center', gap: '6px', fontWeight: 800, fontSize: '0.82rem', color: '#3A2113'}}>
+ <UnslopIcon name="map_pin"size={15} color="#5C3420"/>
  <span>العنوان ورقم الموبايل (إلزامي لإتمام الشراء)</span>
  </div>
  <input
@@ -1436,7 +1436,7 @@ th{background:#F1F5F9}tr:nth-child(even) td{background:#F8FAFC}
  value={state.customerAddress}
  onChange={(e) => updateState((prev) => ({ ...prev, customerAddress: e.target.value }))}
  placeholder="المنطقة والشارع ورقم العمارة والدور..."
- style={{ width: '100%', border: '1px solid #CBD5E1', borderRadius: '10px', padding: '9px 12px', fontSize: '0.82rem', fontWeight: 700, background: '#FFFFFF'}}
+ style={{ width: '100%', border: '1px solid #F3C6A5', borderRadius: '10px', padding: '9px 12px', fontSize: '0.82rem', fontWeight: 700, background: '#FFFFFF'}}
  />
  <input
  type="tel"
@@ -1444,9 +1444,9 @@ th{background:#F1F5F9}tr:nth-child(even) td{background:#F8FAFC}
  value={state.customerPhone}
  onChange={(e) => updateState((prev) => ({ ...prev, customerPhone: e.target.value }))}
  placeholder="010xxxxxxxx"
- style={{ width: '100%', border: '1px solid #CBD5E1', borderRadius: '10px', padding: '9px 12px', fontSize: '0.82rem', fontWeight: 700, background: '#FFFFFF'}}
+ style={{ width: '100%', border: '1px solid #F3C6A5', borderRadius: '10px', padding: '9px 12px', fontSize: '0.82rem', fontWeight: 700, background: '#FFFFFF'}}
  />
- <div style={{ display: 'flex', alignItems: 'center', gap: '6px', fontSize: '0.74rem', fontWeight: 700, color: addrValid && phoneValid ? '#065F46': '#9F1239'}}>
+ <div style={{ display: 'flex', alignItems: 'center', gap: '6px', fontSize: '0.74rem', fontWeight: 700, color: addrValid && phoneValid ? '#3A2113': '#9F1239'}}>
  <UnslopIcon name="lock"size={13} />
  <span>
  {addrValid && phoneValid
@@ -1462,7 +1462,7 @@ th{background:#F1F5F9}tr:nth-child(even) td{background:#F8FAFC}
  after the pharmacy accepts and the final total is fixed. */}
  {selectedPh && (cartSummary.rows.length > 0 || customCart.length > 0) && (
  <div style={{ display: 'grid', gap: '8px' }}>
- <div style={{ fontWeight: 900, fontSize: '0.86rem', color: '#0D1F38' }}>وسيلة الدفع</div>
+ <div style={{ fontWeight: 900, fontSize: '0.86rem', color: '#3A2113' }}>وسيلة الدفع</div>
  {availablePaymentMethods.length === 0 ? (
  <div style={{ padding: '10px 12px', borderRadius: '10px', background: '#FFFBEB', color: '#92400E', fontWeight: 800, fontSize: '0.8rem' }}>
  الصيدلية دي مش مفعّلة أي وسيلة دفع حاليًا — اختار صيدلية تانية.
@@ -1479,9 +1479,9 @@ th{background:#F1F5F9}tr:nth-child(even) td{background:#F8FAFC}
  style={{
  flex: '1 1 140px', padding: '11px', borderRadius: '12px', cursor: 'pointer',
  fontWeight: 800, fontSize: '0.84rem',
- border: chosenPaymentMethod === m ? '2px solid #0a6b4e' : '1px solid #CBD5E1',
- background: chosenPaymentMethod === m ? '#ECFDF5' : '#FFFFFF',
- color: '#0D1F38',
+ border: chosenPaymentMethod === m ? '2px solid #5C3420' : '1px solid #F3C6A5',
+ background: chosenPaymentMethod === m ? '#FBF3E9' : '#FFFFFF',
+ color: '#3A2113',
  }}
  >
  {PAYMENT_METHOD_LABELS[m]}
@@ -1489,7 +1489,7 @@ th{background:#F1F5F9}tr:nth-child(even) td{background:#F8FAFC}
  ))}
  </div>
  )}
- <div style={{ fontSize: '0.76rem', fontWeight: 700, color: '#475569', lineHeight: 1.7 }}>
+ <div style={{ fontSize: '0.76rem', fontWeight: 700, color: '#6B4E36', lineHeight: 1.7 }}>
  {chosenPaymentMethod === 'cash'
  ? 'هتدفع كاش للمندوب أو الصيدلية عند الاستلام.'
  : 'بعد ما الصيدلية تقبل الطلب وتأكد الإجمالي النهائي، هتظهر لك بيانات حساب الصيدلية جوه الطلب عشان تحوّل بنفسك — دوايا ما بتخصمش من حسابك.'}
@@ -1499,31 +1499,31 @@ th{background:#F1F5F9}tr:nth-child(even) td{background:#F8FAFC}
 
  {/* Totals & Confirm Button */}
  {(cartSummary.rows.length > 0 || customCart.length > 0) && (
- <div style={{ borderTop: '1px solid #E2E8F0', paddingTop: '12px', display: 'grid', gap: '6px', fontSize: '0.86rem'}}>
- <div style={{ display: 'flex', justifyContent: 'space-between', color: '#475569', fontWeight: 700 }}>
+ <div style={{ borderTop: '1px solid #F9E4D8', paddingTop: '12px', display: 'grid', gap: '6px', fontSize: '0.86rem'}}>
+ <div style={{ display: 'flex', justifyContent: 'space-between', color: '#6B4E36', fontWeight: 700 }}>
  <span>إجمالي الأدوية</span>
  <span>{cartSummary.subtotal} ج.م</span>
  </div>
  {cartSummary.discount > 0 && (
- <div style={{ display: 'flex', justifyContent: 'space-between', color: '#0a6b4e', fontWeight: 800 }}>
+ <div style={{ display: 'flex', justifyContent: 'space-between', color: '#5C3420', fontWeight: 800 }}>
  <span>خصم الكوبون ({cartSummary.promo?.code})</span>
  <span>-{cartSummary.discount} ج.م</span>
  </div>
  )}
- <div style={{ display: 'flex', justifyContent: 'space-between', color: '#475569', fontWeight: 700 }}>
+ <div style={{ display: 'flex', justifyContent: 'space-between', color: '#6B4E36', fontWeight: 700 }}>
  <span>التوصيل</span>
  <span>{cartSummary.deliveryFee === 0 ? 'مجاني': `${cartSummary.deliveryFee} ج.م`}</span>
  </div>
- <div style={{ display: 'flex', justifyContent: 'space-between', fontWeight: 800, fontSize: '1.05rem', color: '#0D1F38', paddingTop: '4px'}}>
+ <div style={{ display: 'flex', justifyContent: 'space-between', fontWeight: 800, fontSize: '1.05rem', color: '#3A2113', paddingTop: '4px'}}>
  <span>{customCart.length > 0 ? 'الصافي المؤقت (من غير الطلبات الخاصة)' : 'الصافي'}</span>
- <span style={{ color: '#0097A7'}}>{cartSummary.grandTotal} ج.م</span>
+ <span style={{ color: '#84301A'}}>{cartSummary.grandTotal} ج.م</span>
  </div>
  {customCart.length > 0 && (
  <div style={{ padding: '10px 12px', borderRadius: '10px', background: '#FFFBEB', color: '#92400E', fontWeight: 800, fontSize: '0.8rem', lineHeight: 1.7 }}>
  الصيدلية هتسعّر الطلبات الخاصة أو تعتذر عنها، وانت توافق على الإجمالي النهائي قبل الدفع.
  </div>
  )}
- {sales.checkoutNotice && <div style={{ padding: '12px', background: '#EFF6FF', color: '#1E40AF', borderRadius: '10px'}}>{sales.checkoutNotice}</div>}
+ {sales.checkoutNotice && <div style={{ padding: '12px', background: '#FBF3E9', color: '#A63D21', borderRadius: '10px'}}>{sales.checkoutNotice}</div>}
  {checkoutBlock && <div style={{ padding: '12px', background: '#FFFBEB', color: '#92400E', borderRadius: '10px', fontWeight: 800 }}>{checkoutBlock}</div>}
  {orderError && (
  <div style={{ padding: '10px 12px', borderRadius: '10px', background: '#FEF2F2', border: '1px solid #FECACA', color: '#991B1B', fontSize: '0.82rem', fontWeight: 800 }}>
@@ -1563,8 +1563,8 @@ th{background:#F1F5F9}tr:nth-child(even) td{background:#F8FAFC}
  fontWeight: 800,
  fontSize: '0.88rem',
  cursor: canCheckout && !submittingOrder ? 'pointer': 'not-allowed',
- background: canCheckout && !submittingOrder ? '#0a6b4e': '#E2E8F0',
- color: canCheckout && !submittingOrder ? '#FFFFFF': '#64748B',
+ background: canCheckout && !submittingOrder ? '#5C3420': '#F9E4D8',
+ color: canCheckout && !submittingOrder ? '#FFFFFF': '#7A5C44',
  }}
  >
  {submittingOrder
@@ -1591,8 +1591,8 @@ th{background:#F1F5F9}tr:nth-child(even) td{background:#F8FAFC}
  {/* TAB 1B: DAWAYA CORE — PRESCRIPTION BUDGET OPTIMIZER (0 FIRESTORE, 0 AI) */}
  {effectiveTab === 'budget'&& (
  <section className="card"style={{ padding: '18px', borderRadius: '18px', display: 'grid', gap: '14px'}}>
- <div style={{ background: 'linear-gradient(135deg, #071E2E 0%, #0F5E56 100%)', color: '#FFFFFF', borderRadius: '14px', padding: '14px', display: 'grid', gap: '6px'}}>
- <div style={{ fontSize: '0.72rem', fontWeight: 800, color: '#6EE7B7'}}>
+ <div style={{ background: 'linear-gradient(135deg, #241610 0%, #5C3420 100%)', color: '#FFFFFF', borderRadius: '14px', padding: '14px', display: 'grid', gap: '6px'}}>
+ <div style={{ fontSize: '0.72rem', fontWeight: 800, color: '#D97B4F'}}>
  DAWAYA CORE — محسّن ميزانية الروشتة (حساب محلي 100% • 0 استهلاك إنترنت)
  </div>
  <strong style={{ fontSize: '1rem'}}>
@@ -1603,7 +1603,7 @@ th{background:#F1F5F9}tr:nth-child(even) td{background:#F8FAFC}
  {/* Budget input + optional prescription photo */}
  <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(210px, 1fr))', gap: '10px', alignItems: 'end'}}>
  <div style={{ display: 'grid', gap: '4px'}}>
- <label style={{ fontSize: '0.8rem', fontWeight: 800, color: '#0D1F38'}}>ميزانيتك المتاحة للروشتة (ج.م):</label>
+ <label style={{ fontSize: '0.8rem', fontWeight: 800, color: '#3A2113'}}>ميزانيتك المتاحة للروشتة (ج.م):</label>
  <input
  type="number"
  min={0}
@@ -1611,11 +1611,11 @@ th{background:#F1F5F9}tr:nth-child(even) td{background:#F8FAFC}
  value={rxBudgetEgp}
  onChange={(e) => setRxBudgetEgp(e.target.value)}
  placeholder="أدخل الميزانية بالجنيه"
- style={{ border: '1.5px solid #0a6b4e', borderRadius: '10px', padding: '9px 12px', fontSize: '0.88rem', fontWeight: 800 }}
+ style={{ border: '1.5px solid #5C3420', borderRadius: '10px', padding: '9px 12px', fontSize: '0.88rem', fontWeight: 800 }}
  />
  </div>
  <div style={{ display: 'grid', gap: '4px'}}>
- <label style={{ fontSize: '0.8rem', fontWeight: 800, color: '#0D1F38'}}>إرفاق صورة الروشتة (اختياري للمراجعة):</label>
+ <label style={{ fontSize: '0.8rem', fontWeight: 800, color: '#3A2113'}}>إرفاق صورة الروشتة (اختياري للمراجعة):</label>
  <input
  type="file"
  accept="image/*"
@@ -1632,7 +1632,7 @@ th{background:#F1F5F9}tr:nth-child(even) td{background:#F8FAFC}
  </div>
 
  {rxBudgetPhoto && (
- <img src={rxBudgetPhoto} alt="صورة الروشتة"style={{ maxHeight: '150px', borderRadius: '12px', objectFit: 'contain', border: '1px solid #CBD5E1'}} />
+ <img src={rxBudgetPhoto} alt="صورة الروشتة"style={{ maxHeight: '150px', borderRadius: '12px', objectFit: 'contain', border: '1px solid #F3C6A5'}} />
  )}
 
  {/* Fast Local Medicine Picker */}
@@ -1642,10 +1642,10 @@ th{background:#F1F5F9}tr:nth-child(even) td{background:#F8FAFC}
  value={rxBudgetSearch}
  onChange={(e) => setRxBudgetSearch(e.target.value)}
  placeholder="ابحث وأضف أدوية الروشتة من الموسوعة (26,572 دواء)..."
- style={{ width: '100%', border: '1.5px solid #CBD5E1', borderRadius: '10px', padding: '9px 12px', fontSize: '0.84rem', fontWeight: 700 }}
+ style={{ width: '100%', border: '1.5px solid #F3C6A5', borderRadius: '10px', padding: '9px 12px', fontSize: '0.84rem', fontWeight: 700 }}
  />
  {rxBudgetMatches.length > 0 && (
- <div style={{ background: '#F8FAFC', border: '1px solid #CBD5E1', borderRadius: '10px', padding: '4px', display: 'grid', gap: '4px'}}>
+ <div style={{ background: '#FBF3E9', border: '1px solid #F3C6A5', borderRadius: '10px', padding: '4px', display: 'grid', gap: '4px'}}>
  {rxBudgetMatches.map((m) => (
  <button
  key={m.i}
@@ -1660,8 +1660,8 @@ th{background:#F1F5F9}tr:nth-child(even) td{background:#F8FAFC}
  }}
  style={{ textAlign: 'right', border: 'none', background: '#FFFFFF', padding: '7px 10px', borderRadius: '8px', cursor: 'pointer', fontSize: '0.8rem', fontWeight: 700 }}
  >
- + {m.a || m.n} <span style={{ color: '#64748B', fontSize: '0.74rem'}}>({m.g})</span> —{''}
- <strong style={{ color: '#0097A7'}}>{m.p || '—'} ج.م</strong>
+ + {m.a || m.n} <span style={{ color: '#7A5C44', fontSize: '0.74rem'}}>({m.g})</span> —{''}
+ <strong style={{ color: '#84301A'}}>{m.p || '—'} ج.م</strong>
  </button>
  ))}
  </div>
@@ -1675,9 +1675,9 @@ th{background:#F1F5F9}tr:nth-child(even) td{background:#F8FAFC}
  style={{
  padding: '12px',
  borderRadius: '12px',
- background: rxBudgetResult.fitsBudget ? '#ECFDF5': '#FFFBEB',
- border: `1.5px solid ${rxBudgetResult.fitsBudget ? '#10B981': '#F59E0B'}`,
- color: rxBudgetResult.fitsBudget ? '#065F46': '#92400E',
+ background: rxBudgetResult.fitsBudget ? '#FBF3E9': '#FFFBEB',
+ border: `1.5px solid ${rxBudgetResult.fitsBudget ? '#84301A': '#F59E0B'}`,
+ color: rxBudgetResult.fitsBudget ? '#3A2113': '#92400E',
  display: 'grid',
  gap: '6px',
  }}
@@ -1686,7 +1686,7 @@ th{background:#F1F5F9}tr:nth-child(even) td{background:#F8FAFC}
  <div style={{ display: 'flex', flexWrap: 'wrap', gap: '12px', fontSize: '0.8rem', fontWeight: 800 }}>
  <span>الأصلي: {rxBudgetResult.originalTotalEgp} ج.م</span>
  <span>بعد التحسين: {rxBudgetResult.optimizedTotalEgp} ج.م</span>
- <span style={{ color: '#059669'}}>التوفير: {rxBudgetResult.totalSavedEgp} ج.م ({rxBudgetResult.savedPct}%)</span>
+ <span style={{ color: '#84301A'}}>التوفير: {rxBudgetResult.totalSavedEgp} ج.م ({rxBudgetResult.savedPct}%)</span>
  </div>
  </div>
 
@@ -1698,9 +1698,9 @@ th{background:#F1F5F9}tr:nth-child(even) td{background:#F8FAFC}
 
  <div style={{ display: 'grid', gap: '8px'}}>
  {rxBudgetResult.lines.map((ln) => (
- <div key={ln.original.i} style={{ border: '1px solid #E2E8F0', borderRadius: '12px', padding: '10px', background: '#FFFFFF', display: 'grid', gap: '6px'}}>
+ <div key={ln.original.i} style={{ border: '1px solid #F9E4D8', borderRadius: '12px', padding: '10px', background: '#FFFFFF', display: 'grid', gap: '6px'}}>
  <div style={{ display: 'flex', flexWrap: 'wrap', justifyContent: 'space-between', alignItems: 'center', gap: '6px'}}>
- <div style={{ fontSize: '0.82rem', fontWeight: 800, color: '#0D1F38'}}>
+ <div style={{ fontSize: '0.82rem', fontWeight: 800, color: '#3A2113'}}>
  {ln.original.a || ln.original.n} ({ln.qty} علبة × {ln.originalUnitPrice} ج.م)
  </div>
  <button
@@ -1712,11 +1712,11 @@ th{background:#F1F5F9}tr:nth-child(even) td{background:#F8FAFC}
  </button>
  </div>
  {ln.switched ? (
- <div style={{ background: '#ECFDF5', borderRadius: '8px', padding: '7px 10px', fontSize: '0.78rem', color: '#065F46', fontWeight: 800 }}>
+ <div style={{ background: '#FBF3E9', borderRadius: '8px', padding: '7px 10px', fontSize: '0.78rem', color: '#3A2113', fontWeight: 800 }}>
  ⇄ المثيل الاقتصادي المقترح: {ln.selected.a || ln.selected.n} ({ln.selectedUnitPrice} ج.م/علبة) — توفير {ln.savedEgp} ج.م
  </div>
  ) : (
- <div style={{ fontSize: '0.76rem', color: '#475569'}}>{ln.reasonAr}</div>
+ <div style={{ fontSize: '0.76rem', color: '#6B4E36'}}>{ln.reasonAr}</div>
  )}
  </div>
  ))}
@@ -1749,7 +1749,7 @@ th{background:#F1F5F9}tr:nth-child(even) td{background:#F8FAFC}
  setActiveTab('cart');
  }}
  style={{
- background: '#0a6b4e',
+ background: '#5C3420',
  color: '#FFFFFF',
  border: 'none',
  borderRadius: '12px',
@@ -1770,14 +1770,14 @@ th{background:#F1F5F9}tr:nth-child(even) td{background:#F8FAFC}
  {effectiveTab === 'orders'&& (
  <div style={{ display: 'grid', gap: '14px'}}>
  {activeOrders.length === 0 ? (
- <div className="card"style={{ padding: '28px', textAlign: 'center', color: '#64748B', fontWeight: 700, borderRadius: '18px'}}>
+ <div className="card"style={{ padding: '28px', textAlign: 'center', color: '#7A5C44', fontWeight: 700, borderRadius: '18px'}}>
  لا توجد طلبات جارية حاليًا.{archivedOrders.length > 0 ? 'طلباتك المنتهية في الأرشيف بالأسفل.': ''}
  </div>
  ) : (
  activeOrders.map((ord) => {
  const badge =
  ord.status === 'partial_ready'&& ord.customerApproval === 'approved'
- ? { label: 'وافقت على الطلب — تم تجهيز المتوفر', bg: '#D1FAE5', color: '#065F46'}
+ ? { label: 'وافقت على الطلب — تم تجهيز المتوفر', bg: '#D1FAE5', color: '#3A2113'}
  : STATUS_BADGE[ord.status] || STATUS_BADGE.pending;
  const visibleChat = getVisibleOrderChat(ord);
  const hoursLeft = getRemainingChatHours(ord);
@@ -1786,10 +1786,10 @@ th{background:#F1F5F9}tr:nth-child(even) td{background:#F8FAFC}
  <div key={ord.id} className="card"style={{ padding: '18px', borderRadius: '18px', display: 'grid', gap: '12px'}}>
  <div style={{ display: 'flex', flexWrap: 'wrap', justifyContent: 'space-between', alignItems: 'center', gap: '8px'}}>
  <div>
- <div style={{ fontWeight: 800, fontSize: '1rem', color: '#0D1F38'}}>
+ <div style={{ fontWeight: 800, fontSize: '1rem', color: '#3A2113'}}>
  {ord.id} — {ord.pharmacyName}
  </div>
- <div style={{ fontSize: '0.8rem', color: '#0097A7', fontWeight: 800 }}>
+ <div style={{ fontSize: '0.8rem', color: '#84301A', fontWeight: 800 }}>
  الإجمالي: {ord.collectedCash} ج.م
  </div>
  </div>
@@ -1813,12 +1813,12 @@ th{background:#F1F5F9}tr:nth-child(even) td{background:#F8FAFC}
  gap: '6px',
  padding: '8px 10px',
  borderRadius: '10px',
- background: avail === 'unavailable'? '#FEF2F2': avail === 'alternative'? '#FFFBEB': '#F8FAFC',
- border: `1px solid ${avail === 'unavailable'? '#FECACA': avail === 'alternative'? '#FDE68A': '#E2E8F0'}`,
+ background: avail === 'unavailable'? '#FEF2F2': avail === 'alternative'? '#FFFBEB': '#FBF3E9',
+ border: `1px solid ${avail === 'unavailable'? '#FECACA': avail === 'alternative'? '#FDE68A': '#F9E4D8'}`,
  fontSize: '0.8rem',
  }}
  >
- <strong style={{ color: '#0D1F38'}}>
+ <strong style={{ color: '#3A2113'}}>
  {i.medName} ({i.qty} {COMMERCE_UNIT_LABELS[i.unit]})
  </strong>
  <span
@@ -1828,7 +1828,7 @@ th{background:#F1F5F9}tr:nth-child(even) td{background:#F8FAFC}
  padding: '3px 8px',
  borderRadius: '7px',
  background: avail === 'unavailable'? '#FEE2E2': avail === 'alternative'? '#FEF3C7': '#D1FAE5',
- color: avail === 'unavailable'? '#991B1B': avail === 'alternative'? '#92400E': '#065F46',
+ color: avail === 'unavailable'? '#991B1B': avail === 'alternative'? '#92400E': '#3A2113',
  }}
  >
  {avail === 'unavailable'
@@ -1852,7 +1852,7 @@ th{background:#F1F5F9}tr:nth-child(even) td{background:#F8FAFC}
  border: `1px solid ${c.availability === 'unavailable' ? '#FECACA' : '#FDE68A'}`,
  }}
  >
- <strong style={{ color: '#0D1F38' }}>{c.name} ({c.qty}) — طلب خاص</strong>
+ <strong style={{ color: '#3A2113' }}>{c.name} ({c.qty}) — طلب خاص</strong>
  <span style={{ fontSize: '0.72rem', fontWeight: 800, color: c.availability === 'unavailable' ? '#991B1B' : '#92400E' }}>
  {c.availability === 'unavailable'
  ? 'الصيدلية اعتذرت عن البند ده'
@@ -1874,10 +1874,10 @@ th{background:#F1F5F9}tr:nth-child(even) td{background:#F8FAFC}
  const proofInputId = `payment-proof-${ord.id}`;
  const uploadBlock = (
  <div style={{ display: 'grid', gap: '8px' }}>
- <div style={{ fontSize: '0.82rem', fontWeight: 900, color: '#0D1F38' }}>
+ <div style={{ fontSize: '0.82rem', fontWeight: 900, color: '#3A2113' }}>
  سكرين شوت إثبات التحويل <span style={{ color: '#B91C1C' }}>(إلزامي)</span>
  </div>
- <div style={{ fontSize: '0.74rem', color: '#475569', lineHeight: 1.7 }}>
+ <div style={{ fontSize: '0.74rem', color: '#6B4E36', lineHeight: 1.7 }}>
  بعد ما تحوّل، ارفع صورة شاشة التحويل هنا. الصورة بتشوفها الصيدلية المسؤولة عن طلبك بس، وبتتمسح بعد تأكيد الاستلام بـ24 ساعة — ولو اترفضت بتتمسح على طول. الطلب مش هيخرج للتوصيل غير بعد ما الصيدلية تأكد استلام المبلغ.
  </div>
  <input
@@ -1893,9 +1893,9 @@ th{background:#F1F5F9}tr:nth-child(even) td{background:#F8FAFC}
  />
  {proofDraft ? (
  <div style={{ display: 'grid', gap: '8px', justifyItems: 'start' }}>
- <img src={proofDraft} alt="معاينة صورة إثبات التحويل" style={{ maxWidth: '220px', width: '100%', maxHeight: '220px', objectFit: 'contain', borderRadius: '10px', border: '1px solid #CBD5E1', background: '#FFFFFF' }} />
+ <img src={proofDraft} alt="معاينة صورة إثبات التحويل" style={{ maxWidth: '220px', width: '100%', maxHeight: '220px', objectFit: 'contain', borderRadius: '10px', border: '1px solid #F3C6A5', background: '#FFFFFF' }} />
  <div style={{ display: 'flex', flexWrap: 'wrap', gap: '8px' }}>
- <label htmlFor={proofInputId} style={{ background: '#FFFFFF', color: '#0F6E52', border: '1.5px solid #0a6b4e', borderRadius: '10px', padding: '8px 14px', fontWeight: 800, fontSize: '0.8rem', cursor: 'pointer' }}>
+ <label htmlFor={proofInputId} style={{ background: '#FFFFFF', color: '#5C3420', border: '1.5px solid #5C3420', borderRadius: '10px', padding: '8px 14px', fontWeight: 800, fontSize: '0.8rem', cursor: 'pointer' }}>
  تغيير الصورة
  </label>
  <button
@@ -1908,7 +1908,7 @@ th{background:#F1F5F9}tr:nth-child(even) td{background:#F8FAFC}
  </div>
  </div>
  ) : (
- <label htmlFor={proofInputId} style={{ justifySelf: 'start', background: '#FFFFFF', color: '#0F6E52', border: '1.5px dashed #0a6b4e', borderRadius: '10px', padding: '10px 16px', fontWeight: 800, fontSize: '0.82rem', cursor: 'pointer' }}>
+ <label htmlFor={proofInputId} style={{ justifySelf: 'start', background: '#FFFFFF', color: '#5C3420', border: '1.5px dashed #5C3420', borderRadius: '10px', padding: '10px 16px', fontWeight: 800, fontSize: '0.82rem', cursor: 'pointer' }}>
  ارفع صورة إثبات التحويل
  </label>
  )}
@@ -1920,13 +1920,13 @@ th{background:#F1F5F9}tr:nth-child(even) td{background:#F8FAFC}
  onChange={(e) => setPaymentRefDrafts((prev) => ({ ...prev, [ord.id]: e.target.value }))}
  placeholder="آخر أرقام مرجع التحويل (اختياري)"
  aria-label="آخر أرقام مرجع التحويل"
- style={{ flex: '1 1 180px', border: '1px solid #CBD5E1', borderRadius: '10px', padding: '8px 12px', fontSize: '0.8rem', fontWeight: 700, background: '#FFFFFF' }}
+ style={{ flex: '1 1 180px', border: '1px solid #F3C6A5', borderRadius: '10px', padding: '8px 12px', fontSize: '0.8rem', fontWeight: 700, background: '#FFFFFF' }}
  />
  <button
  type="button"
  disabled={busy || !proofDraft}
  onClick={() => void runPaymentSent(ord.id)}
- style={{ background: busy || !proofDraft ? '#E2E8F0' : '#0a6b4e', color: busy || !proofDraft ? '#64748B' : '#FFFFFF', border: 'none', borderRadius: '10px', padding: '9px 16px', fontWeight: 800, fontSize: '0.82rem', cursor: busy || !proofDraft ? 'not-allowed' : 'pointer' }}
+ style={{ background: busy || !proofDraft ? '#F9E4D8' : '#5C3420', color: busy || !proofDraft ? '#7A5C44' : '#FFFFFF', border: 'none', borderRadius: '10px', padding: '9px 16px', fontWeight: 800, fontSize: '0.82rem', cursor: busy || !proofDraft ? 'not-allowed' : 'pointer' }}
  >
  {busy ? 'بيتبعت…' : 'حوّلت — ابعت إثبات التحويل'}
  </button>
@@ -1934,18 +1934,18 @@ th{background:#F1F5F9}tr:nth-child(even) td{background:#F8FAFC}
  </div>
  );
  return (
- <div style={{ border: '1px solid #A7F3D0', background: '#F0FDF9', borderRadius: '12px', padding: '12px', display: 'grid', gap: '8px' }}>
- <div style={{ display: 'flex', flexWrap: 'wrap', justifyContent: 'space-between', gap: '8px', fontSize: '0.84rem', fontWeight: 900, color: '#065F46' }}>
+ <div style={{ border: '1px solid #F3C6A5', background: '#FBF3E9', borderRadius: '12px', padding: '12px', display: 'grid', gap: '8px' }}>
+ <div style={{ display: 'flex', flexWrap: 'wrap', justifyContent: 'space-between', gap: '8px', fontSize: '0.84rem', fontWeight: 900, color: '#3A2113' }}>
  <span>الدفع: {PAYMENT_METHOD_LABELS[pay.method]}</span>
  <span>{PAYMENT_STATUS_LABELS[pay.status]}{pay.amountConfirmed != null ? ` (${pay.amountConfirmed} ج.م)` : ''}</span>
  </div>
  {pay.method !== 'cash' && pay.status === 'receipt_confirmed' && (
- <div style={{ fontSize: '0.8rem', fontWeight: 800, color: '#065F46', lineHeight: 1.7 }}>
+ <div style={{ fontSize: '0.8rem', fontWeight: 800, color: '#3A2113', lineHeight: 1.7 }}>
  الصيدلية أكدت استلام مبلغ التحويل. صورة الإثبات هتتمسح تلقائيًا بعد 24 ساعة من التأكيد.
  </div>
  )}
  {pay.method !== 'cash' && pay.status === 'transfer_reported' && (
- <div style={{ fontSize: '0.8rem', fontWeight: 800, color: '#475569', lineHeight: 1.7 }}>
+ <div style={{ fontSize: '0.8rem', fontWeight: 800, color: '#6B4E36', lineHeight: 1.7 }}>
  صورة إثبات التحويل وصلت والصيدلية بتراجعها. هنبلّغك أول ما تأكد الاستلام، والطلب مش هيخرج للتوصيل قبل التأكيد.
  </div>
  )}
@@ -1965,7 +1965,7 @@ th{background:#F1F5F9}tr:nth-child(even) td{background:#F8FAFC}
  </div>
  )}
  {pay.method !== 'cash' && pay.status !== 'receipt_confirmed' && pay.status !== 'transfer_reported' && !accepted && (
- <div style={{ fontSize: '0.78rem', fontWeight: 700, color: '#475569', lineHeight: 1.7 }}>
+ <div style={{ fontSize: '0.78rem', fontWeight: 700, color: '#6B4E36', lineHeight: 1.7 }}>
  بيانات حساب الصيدلية هتظهر هنا بعد قبول الطلب وتأكيد الإجمالي النهائي، عشان ما تحوّلش مبلغ غلط.
  </div>
  )}
@@ -1974,13 +1974,13 @@ th{background:#F1F5F9}tr:nth-child(even) td{background:#F8FAFC}
  type="button"
  disabled={busy}
  onClick={() => void runPaymentInstructions(ord.id)}
- style={{ justifySelf: 'start', background: needsReupload ? '#FFFFFF' : '#0a6b4e', color: needsReupload ? '#0F6E52' : '#FFFFFF', border: needsReupload ? '1.5px solid #0a6b4e' : 'none', borderRadius: '10px', padding: '9px 16px', fontWeight: 800, fontSize: '0.82rem', cursor: busy ? 'not-allowed' : 'pointer', opacity: busy ? 0.65 : 1 }}
+ style={{ justifySelf: 'start', background: needsReupload ? '#FFFFFF' : '#5C3420', color: needsReupload ? '#5C3420' : '#FFFFFF', border: needsReupload ? '1.5px solid #5C3420' : 'none', borderRadius: '10px', padding: '9px 16px', fontWeight: 800, fontSize: '0.82rem', cursor: busy ? 'not-allowed' : 'pointer', opacity: busy ? 0.65 : 1 }}
  >
  {busy ? 'بنجهز بيانات التحويل…' : 'إظهار بيانات التحويل للصيدلية'}
  </button>
  )}
  {instr?.identifier && pay.status !== 'receipt_confirmed' && pay.status !== 'transfer_reported' && (
- <div style={{ display: 'grid', gap: '8px', fontSize: '0.84rem', fontWeight: 700, color: '#0D1F38' }}>
+ <div style={{ display: 'grid', gap: '8px', fontSize: '0.84rem', fontWeight: 700, color: '#3A2113' }}>
  <div>
  حوّل <strong>{instr.amountDue ?? ord.total ?? ord.collectedCash} ج.م</strong> إلى {PAYMENT_METHOD_LABELS[pay.method]}:
  {' '}<strong dir="ltr" style={{ userSelect: 'all' }}>{instr.identifier}</strong>
@@ -1990,19 +1990,19 @@ th{background:#F1F5F9}tr:nth-child(even) td{background:#F8FAFC}
  <button
  type="button"
  onClick={() => { void navigator.clipboard?.writeText(instr.identifier || ''); notify('اتنسخت بيانات الحساب.'); }}
- style={{ background: '#FFFFFF', color: '#0F6E52', border: '1.5px solid #0a6b4e', borderRadius: '10px', padding: '8px 14px', fontWeight: 800, fontSize: '0.8rem', cursor: 'pointer' }}
+ style={{ background: '#FFFFFF', color: '#5C3420', border: '1.5px solid #5C3420', borderRadius: '10px', padding: '8px 14px', fontWeight: 800, fontSize: '0.8rem', cursor: 'pointer' }}
  >
  نسخ رقم الحساب
  </button>
  </div>
- <div style={{ fontSize: '0.74rem', color: '#475569', lineHeight: 1.7 }}>
+ <div style={{ fontSize: '0.74rem', color: '#6B4E36', lineHeight: 1.7 }}>
  اتأكد من اسم صاحب الحساب قبل التحويل. دوايا ما بتستلمش الفلوس ولا بتخصم من حسابك؛ التحويل مباشرة لحساب الصيدلية.
  </div>
  </div>
  )}
  {pay.method !== 'cash' && accepted && (needsReupload || (pay.status === 'awaiting_transfer' && Boolean(instr?.identifier))) && uploadBlock}
  {pay.method === 'cash' && pay.status !== 'receipt_confirmed' && accepted && (
- <div style={{ fontSize: '0.78rem', fontWeight: 700, color: '#475569' }}>
+ <div style={{ fontSize: '0.78rem', fontWeight: 700, color: '#6B4E36' }}>
  جهّز {ord.total ?? ord.collectedCash} ج.م كاش عند الاستلام.
  </div>
  )}
@@ -2011,8 +2011,8 @@ th{background:#F1F5F9}tr:nth-child(even) td{background:#F8FAFC}
  })()}
 
  {ord.status === 'pending'&& (
- <div style={{ border: '1.5px solid #CBD5E1', background: '#F8FAFC', borderRadius: '12px', padding: '12px', display: 'flex', flexWrap: 'wrap', alignItems: 'center', justifyContent: 'space-between', gap: '10px'}}>
- <div style={{ fontSize: '0.8rem', fontWeight: 700, color: '#475569'}}>
+ <div style={{ border: '1.5px solid #F3C6A5', background: '#FBF3E9', borderRadius: '12px', padding: '12px', display: 'flex', flexWrap: 'wrap', alignItems: 'center', justifyContent: 'space-between', gap: '10px'}}>
+ <div style={{ fontSize: '0.8rem', fontWeight: 700, color: '#6B4E36'}}>
  الطلب لسه بانتظار رد الصيدلية — تقدر تلغيه دلوقتي من غير أي التزام.
  </div>
  <button
@@ -2063,7 +2063,7 @@ th{background:#F1F5F9}tr:nth-child(even) td{background:#F8FAFC}
  type="button"
  disabled={flowBusyOrderIds.has(ord.id)}
  onClick={() => void runCustomerDecision(ord.id, 'approve')}
- style={{ flex: 1, minWidth: '140px', background: '#0a6b4e', color: '#FFFFFF', border: 'none', borderRadius: '10px', padding: '10px', fontWeight: 800, fontSize: '0.82rem', cursor: 'pointer', opacity: flowBusyOrderIds.has(ord.id) ? 0.65 : 1 }}
+ style={{ flex: 1, minWidth: '140px', background: '#5C3420', color: '#FFFFFF', border: 'none', borderRadius: '10px', padding: '10px', fontWeight: 800, fontSize: '0.82rem', cursor: 'pointer', opacity: flowBusyOrderIds.has(ord.id) ? 0.65 : 1 }}
  >
  <Icon name="check"size={15} style={{ verticalAlign: "-0.15em"}} /> {flowBusyOrderIds.has(ord.id) ? 'جاري التسجيل…' : 'موافق على الطلب'}
  </button>
@@ -2090,13 +2090,13 @@ th{background:#F1F5F9}tr:nth-child(even) td{background:#F8FAFC}
  )}
 
  {ord.status === 'cancelled'&& (ord.cancelReason || ord.rejectionReason) && (
- <div style={{ fontSize: '0.82rem', fontWeight: 800, padding: '10px 12px', borderRadius: '12px', background: '#F1F5F9', color: '#334155', border: '1px solid #CBD5E1'}}>
+ <div style={{ fontSize: '0.82rem', fontWeight: 800, padding: '10px 12px', borderRadius: '12px', background: '#FBF3E9', color: '#5C3420', border: '1px solid #F3C6A5'}}>
  سبب إلغاء الصيدلية للطلب: {ord.cancelReason || ord.rejectionReason}
  </div>
  )}
 
  {(ord.status === 'returned' || ord.status === 'partial_return') && (ord.returnNote || ord.returnReason) && (
- <div style={{ fontSize: '0.82rem', fontWeight: 800, padding: '10px 12px', borderRadius: '12px', background: '#F3E8FF', color: '#6B21A8', border: '1px solid #E9D5FF'}}>
+ <div style={{ fontSize: '0.82rem', fontWeight: 800, padding: '10px 12px', borderRadius: '12px', background: '#FBF3E9', color: '#84301A', border: '1px solid #F9E4D8'}}>
  مرتجع: {ord.returnNote || ord.returnReason}
  {ord.returnedAt ? ` — اتسجل ${new Date(ord.returnedAt).toLocaleString('ar-EG')}` : ''}
  </div>
@@ -2135,7 +2135,7 @@ th{background:#F1F5F9}tr:nth-child(even) td{background:#F8FAFC}
  <button
  type="button"
  onClick={() => setNotReceivedOrderId(null)}
- style={{ background: '#FFFFFF', color: '#334155', border: '1px solid #CBD5E1', borderRadius: '9px', padding: '8px 16px', fontSize: '0.8rem', fontWeight: 800, cursor: 'pointer' }}
+ style={{ background: '#FFFFFF', color: '#5C3420', border: '1px solid #F3C6A5', borderRadius: '9px', padding: '8px 16px', fontSize: '0.8rem', fontWeight: 800, cursor: 'pointer' }}
  >
  رجوع
  </button>
@@ -2153,7 +2153,7 @@ th{background:#F1F5F9}tr:nth-child(even) td{background:#F8FAFC}
  </div>
  )}
 
- <div style={{ fontSize: '0.82rem', fontWeight: 700, padding: '10px 12px', borderRadius: '12px', background: ord.locationRevealed ? '#ECFDF5': '#FFFBEB', color: ord.locationRevealed ? '#065F46': '#92400E'}}>
+ <div style={{ fontSize: '0.82rem', fontWeight: 700, padding: '10px 12px', borderRadius: '12px', background: ord.locationRevealed ? '#FBF3E9': '#FFFBEB', color: ord.locationRevealed ? '#3A2113': '#92400E'}}>
  {ord.locationRevealed
  ? `تم إظهار عنوانك ورقمك تلقائيًا فور موافقة الصيدلية: ${
  getOrderContact(state, ord.id)?.address || ord.savedAddress || state.customerAddress
@@ -2164,8 +2164,8 @@ th{background:#F1F5F9}tr:nth-child(even) td{background:#F8FAFC}
  </div>
 
  {(ord.courierName || ord.deliveredBy === 'pharmacy'|| ord.status === 'picked_up'|| ord.status === 'delivered'|| ord.status === 'partial_return') && (
- <div style={{ border: '1px solid #CFFAFE', background: '#ECFEFF', borderRadius: '12px', padding: '12px', display: 'grid', gap: '6px'}}>
- <div style={{ fontSize: '0.8rem', fontWeight: 900, color: '#155E75'}}>
+ <div style={{ border: '1px solid #F9E4D8', background: '#FBF3E9', borderRadius: '12px', padding: '12px', display: 'grid', gap: '6px'}}>
+ <div style={{ fontSize: '0.8rem', fontWeight: 900, color: '#5C3420'}}>
  {ord.status === 'picked_up' && (ord as any).deliveryStage === 'arrived'
  ? 'المندوب وصل'
  : ord.status === 'picked_up'
@@ -2175,19 +2175,19 @@ th{background:#F1F5F9}tr:nth-child(even) td{background:#F8FAFC}
  : 'بيانات التوصيل'}
  </div>
  {ord.courierName ? (
- <div style={{ fontSize: '0.8rem', fontWeight: 700, color: '#155E75'}}>
+ <div style={{ fontSize: '0.8rem', fontWeight: 700, color: '#5C3420'}}>
  المندوب: <strong>{ord.courierName}</strong>
  {ord.courierPhone ? (
  <>
  {'— '}
- <a href={`tel:${ord.courierPhone}`} dir="ltr"style={{ color: '#0E7490', fontWeight: 900 }}>
+ <a href={`tel:${ord.courierPhone}`} dir="ltr"style={{ color: '#84301A', fontWeight: 900 }}>
  {ord.courierPhone}
  </a>
  </>
  ) : null}
  </div>
  ) : (
- <div style={{ fontSize: '0.8rem', fontWeight: 700, color: '#155E75'}}>
+ <div style={{ fontSize: '0.8rem', fontWeight: 700, color: '#5C3420'}}>
  التوصيل: <strong>الصيدلية</strong> — من غير مندوب.
  </div>
  )}
@@ -2199,14 +2199,14 @@ th{background:#F1F5F9}tr:nth-child(even) td{background:#F8FAFC}
  <button
  type="button"
  onClick={() => reorderPastOrder(ord)}
- style={{ flex: 1, minWidth: '130px', background: '#0a6b4e', color: '#FFFFFF', border: 'none', borderRadius: '10px', padding: '10px', fontWeight: 800, fontSize: '0.8rem', cursor: 'pointer'}}
+ style={{ flex: 1, minWidth: '130px', background: '#5C3420', color: '#FFFFFF', border: 'none', borderRadius: '10px', padding: '10px', fontWeight: 800, fontSize: '0.8rem', cursor: 'pointer'}}
  >
  اطلب تاني
  </button>
  <button
  type="button"
  onClick={() => downloadOrderReceipt(ord)}
- style={{ flex: 1, minWidth: '130px', background: '#FFFFFF', color: '#0F6E52', border: '1.5px solid #0a6b4e', borderRadius: '10px', padding: '10px', fontWeight: 800, fontSize: '0.8rem', cursor: 'pointer'}}
+ style={{ flex: 1, minWidth: '130px', background: '#FFFFFF', color: '#5C3420', border: '1.5px solid #5C3420', borderRadius: '10px', padding: '10px', fontWeight: 800, fontSize: '0.8rem', cursor: 'pointer'}}
  >
  تحميل الفاتورة
  </button>
@@ -2214,7 +2214,7 @@ th{background:#F1F5F9}tr:nth-child(even) td{background:#F8FAFC}
  )}
 
  {ord.status === 'delivered'&& (
- <div style={{ border: '1px solid #E2E8F0', background: '#FFFBEB', borderRadius: '12px', padding: '12px', display: 'grid', gap: '6px'}}>
+ <div style={{ border: '1px solid #F9E4D8', background: '#FFFBEB', borderRadius: '12px', padding: '12px', display: 'grid', gap: '6px'}}>
  {ord.rating ? (
  <div style={{ fontSize: '0.8rem', fontWeight: 800, color: '#92400E'}}>
  تقييمك: {''.repeat(ord.rating.stars)}
@@ -2242,13 +2242,13 @@ th{background:#F1F5F9}tr:nth-child(even) td{background:#F8FAFC}
  )}
 
  {/* Private Encrypted 24h Auto-Expiring Chat */}
- <div style={{ background: '#0F172A', color: '#F8FAFC', borderRadius: '12px', padding: '12px', border: '1px solid #1E293B', display: 'grid', gap: '8px'}}>
- <div style={{ display: 'flex', flexWrap: 'wrap', justifyContent: 'space-between', alignItems: 'center', gap: '6px', borderBottom: '1px solid #1E293B', paddingBottom: '6px'}}>
+ <div style={{ background: '#241610', color: '#FBF3E9', borderRadius: '12px', padding: '12px', border: '1px solid #3A2113', display: 'grid', gap: '8px'}}>
+ <div style={{ display: 'flex', flexWrap: 'wrap', justifyContent: 'space-between', alignItems: 'center', gap: '6px', borderBottom: '1px solid #3A2113', paddingBottom: '6px'}}>
  <div>
- <div style={{ fontSize: '0.8rem', fontWeight: 800, color: '#34D399'}}>
+ <div style={{ fontSize: '0.8rem', fontWeight: 800, color: '#B84A26'}}>
  محادثة خاصة مع {ord.pharmacyName}
  </div>
- <div style={{ fontSize: '0.7rem', color: '#94A3B8'}}>
+ <div style={{ fontSize: '0.7rem', color: '#A98A6D'}}>
  يُحذف محتواها من الخادم بعد 24 ساعة من آخر رسالة (متبقي ~{hoursLeft} ساعة)
  </div>
  </div>
@@ -2273,7 +2273,7 @@ th{background:#F1F5F9}tr:nth-child(even) td{background:#F8FAFC}
 
  <div style={{ display: 'grid', gap: '6px', maxHeight: '200px', overflowY: 'auto'}}>
  {visibleChat.length === 0 ? (
- <div style={{ fontSize: '0.76rem', color: '#94A3B8', textAlign: 'center', padding: '6px'}}>
+ <div style={{ fontSize: '0.76rem', color: '#A98A6D', textAlign: 'center', padding: '6px'}}>
  تواصل مباشرة مع الصيدلية بخصوص هذا الطلب — محتوى المحادثة يُحذف من الخادم بعد 24 ساعة من آخر رسالة.
  </div>
  ) : (
@@ -2286,7 +2286,7 @@ th{background:#F1F5F9}tr:nth-child(even) td{background:#F8FAFC}
  padding: '7px 10px',
  borderRadius: '10px',
  fontSize: '0.78rem',
- background: m.sender === 'patient'? '#0a6b4e': '#1E293B',
+ background: m.sender === 'patient'? '#5C3420': '#3A2113',
  color: '#FFFFFF',
  }}
  >
@@ -2305,7 +2305,7 @@ th{background:#F1F5F9}tr:nth-child(even) td{background:#F8FAFC}
  value={draftVal}
  onChange={(e) => setOrderChatDrafts((prev) => ({ ...prev, [ord.id]: e.target.value }))}
  placeholder="اكتب رسالة خاصة للصيدلية..."
- style={{ flex: 1, border: '1px solid #334155', background: '#1E293B', color: '#FFFFFF', borderRadius: '10px', padding: '7px 10px', fontSize: '0.8rem'}}
+ style={{ flex: 1, border: '1px solid #5C3420', background: '#3A2113', color: '#FFFFFF', borderRadius: '10px', padding: '7px 10px', fontSize: '0.8rem'}}
  />
  <button
  type="button"
@@ -2314,7 +2314,7 @@ th{background:#F1F5F9}tr:nth-child(even) td{background:#F8FAFC}
  setOrderChatDrafts((prev) => ({ ...prev, [ord.id]: ''}));
  }
  }}
- style={{ background: '#10B981', color: '#052E16', border: 'none', borderRadius: '10px', padding: '7px 14px', fontSize: '0.78rem', fontWeight: 900, cursor: 'pointer'}}
+ style={{ background: '#84301A', color: '#052E16', border: 'none', borderRadius: '10px', padding: '7px 14px', fontSize: '0.78rem', fontWeight: 900, cursor: 'pointer'}}
  >
  إرسال
  </button>
@@ -2327,12 +2327,12 @@ th{background:#F1F5F9}tr:nth-child(even) td{background:#F8FAFC}
 
  {archivedOrders.length > 0 && (
  <details className="card"style={{ padding: '12px 16px', borderRadius: '16px'}}>
- <summary style={{ cursor: 'pointer', fontWeight: 900, fontSize: '0.86rem', color: '#334155'}}> أرشيف الطلبات ({archivedOrders.length})</summary>
+ <summary style={{ cursor: 'pointer', fontWeight: 900, fontSize: '0.86rem', color: '#5C3420'}}> أرشيف الطلبات ({archivedOrders.length})</summary>
  <div style={{ display: 'grid', gap: '8px', marginTop: '10px'}}>
  {archivedOrders.map((ord) => (
- <div key={ord.id} style={{ display: 'grid', gap: '4px', background: '#F8FAFC', border: '1px solid #E2E8F0', borderRadius: '10px', padding: '9px 12px', fontSize: '0.78rem', color: '#475569'}}>
+ <div key={ord.id} style={{ display: 'grid', gap: '4px', background: '#FBF3E9', border: '1px solid #F9E4D8', borderRadius: '10px', padding: '9px 12px', fontSize: '0.78rem', color: '#6B4E36'}}>
  <div style={{ display: 'flex', flexWrap: 'wrap', justifyContent: 'space-between', gap: '8px' }}>
- <span style={{ fontWeight: 800, color: '#0D1F38'}}>{ord.pharmacyName}</span>
+ <span style={{ fontWeight: 800, color: '#3A2113'}}>{ord.pharmacyName}</span>
  <span>({ord.id})</span>
  <span>{ord.collectedCash} ج.م</span>
  <span>{(STATUS_BADGE[ord.status] || STATUS_BADGE.pending).label}</span>
@@ -2342,10 +2342,10 @@ th{background:#F1F5F9}tr:nth-child(even) td{background:#F8FAFC}
  <div style={{ fontWeight: 800, color: '#991B1B'}}>سبب اعتذار الصيدلية: {ord.rejectionReason}</div>
  )}
  {ord.status === 'cancelled'&& (ord.cancelReason || ord.rejectionReason) && (
- <div style={{ fontWeight: 800, color: '#334155'}}>سبب الإلغاء: {ord.cancelReason || ord.rejectionReason}</div>
+ <div style={{ fontWeight: 800, color: '#5C3420'}}>سبب الإلغاء: {ord.cancelReason || ord.rejectionReason}</div>
  )}
  {(ord.status === 'returned' || ord.status === 'partial_return') && (ord.returnNote || ord.returnReason) && (
- <div style={{ fontWeight: 800, color: '#6B21A8'}}>
+ <div style={{ fontWeight: 800, color: '#84301A'}}>
  مرتجع: {ord.returnNote || ord.returnReason}
  {ord.returnedAt ? ` — ${new Date(ord.returnedAt).toLocaleDateString('ar-EG')}` : ''}
  </div>
@@ -2412,10 +2412,10 @@ th{background:#F1F5F9}tr:nth-child(even) td{background:#F8FAFC}
  return (
  <div style={{ display: 'grid', gap: '14px'}}>
  {/* Composer: Send New Prescription Photo Directly to Pharmacy */}
- <div className="card"style={{ padding: '18px', borderRadius: '16px', display: 'grid', gap: '10px', border: '1px solid #CBD5E1'}}>
+ <div className="card"style={{ padding: '18px', borderRadius: '16px', display: 'grid', gap: '10px', border: '1px solid #F3C6A5'}}>
  <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', flexWrap: 'wrap', gap: '8px'}}>
- <strong style={{ color: '#0D1F38', fontSize: '0.96rem'}}>إرسال روشتة أو استفسار مباشر للصيدلية (داخل دوايا)</strong>
- <span style={{ fontSize: '0.78rem', color: '#0F7659', fontWeight: 700 }}>محادثة مباشرة بدون واتساب</span>
+ <strong style={{ color: '#3A2113', fontSize: '0.96rem'}}>إرسال روشتة أو استفسار مباشر للصيدلية (داخل دوايا)</strong>
+ <span style={{ fontSize: '0.78rem', color: '#5C3420', fontWeight: 700 }}>محادثة مباشرة بدون واتساب</span>
  </div>
 
  {availablePharmacies.length === 0 && (
@@ -2425,7 +2425,7 @@ th{background:#F1F5F9}tr:nth-child(even) td{background:#F8FAFC}
  )}
  {availablePharmacies.length > 0 && (
  <div style={{ display: 'grid', gap: '6px'}}>
- <div style={{ fontSize: '0.78rem', fontWeight: 800, color: chosenPharmacy ? '#065F46': '#B45309'}}>
+ <div style={{ fontSize: '0.78rem', fontWeight: 800, color: chosenPharmacy ? '#3A2113': '#B45309'}}>
  {chosenPharmacy ? `الصيدلية المختارة: ${chosenPharmacy.name}`: 'اختر الصيدلية التي تريد إرسال الروشتة إليها:'}
  </div>
  <div style={{ display: 'flex', flexWrap: 'wrap', gap: '6px'}}>
@@ -2439,9 +2439,9 @@ th{background:#F1F5F9}tr:nth-child(even) td{background:#F8FAFC}
  style={{
  padding: '6px 12px',
  borderRadius: '8px',
- border: active ? '1.5px solid #0F7659': '1px solid #CBD5E1',
- background: active ? '#ECFDF5': '#FFFFFF',
- color: active ? '#065F46': '#334155',
+ border: active ? '1.5px solid #5C3420': '1px solid #F3C6A5',
+ background: active ? '#FBF3E9': '#FFFFFF',
+ color: active ? '#3A2113': '#5C3420',
  fontWeight: 700,
  fontSize: '0.8rem',
  cursor: 'pointer',
@@ -2463,9 +2463,9 @@ th{background:#F1F5F9}tr:nth-child(even) td{background:#F8FAFC}
  gap: '6px',
  padding: '8px 14px',
  borderRadius: '10px',
- border: '1.5px dashed #0F7659',
+ border: '1.5px dashed #5C3420',
  background: '#F0FDF4',
- color: '#065F46',
+ color: '#3A2113',
  fontWeight: 800,
  fontSize: '0.82rem',
  cursor: 'pointer',
@@ -2484,7 +2484,7 @@ th{background:#F1F5F9}tr:nth-child(even) td{background:#F8FAFC}
  </label>
  {rxUploadPreview && (
  <div style={{ display: 'inline-flex', alignItems: 'center', gap: '8px'}}>
- <img src={rxUploadPreview} alt="معاينة الروشتة"style={{ width: '48px', height: '48px', objectFit: 'cover', borderRadius: '8px', border: '1px solid #10B981'}} />
+ <img src={rxUploadPreview} alt="معاينة الروشتة"style={{ width: '48px', height: '48px', objectFit: 'cover', borderRadius: '8px', border: '1px solid #84301A'}} />
  <button type="button"onClick={() => setRxUploadPreview('')} style={{ background: '#FEE2E2', color: '#B91C1C', border: 'none', borderRadius: '6px', padding: '4px 8px', fontSize: '0.75rem', fontWeight: 700, cursor: 'pointer'}}>
  حذف الصورة
  </button>
@@ -2498,13 +2498,13 @@ th{background:#F1F5F9}tr:nth-child(even) td{background:#F8FAFC}
  value={rxChatDraft}
  onChange={(e) => setRxChatDraft(e.target.value)}
  placeholder="اكتب ملاحظاتك أو اسأل عن توفر الدواء والسعر..."
- style={{ flex: 1, border: '1px solid #CBD5E1', borderRadius: '10px', padding: '9px 12px', fontSize: '0.84rem'}}
+ style={{ flex: 1, border: '1px solid #F3C6A5', borderRadius: '10px', padding: '9px 12px', fontSize: '0.84rem'}}
  />
  <button
  type="button"
  disabled={availablePharmacies.length === 0}
  onClick={() => void handleStartNewRxThread()}
- style={{ background: availablePharmacies.length === 0 ? '#94A3B8' : '#0F7659', color: '#FFFFFF', border: 'none', borderRadius: '10px', padding: '9px 16px', fontSize: '0.84rem', fontWeight: 800, cursor: availablePharmacies.length === 0 ? 'not-allowed' : 'pointer'}}
+ style={{ background: availablePharmacies.length === 0 ? '#A98A6D' : '#5C3420', color: '#FFFFFF', border: 'none', borderRadius: '10px', padding: '9px 16px', fontSize: '0.84rem', fontWeight: 800, cursor: availablePharmacies.length === 0 ? 'not-allowed' : 'pointer'}}
  >
  إرسال للصيدلية
  </button>
@@ -2514,16 +2514,16 @@ th{background:#F1F5F9}tr:nth-child(even) td{background:#F8FAFC}
  {/* Active Rx Thread Chat */}
  {activeThread && (
  <div className="card"style={{ padding: '18px', borderRadius: '16px', display: 'grid', gap: '10px'}}>
- <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', flexWrap: 'wrap', gap: '8px', borderBottom: '1px solid #E2E8F0', paddingBottom: '8px'}}>
+ <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', flexWrap: 'wrap', gap: '8px', borderBottom: '1px solid #F9E4D8', paddingBottom: '8px'}}>
  <div>
- <strong style={{ color: '#0D1F38'}}>محادثة الروشتة ({activeThread.id}) — {activeThread.pharmacyName}</strong>
+ <strong style={{ color: '#3A2113'}}>محادثة الروشتة ({activeThread.id}) — {activeThread.pharmacyName}</strong>
  {typeof activeThread.quotedTotalEgp === 'number'&& activeThread.quotedTotalEgp > 0 && (
- <div style={{ fontSize: '0.84rem', fontWeight: 800, color: '#0F7659', marginTop: '2px'}}>
+ <div style={{ fontSize: '0.84rem', fontWeight: 800, color: '#5C3420', marginTop: '2px'}}>
  التسعيرة المرسلة من الصيدلي: {activeThread.quotedTotalEgp.toLocaleString()} ج.م
  </div>
  )}
  </div>
- <span style={{ padding: '4px 10px', borderRadius: '999px', fontSize: '0.76rem', fontWeight: 800, background: activeThread.status === 'quoted'? '#ECFDF5': '#FEF3C7', color: activeThread.status === 'quoted'? '#065F46': '#92400E'}}>
+ <span style={{ padding: '4px 10px', borderRadius: '999px', fontSize: '0.76rem', fontWeight: 800, background: activeThread.status === 'quoted'? '#FBF3E9': '#FEF3C7', color: activeThread.status === 'quoted'? '#3A2113': '#92400E'}}>
  {activeThread.status === 'quoted'? 'تم التسعير من الصيدلي': activeThread.status === 'approved'? 'تم التأكيد': 'بانتظار رد الصيدلي'}
  </span>
  </div>
@@ -2543,9 +2543,9 @@ th{background:#F1F5F9}tr:nth-child(even) td{background:#F8FAFC}
  fontSize: '0.76rem',
  fontWeight: 700,
  cursor: 'pointer',
- border: activeThread.id === th.id ? '1.5px solid #0D1F38': '1px solid #CBD5E1',
- background: activeThread.id === th.id ? '#0D1F38': '#F8FAFC',
- color: activeThread.id === th.id ? '#FFFFFF': '#334155',
+ border: activeThread.id === th.id ? '1.5px solid #3A2113': '1px solid #F3C6A5',
+ background: activeThread.id === th.id ? '#3A2113': '#FBF3E9',
+ color: activeThread.id === th.id ? '#FFFFFF': '#5C3420',
  }}
  >
  {th.pharmacyName} ({th.id})
@@ -2562,8 +2562,8 @@ th{background:#F1F5F9}tr:nth-child(even) td{background:#F8FAFC}
  padding: '10px 12px',
  borderRadius: '12px',
  fontSize: '0.84rem',
- background: m.sender === 'patient'? '#0F7659': '#F1F5F9',
- color: m.sender === 'patient'? '#FFFFFF': '#0D1F38',
+ background: m.sender === 'patient'? '#5C3420': '#FBF3E9',
+ color: m.sender === 'patient'? '#FFFFFF': '#3A2113',
  justifySelf: m.sender === 'patient'? 'start': 'end',
  maxWidth: '88%',
  }}
@@ -2585,7 +2585,7 @@ th{background:#F1F5F9}tr:nth-child(even) td{background:#F8FAFC}
  value={rxChatDraft}
  onChange={(e) => setRxChatDraft(e.target.value)}
  placeholder="اكتب رداً في نفس المحادثة..."
- style={{ flex: 1, border: '1px solid #CBD5E1', borderRadius: '10px', padding: '8px 10px', fontSize: '0.82rem'}}
+ style={{ flex: 1, border: '1px solid #F3C6A5', borderRadius: '10px', padding: '8px 10px', fontSize: '0.82rem'}}
  />
  <button
  type="button"
@@ -2595,7 +2595,7 @@ th{background:#F1F5F9}tr:nth-child(even) td{background:#F8FAFC}
  setRxUploadPreview('');
  }
  }}
- style={{ background: '#0D1F38', color: '#FFFFFF', border: 'none', borderRadius: '10px', padding: '8px 14px', fontSize: '0.8rem', fontWeight: 800, cursor: 'pointer'}}
+ style={{ background: '#3A2113', color: '#FFFFFF', border: 'none', borderRadius: '10px', padding: '8px 14px', fontSize: '0.8rem', fontWeight: 800, cursor: 'pointer'}}
  >
  رد
  </button>
@@ -2610,20 +2610,20 @@ th{background:#F1F5F9}tr:nth-child(even) td{background:#F8FAFC}
  {effectiveTab === 'messages' && (
  <div style={{ display: 'grid', gap: '12px' }}>
  <div className="card" style={{ padding: '16px', borderRadius: '16px', display: 'grid', gap: '10px' }}>
- <strong style={{ color: '#0D1F38', fontSize: '0.98rem' }}>الرسائل والروشتات</strong>
- <div style={{ fontSize: '0.8rem', color: '#475569', fontWeight: 700 }}>
+ <strong style={{ color: '#3A2113', fontSize: '0.98rem' }}>الرسائل والروشتات</strong>
+ <div style={{ fontSize: '0.8rem', color: '#6B4E36', fontWeight: 700 }}>
  كل محادثة خاصة بينك وبين الصيدلية المعنية بس — محدش تاني يقدر يشوفها، ومحتواها بيتمسح بعد ٢٤ ساعة من آخر رسالة.
  </div>
  {myUid && flags.rxChatEnabled && (
- <button type="button" onClick={() => setActiveTab('rx')} style={{ justifySelf: 'start', background: '#0a6b4e', color: '#FFFFFF', border: 'none', borderRadius: '10px', padding: '9px 16px', fontWeight: 900, cursor: 'pointer' }}>
+ <button type="button" onClick={() => setActiveTab('rx')} style={{ justifySelf: 'start', background: '#5C3420', color: '#FFFFFF', border: 'none', borderRadius: '10px', padding: '9px 16px', fontWeight: 900, cursor: 'pointer' }}>
  ابعت روشتة أو رسالة لصيدلية
  </button>
  )}
  {!myUid ? (
- <div style={{ textAlign: 'center', padding: '18px', color: '#64748B', fontWeight: 800 }}>
+ <div style={{ textAlign: 'center', padding: '18px', color: '#7A5C44', fontWeight: 800 }}>
  سجّل دخولك عشان تشوف رسائلك وروشتاتك الخاصة.
  <div>
- <button type="button" onClick={() => openAuthModal('login')} style={{ marginTop: '10px', background: '#0a6b4e', color: '#FFFFFF', border: 'none', borderRadius: '10px', padding: '9px 18px', fontWeight: 900, cursor: 'pointer' }}>
+ <button type="button" onClick={() => openAuthModal('login')} style={{ marginTop: '10px', background: '#5C3420', color: '#FFFFFF', border: 'none', borderRadius: '10px', padding: '9px 18px', fontWeight: 900, cursor: 'pointer' }}>
  تسجيل الدخول
  </button>
  </div>
@@ -2637,25 +2637,25 @@ th{background:#F1F5F9}tr:nth-child(even) td{background:#F8FAFC}
  { id: 'rx', label: 'روشتات' },
  { id: 'orders', label: 'طلبات' },
  ] as Array<{ id: 'all' | 'unread' | 'rx' | 'orders'; label: string }>).map((f) => (
- <button key={f.id} type="button" onClick={() => setMsgFilter(f.id)} style={{ padding: '7px 13px', borderRadius: '999px', border: msgFilter === f.id ? '1.5px solid #0a6b4e' : '1px solid #CBD5E1', background: msgFilter === f.id ? '#ECFDF5' : '#FFFFFF', color: msgFilter === f.id ? '#065F46' : '#334155', fontWeight: 800, fontSize: '0.8rem', cursor: 'pointer' }}>
+ <button key={f.id} type="button" onClick={() => setMsgFilter(f.id)} style={{ padding: '7px 13px', borderRadius: '999px', border: msgFilter === f.id ? '1.5px solid #5C3420' : '1px solid #F3C6A5', background: msgFilter === f.id ? '#FBF3E9' : '#FFFFFF', color: msgFilter === f.id ? '#3A2113' : '#5C3420', fontWeight: 800, fontSize: '0.8rem', cursor: 'pointer' }}>
  {f.label}
  </button>
  ))}
  </div>
  {visibleConvs.length === 0 ? (
- <div style={{ textAlign: 'center', padding: '22px', color: '#64748B', fontWeight: 800 }}>
+ <div style={{ textAlign: 'center', padding: '22px', color: '#7A5C44', fontWeight: 800 }}>
  هنا هتوصلك رسائل الصيدليات وردود الروشتات ومتابعة طلباتك.
  </div>
  ) : (
  <div style={{ display: 'grid', gap: '8px' }}>
  {visibleConvs.map((c) => (
- <button key={c.key} type="button" onClick={() => { setSelectedConvKey(c.key); markConvOpened(c.key); if (c.kind === 'inbox' && c.inboxMsg && !c.inboxMsg.read) { updateState((prev) => ({ ...prev, customerInbox: prev.customerInbox.map((m) => (m.id === c.inboxMsg!.id ? { ...m, read: true } : m)) })); } }} style={{ textAlign: 'right', display: 'grid', gap: '3px', padding: '12px', borderRadius: '14px', border: selectedConvKey === c.key ? '1.5px solid #0a6b4e' : '1px solid #E2E8F0', background: c.unread ? '#F0FDF4' : '#FFFFFF', cursor: 'pointer' }}>
+ <button key={c.key} type="button" onClick={() => { setSelectedConvKey(c.key); markConvOpened(c.key); if (c.kind === 'inbox' && c.inboxMsg && !c.inboxMsg.read) { updateState((prev) => ({ ...prev, customerInbox: prev.customerInbox.map((m) => (m.id === c.inboxMsg!.id ? { ...m, read: true } : m)) })); } }} style={{ textAlign: 'right', display: 'grid', gap: '3px', padding: '12px', borderRadius: '14px', border: selectedConvKey === c.key ? '1.5px solid #5C3420' : '1px solid #F9E4D8', background: c.unread ? '#F0FDF4' : '#FFFFFF', cursor: 'pointer' }}>
  <span style={{ display: 'flex', justifyContent: 'space-between', gap: '8px', flexWrap: 'wrap' }}>
- <strong style={{ color: '#0D1F38', fontSize: '0.9rem' }}>{c.title}{c.hasRxImage ? ' — روشتة مرفقة' : ''}</strong>
- {c.unread && <span style={{ background: '#0a6b4e', color: '#FFFFFF', borderRadius: '999px', padding: '1px 9px', fontSize: '0.7rem', fontWeight: 900 }}>جديد</span>}
+ <strong style={{ color: '#3A2113', fontSize: '0.9rem' }}>{c.title}{c.hasRxImage ? ' — روشتة مرفقة' : ''}</strong>
+ {c.unread && <span style={{ background: '#5C3420', color: '#FFFFFF', borderRadius: '999px', padding: '1px 9px', fontSize: '0.7rem', fontWeight: 900 }}>جديد</span>}
  </span>
- <span style={{ fontSize: '0.76rem', color: '#0097A7', fontWeight: 800 }}>{c.subtitle}</span>
- <span style={{ fontSize: '0.82rem', color: '#475569', overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>{c.lastText}</span>
+ <span style={{ fontSize: '0.76rem', color: '#84301A', fontWeight: 800 }}>{c.subtitle}</span>
+ <span style={{ fontSize: '0.82rem', color: '#6B4E36', overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>{c.lastText}</span>
  </button>
  ))}
  </div>
@@ -2666,24 +2666,24 @@ th{background:#F1F5F9}tr:nth-child(even) td{background:#F8FAFC}
 
  {myUid && selectedConv && (
  <div className="card" style={{ padding: '16px', borderRadius: '16px', display: 'grid', gap: '10px' }}>
- <strong style={{ color: '#0D1F38' }}>{selectedConv.title}</strong>
- <div style={{ fontSize: '0.78rem', color: '#0097A7', fontWeight: 800 }}>{selectedConv.subtitle}</div>
+ <strong style={{ color: '#3A2113' }}>{selectedConv.title}</strong>
+ <div style={{ fontSize: '0.78rem', color: '#84301A', fontWeight: 800 }}>{selectedConv.subtitle}</div>
  {selectedConv.kind === 'rx' && selectedConv.thread && renderQuoteCard(selectedConv.thread)}
  {selectedConv.kind === 'rx' && selectedConv.thread?.prescriptionImageUrl && (
- <img src={selectedConv.thread.prescriptionImageUrl} alt="صورة الروشتة" style={{ maxWidth: '320px', width: '100%', borderRadius: '12px', border: '1px solid #E2E8F0' }} />
+ <img src={selectedConv.thread.prescriptionImageUrl} alt="صورة الروشتة" style={{ maxWidth: '320px', width: '100%', borderRadius: '12px', border: '1px solid #F9E4D8' }} />
  )}
  {selectedConv.kind === 'order' && selectedConv.order && (
- <div style={{ fontSize: '0.76rem', color: '#64748B', fontWeight: 700 }}>
+ <div style={{ fontSize: '0.76rem', color: '#7A5C44', fontWeight: 700 }}>
  محادثة خاصة مع الصيدلية دي بخصوص الطلب ده — محتواها يُحذف من الخادم بعد ٢٤ ساعة من آخر رسالة (متبقي ~{getRemainingChatHours(selectedConv.order)} ساعة).
  </div>
  )}
  <div style={{ display: 'grid', gap: '8px', maxHeight: '360px', overflowY: 'auto', padding: '4px' }}>
  {selectedConv.kind === 'inbox' && selectedConv.inboxMsg ? (
- <div style={{ padding: '10px 12px', borderRadius: '12px', background: '#F1F5F9', color: '#0D1F38', fontSize: '0.84rem' }}>
+ <div style={{ padding: '10px 12px', borderRadius: '12px', background: '#FBF3E9', color: '#3A2113', fontSize: '0.84rem' }}>
  <div style={{ fontWeight: 900 }}>{selectedConv.inboxMsg.title}</div>
  <div>{selectedConv.inboxMsg.body}</div>
  {selectedConv.inboxMsg.code && (
- <button type="button" onClick={() => { setPromoInput(selectedConv.inboxMsg!.code!); setAppliedCode(selectedConv.inboxMsg!.code!); setActiveTab('cart'); notify(`تم تطبيق كود الخصم ${selectedConv.inboxMsg!.code} في العربة`); }} style={{ marginTop: '8px', background: '#0D1F38', color: '#FFFFFF', border: 'none', borderRadius: '10px', padding: '8px 14px', fontWeight: 800, cursor: 'pointer' }}>
+ <button type="button" onClick={() => { setPromoInput(selectedConv.inboxMsg!.code!); setAppliedCode(selectedConv.inboxMsg!.code!); setActiveTab('cart'); notify(`تم تطبيق كود الخصم ${selectedConv.inboxMsg!.code} في العربة`); }} style={{ marginTop: '8px', background: '#3A2113', color: '#FFFFFF', border: 'none', borderRadius: '10px', padding: '8px 14px', fontWeight: 800, cursor: 'pointer' }}>
  تطبيق الكود {selectedConv.inboxMsg.code} في العربة
  </button>
  )}
@@ -2693,7 +2693,7 @@ th{background:#F1F5F9}tr:nth-child(even) td{background:#F8FAFC}
  ? getVisibleOrderChat(selectedConv.order)
  : selectedConv.thread?.messages || []
  ).map((m, idx) => (
- <div key={m.id || idx} style={{ padding: '10px 12px', borderRadius: '12px', fontSize: '0.84rem', background: m.sender === 'patient' ? '#0F7659' : '#F1F5F9', color: m.sender === 'patient' ? '#FFFFFF' : '#0D1F38', justifySelf: m.sender === 'patient' ? 'start' : 'end', maxWidth: '88%' }}>
+ <div key={m.id || idx} style={{ padding: '10px 12px', borderRadius: '12px', fontSize: '0.84rem', background: m.sender === 'patient' ? '#5C3420' : '#FBF3E9', color: m.sender === 'patient' ? '#FFFFFF' : '#3A2113', justifySelf: m.sender === 'patient' ? 'start' : 'end', maxWidth: '88%' }}>
  <div style={{ fontWeight: 800, fontSize: '0.76rem', marginBottom: '3px', opacity: 0.9 }}>
  {m.sender === 'patient' ? 'أنت' : selectedConv.title} • {m.time}
  </div>
@@ -2713,8 +2713,8 @@ th{background:#F1F5F9}tr:nth-child(even) td{background:#F8FAFC}
  </div>
  )}
  <div style={{ display: 'flex', gap: '6px' }}>
- <input type="text" value={convDraft} onChange={(e) => setConvDraft(e.target.value)} placeholder="اكتب ردك للصيدلية..." style={{ flex: 1, border: '1px solid #CBD5E1', borderRadius: '10px', padding: '9px 12px', fontSize: '0.84rem' }} />
- <button type="button" disabled={spamCountdown(selectedConv.key) > 0} onClick={() => { const ok = selectedConv.kind === 'order' && selectedConv.order ? sendOrderChatMessage(selectedConv.order, convDraft) : selectedConv.thread ? sendRxThreadMessage(selectedConv.thread, convDraft) : false; if (ok) setConvDraft(''); }} style={{ background: spamCountdown(selectedConv.key) > 0 ? '#94A3B8' : '#0a6b4e', color: '#FFFFFF', border: 'none', borderRadius: '10px', padding: '9px 16px', fontWeight: 900, cursor: spamCountdown(selectedConv.key) > 0 ? 'not-allowed' : 'pointer' }}>
+ <input type="text" value={convDraft} onChange={(e) => setConvDraft(e.target.value)} placeholder="اكتب ردك للصيدلية..." style={{ flex: 1, border: '1px solid #F3C6A5', borderRadius: '10px', padding: '9px 12px', fontSize: '0.84rem' }} />
+ <button type="button" disabled={spamCountdown(selectedConv.key) > 0} onClick={() => { const ok = selectedConv.kind === 'order' && selectedConv.order ? sendOrderChatMessage(selectedConv.order, convDraft) : selectedConv.thread ? sendRxThreadMessage(selectedConv.thread, convDraft) : false; if (ok) setConvDraft(''); }} style={{ background: spamCountdown(selectedConv.key) > 0 ? '#A98A6D' : '#5C3420', color: '#FFFFFF', border: 'none', borderRadius: '10px', padding: '9px 16px', fontWeight: 900, cursor: spamCountdown(selectedConv.key) > 0 ? 'not-allowed' : 'pointer' }}>
  {spamCountdown(selectedConv.key) > 0 ? `استنى ${spamCountdown(selectedConv.key)}` : 'إرسال'}
  </button>
  </div>
@@ -2728,17 +2728,17 @@ th{background:#F1F5F9}tr:nth-child(even) td{background:#F8FAFC}
  {/* TAB 4: REAL VIP INBOX ONLY */}
  {effectiveTab === 'inbox'&& flags.promoCodesEnabled && (
  state.customerInbox.filter((m) => !m.targetPatientUid || !user?.uid || m.targetPatientUid === user.uid).length === 0 ? (
- <div className="card"style={{ padding: '28px', textAlign: 'center', color: '#64748B', fontWeight: 700, borderRadius: '18px'}}>
+ <div className="card"style={{ padding: '28px', textAlign: 'center', color: '#7A5C44', fontWeight: 700, borderRadius: '18px'}}>
  لا توجد رسائل أو أكواد خصم جديدة حاليًا.
  </div>
  ) : (
  <div style={{ display: 'grid', gap: '12px'}}>
  {state.customerInbox.filter((m) => !m.targetPatientUid || !user?.uid || m.targetPatientUid === user.uid).map((msg) => (
- <div key={msg.id} className="card"style={{ padding: '16px', borderRadius: '16px', display: 'flex', flexWrap: 'wrap', justifyContent: 'space-between', alignItems: 'center', gap: '10px', border: '1px solid #A7F3D0'}}>
+ <div key={msg.id} className="card"style={{ padding: '16px', borderRadius: '16px', display: 'flex', flexWrap: 'wrap', justifyContent: 'space-between', alignItems: 'center', gap: '10px', border: '1px solid #F3C6A5'}}>
  <div>
- <div style={{ fontSize: '0.76rem', fontWeight: 800, color: '#0a6b4e'}}>{msg.from} — {msg.time}</div>
- <div style={{ fontWeight: 800, fontSize: '0.94rem', color: '#0D1F38'}}>{msg.title}</div>
- <div style={{ fontSize: '0.82rem', color: '#475569'}}>{msg.body}</div>
+ <div style={{ fontSize: '0.76rem', fontWeight: 800, color: '#5C3420'}}>{msg.from} — {msg.time}</div>
+ <div style={{ fontWeight: 800, fontSize: '0.94rem', color: '#3A2113'}}>{msg.title}</div>
+ <div style={{ fontSize: '0.82rem', color: '#6B4E36'}}>{msg.body}</div>
  </div>
  {msg.code && (
  <button
@@ -2749,7 +2749,7 @@ th{background:#F1F5F9}tr:nth-child(even) td{background:#F8FAFC}
  setActiveTab('cart');
  notify(`تم تطبيق كود الخصم ${msg.code} في العربة`);
  }}
- style={{ background: '#0D1F38', color: '#FFFFFF', border: 'none', borderRadius: '10px', padding: '8px 14px', fontSize: '0.78rem', fontWeight: 800, cursor: 'pointer'}}
+ style={{ background: '#3A2113', color: '#FFFFFF', border: 'none', borderRadius: '10px', padding: '8px 14px', fontSize: '0.78rem', fontWeight: 800, cursor: 'pointer'}}
  >
  تطبيق الكود {msg.code} في العربة
  </button>

@@ -34,7 +34,7 @@ const STATUS_LABELS: Record<string, [string, string]> = {
 const card: CSSProperties = { padding: '18px', borderRadius: 'var(--ds-r-md)', display: 'grid', gap: '12px' };
 const label: CSSProperties = { display: 'grid', gap: '4px', fontSize: '0.82rem', fontWeight: 700, color: 'var(--ds-ink)' };
 const input: CSSProperties = {
-  border: '1px solid var(--line, #cbd5e1)',
+  border: '1px solid var(--line, #F3C6A5)',
   borderRadius: '10px',
   padding: '10px 12px',
   fontSize: '0.9rem',
@@ -143,7 +143,7 @@ export default function TrustReportPage() {
   };
 
   const reportRow = (report: MedicineErrorReport, withDecision: boolean) => (
-    <li key={report.id} style={{ borderTop: '1px solid var(--line, #e2e8f0)', paddingTop: '10px', display: 'grid', gap: '6px' }}>
+    <li key={report.id} style={{ borderTop: '1px solid var(--line, #F9E4D8)', paddingTop: '10px', display: 'grid', gap: '6px' }}>
       <div style={{ fontSize: '0.9rem', color: 'var(--ds-ink)' }}>
         <strong>{report.medicineName}</strong>
         {report.medicineId ? (

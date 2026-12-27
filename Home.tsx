@@ -260,7 +260,7 @@ export default function Home() {
  titleEn: 'I have a headache — Diagnose cause & clinic',
  subAr: 'الدكتور الذكي يسألك عن مكان الصداع (جيوب أنفية، ضغط، نصفي) قبل أي دواء',
  subEn: 'AI Doctor asks clarifying questions before recommending treatment',
- color: '#0284c7',
+ color: '#84301A',
  keywords: ['صداع', 'مصدع', 'راسي', 'دماغي', 'شقيقه', 'نصفي', 'وجع راس', 'headache', 'migraine'],
  },
  {
@@ -272,7 +272,7 @@ export default function Home() {
  titleEn: 'I have a headache and need safe treatment',
  subAr: 'أفضل مسكن آمن لحالتك والجرعة الصحيحة والبدائل في مصر',
  subEn: 'Safe painkiller options, dosage & Egyptian brands',
- color: '#059669',
+ color: '#84301A',
  keywords: ['صداع', 'علاج صداع', 'دوا صداع', 'برشام صداع', 'عايز علاج', 'مصدع'],
  },
  {
@@ -284,7 +284,7 @@ export default function Home() {
  titleEn: 'Neurology, Headache & Sleep Clinic',
  subAr: 'الصداع النصفي، التنميل، عرق النسا، وتنظيم النوم',
  subEn: 'Migraine, numbness, sciatica & sleep care',
- color: '#4f46e5',
+ color: '#B84A26',
  keywords: ['صداع', 'مخ', 'اعصاب', 'تنميل', 'ارق', 'نوم', 'عصب سابع', 'دوخه', 'شقيقه'],
  },
  // Symptoms: Flank / Kidney Pain
@@ -297,7 +297,7 @@ export default function Home() {
  titleEn: 'Flank / Side pain — Diagnose cause & clinic',
  subAr: 'الفرق بين وجع الكلى والحالب والقولون والعضلات وتوجيهك للعيادة',
  subEn: 'Distinguish kidney vs colon vs muscle pain',
- color: '#0284c7',
+ color: '#84301A',
  keywords: ['جنب', 'جنبي', 'الجنب', 'الشمال', 'اليمين', 'مغص كلوي', 'حصوه', 'كلي', 'املاح', 'حرقان بول'],
  },
  {
@@ -309,7 +309,7 @@ export default function Home() {
  titleEn: 'Urology, Kidney & Stones Clinic',
  subAr: 'وجع الجنب، الأملاح، الحصوات، وحاسبة كفاءة الكلى eGFR',
  subEn: 'Flank pain, salts, kidney stones & eGFR calculator',
- color: '#0d9488',
+ color: '#84301A',
  keywords: ['جنب', 'جنبي', 'كلي', 'الكلي', 'مسالك', 'بول', 'حرقان', 'حصوه', 'املاح', 'بروستاتا'],
  },
  // Symptoms: Stomach / Colon / Acidity
@@ -322,7 +322,7 @@ export default function Home() {
  titleEn: 'Stomach / Abdominal pain — Triage',
  subAr: 'حموضة، قولون، جرثومة معدة، أو زائدة وتوجيهك للعيادة',
  subEn: 'Reflux, IBS, H. pylori, or acute abdomen check',
- color: '#0284c7',
+ color: '#84301A',
  keywords: ['بطن', 'بطني', 'معده', 'معدتي', 'مغص', 'قولون', 'حموضه', 'ارتجاع', 'انتفاخ', 'غازات', 'اسهال', 'امساك'],
  },
  {
@@ -334,7 +334,7 @@ export default function Home() {
  titleEn: 'Gastroenterology & IBS Clinic',
  subAr: 'جرثومة المعدة، القولون العصبي، الحموضة، والبواسير',
  subEn: 'H. pylori, IBS, acidity & hemorrhoids',
- color: '#059669',
+ color: '#84301A',
  keywords: ['معده', 'بطن', 'قولون', 'جرثومه', 'حموضه', 'ارتجاع', 'بواسير', 'شرخ', 'مراره'],
  },
  // Symptoms: Chest / Heart / Breathing
@@ -347,7 +347,7 @@ export default function Home() {
  titleEn: 'Chest, Cough & Nebulizer Clinic',
  subAr: 'الكحة ببلغم والناشفة، حساسية الصدر، وجرعات البخار',
  subEn: 'Cough, asthma, nebulizer & inhalers',
- color: '#0284c7',
+ color: '#84301A',
  keywords: ['صدر', 'صدري', 'كحه', 'بلغم', 'ربو', 'نهجان', 'نفس', 'بخار', 'حساسيه صدر', 'نغزه'],
  },
  {
@@ -385,7 +385,7 @@ export default function Home() {
  titleEn: 'Dental & Gum Emergency Clinic',
  subAr: 'وجع الضرس، الخراج، تورم الخد، وقرح الفم',
  subEn: 'Toothache, abscess & gum care',
- color: '#0d9488',
+ color: '#84301A',
  keywords: ['ضرس', 'ضرسي', 'سنان', 'اسنان', 'لثه', 'خراج', 'عصب', 'فم', 'بق'],
  },
  {
@@ -397,7 +397,7 @@ export default function Home() {
  titleEn: 'Ophthalmology & Eye Care Clinic',
  subAr: 'احمرار وحرقان العين، القطرات المرطبة، وطوارئ القرنية',
  subEn: 'Red eye, dry eye drops & cornea emergencies',
- color: '#0284c7',
+ color: '#84301A',
  keywords: ['عين', 'عيني', 'رمد', 'جفاف', 'قطره', 'نظر', 'جفن', 'عماص'],
  },
  {
@@ -409,7 +409,7 @@ export default function Home() {
  titleEn: 'ENT, Sinus & Vertigo Clinic',
  subAr: 'وجع الودن، الجيوب الأنفية، اللوز، واحتقان الزور',
  subEn: 'Earache, sinusitis, tonsils & dizziness',
- color: '#7c3aed',
+ color: '#B84A26',
  keywords: ['ودن', 'ودني', 'اذن', 'انف', 'زور', 'حلق', 'لوز', 'جيوب', 'دوخه', 'دوار', 'رعاف'],
  },
  {
@@ -445,7 +445,7 @@ export default function Home() {
  titleEn: 'Newborn, 1st Year & Pediatric Dose Calculator',
  subAr: 'التطعيمات، المغص، السخونية، وبدائل حليب الأطفال',
  subEn: 'Vaccines, colic, fever & baby milk',
- color: '#0284c7',
+ color: '#84301A',
  keywords: ['طفل', 'طفلي', 'رضيع', 'بيبي', 'ابني', 'بنتي', 'تطعيم', 'لبن اطفال', 'حليب', 'سخونيه طفل'],
  },
  // Every Key Platform Feature / Tool by Everyday Keywords
@@ -458,7 +458,7 @@ export default function Home() {
  titleEn: 'Medication Alarm & Dose Schedule Tracker',
  subAr: 'تنبيهات أندرويد بمواعيد أدويتك ومتابعة التزامك بالكورس',
  subEn: 'Daily Android pill alarms & adherence tracker',
- color: '#059669',
+ color: '#84301A',
  keywords: ['منبه', 'المنبه', 'مواعيد', 'تذكير', 'فكرني', 'جرعه', 'جرعات', 'alarm', 'reminder'],
  },
  {
@@ -470,7 +470,7 @@ export default function Home() {
  titleEn: 'Nearby Pharmacies by Governorate, Markaz & Village',
  subAr: 'ابحث عن الصيدليات التي تغطي قريتك أو مركزك بالتوصيل',
  subEn: 'Find pharmacies covering your village & city',
- color: '#0d9488',
+ color: '#84301A',
  keywords: ['صيدليه', 'صيدليات', 'قريب', 'قريتي', 'مركز', 'محافظه', 'توصيل', 'دليفري', 'pharmacy'],
  },
  {
@@ -494,7 +494,7 @@ export default function Home() {
  titleEn: 'Prescription & Cut-Strip Camera Scanner + Pricing',
  subAr: 'صوّر الروشتة أو الشريط المقطوع لتعرف اسمه وسعره وتعارضاته',
  subEn: 'Scan Rx or cut blister strip for name, price & interactions',
- color: '#2563eb',
+ color: '#B84A26',
  keywords: ['روشته', 'شريط', 'مقطوع', 'تصوير', 'كاميرا', 'ماسح', 'صوره', 'scan', 'prescription'],
  },
  {
@@ -506,7 +506,7 @@ export default function Home() {
  titleEn: 'Smart Lab Report & Culture S/R Scanner',
  subAr: 'صوّر التحليل أو أدخل الأرقام لترى تفسيرها بالعربي البسيط',
  subEn: 'Interpret CBC, CRP, kidney/liver tests & cultures',
- color: '#7c3aed',
+ color: '#B84A26',
  keywords: ['تحليل', 'تحاليل', 'معمل', 'صوره دم', 'مزرعه', 'هيموجلوبين', 'كرياتينين', 'lab'],
  },
  {
@@ -518,7 +518,7 @@ export default function Home() {
  titleEn: 'Smart Medical ID Passport (QR) & Health Profile',
  subAr: 'احفظ حساسياتك وأدويتك ومحافظتك وقريتك في كارت طوارئ ذكي',
  subEn: 'Save allergies, meds & location in an emergency QR ID',
- color: '#0f172a',
+ color: '#241610',
  keywords: ['كارت', 'ملفي', 'جواز', 'طوارئ', 'حساسيه', 'فصيله', 'qr', 'passport', 'profile'],
  },
  {
@@ -554,7 +554,7 @@ export default function Home() {
  titleEn: 'Interactive Human Body Pain Map',
  subAr: 'اضغط بإيدك على مكان الوجع في الجسم للتشخيص السريع',
  subEn: 'Tap where it hurts on the body map',
- color: '#0f766e',
+ color: '#5C3420',
  keywords: ['جسم', 'خريطه', 'مكان الوجع', 'تعبان', 'وجع', 'الم', 'body', 'pain'],
  },
  {
@@ -566,7 +566,7 @@ export default function Home() {
  titleEn: 'Smart Symptom Triage (Which Specialist?)',
  subAr: 'يجاوبك تروح طوارئ ولا عيادة وأي تخصص طبي يناسب شكوتك',
  subEn: 'Determines urgency and right medical specialty',
- color: '#0a6b4e',
+ color: '#5C3420',
  keywords: ['اعراض', 'تعب', 'اكشف', 'تخصص', 'دكتور', 'عياده', 'عيادات', 'وجع', 'symptom'],
  },
  ];
@@ -741,7 +741,7 @@ export default function Home() {
  'جهز كشفك في دقيقتين: رتب شكوتك وأدويتك واطبع أهم 5 أسئلة طبية حاسمة لازم تسألها للدكتور قبل ما تخرج من العيادة',
  'Prepare your consultation brief, current meds, and essential 5 questions to ask your specialist doctor'
  ),
- color: '#0284c7',
+ color: '#84301A',
  },
  {
  to: '/vaccine-tracker',
@@ -753,7 +753,7 @@ export default function Home() {
  'احسبي مواعيد تطعيمات طفلك باليوم والساعة من عمر يوم حتى 18 شهراً مع خطة إسعاف السخونية والتورم والتطعيمات الإضافية',
  'Exact calendar dates for childhood mandatory and optional vaccines by birthdate with post-vaccine fever care'
  ),
- color: '#059669',
+ color: '#84301A',
  },
  {
  to: '/assistant',
@@ -765,7 +765,7 @@ export default function Home() {
  'اتكلم مع الطبيب بالصوت بالعامية المصرية كأنك في مكالمة تليفون، واسمع رده الطبي الفوري بصوته بدون الحاجة للكتابة والقراءة',
  'Speak directly in colloquial Arabic with Dr. DAWAYA like a real phone call and hear live clinical advice'
  ),
- color: '#059669',
+ color: '#84301A',
  },
  {
  to: '/medical-report',
@@ -777,7 +777,7 @@ export default function Home() {
  'صدر بضغطة زر تقريراً طبياً معتمداً يشمل فصيلة دمك، الحساسية الممنوعة، الأمراض المزمنة، وقائمة أدويتك وجرعاتها ليقدم للطبيب أو المستشفى',
  'Export a certified medical summary document featuring blood group, allergies, chronic history, and active drug doses'
  ),
- color: '#1d4ed8',
+ color: '#A63D21',
  },
  {
  to: '/meal-planner',
@@ -789,7 +789,7 @@ export default function Home() {
  'ولد بضغطة زر خطة وجبات ليوم كامل (فطار، غداء، عشاء، وسناك) لمرضى السكر والضغط والكلى والدهون والنقرس بأكلات متوفرة في بيتك',
  'Generate an authentic, healthy daily Egyptian meal plan for diabetes, hypertension, kidney disease, cholesterol, and gout'
  ),
- color: '#059669',
+ color: '#84301A',
  },
  {
  to: '/food-drug-checker',
@@ -813,7 +813,7 @@ export default function Home() {
  'صوّر ورقة التحليل أو الروشتة بالموبايل أو أدخل أرقامك لترى مؤشرات ملونة (أخضر طبيعي، أصفر، أحمر خطر) وشرح كل تحليل بالعربي البسيط',
  'Snap a photo of your lab report or prescription or adjust live gauges for instant color-coded clinical interpretation'
  ),
- color: '#2563eb',
+ color: '#B84A26',
  },
  {
  to: '/organ-simulator',
@@ -825,7 +825,7 @@ export default function Home() {
  'شاهد بالرسوم التفاعلية ماذا يحدث داخل الكلى والمعدة والرئتين عند خلط المسكنات مع دواء الضغط (الضربة الثلاثية) أو أخذ حقنة البرد',
  'See inside the kidneys, stomach, and lungs how medications work and how dangerous drug mixes cause organ injury'
  ),
- color: '#4f46e5',
+ color: '#B84A26',
  },
  {
  to: '/symptom-triage',
@@ -837,7 +837,7 @@ export default function Home() {
  'اختر مكان الوجع ليحدد لك النظام التشخيص المبدئي، هل الحالة طوارئ مستشفى أم عيادة، وأي دكتور تكشف عنده مع تحويل مباشر للعيادة المختصة',
  'Select your body pain zone to get urgency triage (ER vs clinic), exact specialist recommendation, and 1-click clinic routing'
  ),
- color: '#0a6b4e',
+ color: '#5C3420',
  },
  {
  to: '/clinics',
@@ -849,7 +849,7 @@ export default function Home() {
  'بوابة المستشفى التخصصي: عيادة النساء والحمل، عيادة الأطفال وأول سنة، عيادة العظام والنقرس، الجهاز الهضمي والقولون، الجلدية والحروق، طوارئ الأسنان، أنيميا الفول، والباطنة والسكر والضغط',
  'Complete 20-clinic hospital portal: Ob-Gyn, Pediatrics, Orthopedics & Gout, Gastroenterology & IBS, Dermatology & Burns, Dental ER, G6PD Favism & Chronic Care'
  ),
- color: '#0D1F38',
+ color: '#3A2113',
  },
  {
  to: '/baby-first-year',
@@ -861,7 +861,7 @@ export default function Home() {
  'الممنوعات القاتلة قبل سنة (العسل، اللبن البقري، المشاية)، جدول تطعيمات الصحة والروتا، جدول الأكل شهر بشهر، كاشف ألوان البراز، وطوارئ الصفراء والشرقة',
  'Complete newborn & infant clinic: under-1 forbidden foods/meds, Egypt vaccine schedule, weaning roadmap, stool color decoder, milestones & choking/jaundice protocols'
  ),
- color: '#0284c7',
+ color: '#84301A',
  },
  {
  to: '/pregnancy-guide',
@@ -885,7 +885,7 @@ export default function Home() {
  'فرز أدوية الدرج المجهولة واكتشاف الأدوية الفاسدة بعد فتحها (كالقطرات بعد 28 يوماً) وحماية العائلة',
  'Audit mystery strips in your drawer, detect post-opening expiration & purge toxic meds'
  ),
- color: '#0a6b4e',
+ color: '#5C3420',
  },
  {
  to: '/ramadan-clock',
@@ -897,7 +897,7 @@ export default function Home() {
  'إعادة جدولة الأدوية للصائمين بين الإفطار والسحور بأمان وتجنب هبوط السكر وجفاف الكلى',
  'Safely reschedule daily medications between Iftar and Suhur to avoid dehydration'
  ),
- color: '#0d9488',
+ color: '#84301A',
  },
  {
  to: '/travel-kit',
@@ -909,7 +909,7 @@ export default function Home() {
  'قائمة مجهزة لحقيبة السفر: دوار الطريق، المغص، النزلات المعوية، وحروق الشمس بالأدوية المصرية',
  'Smart travel emergency kit: motion sickness, traveler diarrhea, bites & sunburns'
  ),
- color: '#0284c7',
+ color: '#84301A',
  },
  {
  to: '/passport',
@@ -921,7 +921,7 @@ export default function Home() {
  'بطاقتك الصحية الذكية مع فصيلة الدم، الحساسية، الأمراض المزمنة، وأدويتك الحالية بـ QR للطوارئ والطباعة',
  'Personal emergency ID card with blood type, allergies, chronic conditions, active meds & printable QR'
  ),
- color: '#0a6b4e',
+ color: '#5C3420',
  },
  {
  to: '/patient-dashboard',
@@ -933,7 +933,7 @@ export default function Home() {
  'ملفك الصحي، أدويتك الحالية، منبهات الجرعات، وتنبيهات الأمان في شاشة واحدة',
  'Health profile, current meds, dose reminders & safety alerts in one screen'
  ),
- color: '#0a6b4e',
+ color: '#5C3420',
  },
  {
  to: '/complete-checkup',
@@ -945,7 +945,7 @@ export default function Home() {
  'تعارضات الأدوية + البديل الأرخص + جدول 24 ساعة في شاشة واحدة',
  'Interactions + cheaper generic + 24h dose clock in one screen'
  ),
- color: '#0d9488',
+ color: '#84301A',
  },
  {
  to: '/cost-saver',
@@ -993,7 +993,7 @@ export default function Home() {
  'فحص التعارضات وتكرار المادة الفعالة بين أدوية الروشتة وتنظيم مواعيدها',
  'Screen multi-drug interactions & duplicate ingredients across 24h'
  ),
- color: '#0284c7',
+ color: '#84301A',
  },
  {
  to: '/allergy-checker',
@@ -1005,7 +1005,7 @@ export default function Home() {
  'تأكد من أمان أي دواء من 26,572 مستحضر مع حساسيتك وحالاتك الصحية الـ 7',
  'Check cross-reactivity, duplicate ingredients, and 7 clinical flags'
  ),
- color: '#7c3aed',
+ color: '#B84A26',
  },
  {
  to: '/daily-schedule',
@@ -1017,7 +1017,7 @@ export default function Home() {
  'صمم جدول مواعيد أدويتك اليومية كصورة ملونة جاهزة للطباعة أو واتساب',
  'Create a color-coded schedule card to save or share on WhatsApp'
  ),
- color: '#0d9488',
+ color: '#84301A',
  },
  {
  to: '/tracker',
@@ -1029,7 +1029,7 @@ export default function Home() {
  'اضبط منبه جرعاتك وتابع التزامك بالخطة العلاجية يومياً',
  'Set loud phone alarms and track your daily medication adherence'
  ),
- color: '#059669',
+ color: '#84301A',
  },
  {
  to: '/interactions',
@@ -1041,7 +1041,7 @@ export default function Home() {
  'افحص التعارضات بين الأدوية اليومية والمكملات والأطعمة والحالات الصحية',
  'Screen interactions between medications, supplements, and food'
  ),
- color: '#4f46e5',
+ color: '#B84A26',
  },
  {
  to: '/compare',
@@ -1053,7 +1053,7 @@ export default function Home() {
  'قارن المادة الفعالة، الأسعار، الأعراض الجانبية، والتحذيرات الـ 7 لأي دواءين',
  'Side-by-side comparison of active ingredients, EGP prices, and 7 warnings'
  ),
- color: '#0a6b4e',
+ color: '#5C3420',
  },
  {
  to: '/safe-disposal',
@@ -1101,7 +1101,7 @@ export default function Home() {
  'خريطة كاملة للألبان في مصر (رقم 1، 2، 3) وبدائل ألبان حساسية بروتين اللبن (HA / Pepti)، الارتجاع (AR)، واللاكتوز (LF) مع حاسبة عدد المكاييل',
  'Egypt baby formulas guide: stage 1-3, CMPA hypoallergenic, anti-reflux (AR), lactose-free (LF) & scoop-to-water ratio calculator'
  ),
- color: '#0284c7',
+ color: '#84301A',
  },
  {
  to: '/senior-pills',
@@ -1125,7 +1125,7 @@ export default function Home() {
  'حساب جدول سحب وتخفيض جرعات الكورتيزون (بريدنيزولون، ديكساميثازون) خطوة بخطوة لتفادي الفشل الكظري وأعراض الانسحاب الحادة',
  'Gradual steroid tapering calendar to safely withdraw prednisone/dexamethasone without risking adrenal insufficiency'
  ),
- color: '#4f46e5',
+ color: '#B84A26',
  },
  {
  to: '/hypo-rescue',
@@ -1149,7 +1149,7 @@ export default function Home() {
  'تتبع عدد البخات المتبقية في بخاخات الفنتولين والسيريتيد والبيكلوزون بدقة لمنع نفاد البخاخ فجأة أثناء نوبة الربو الحادة',
  'Track remaining sprays in rescue & controller inhalers (Ventolin, Seretide, Foster) so asthma patients never run out mid-crisis'
  ),
- color: '#059669',
+ color: '#84301A',
  },
  {
  to: '/games',
@@ -1161,7 +1161,7 @@ export default function Home() {
  'عالم مفتوح 3D، أكاديمية التمريض، ألغاز العدوى، ومختبر البكتيريا التفاعلي',
  '3D open-world hospital, Nurse Academy, Medical Mystery cases & Bacteria Lab'
  ),
- color: '#8b5cf6',
+ color: '#D97B4F',
  },
  ];
 
@@ -1257,12 +1257,12 @@ export default function Home() {
  <main className="home-main"style={{ paddingTop: 0 }}>
  <style>{`
  .modern-hero {
- background: linear-gradient(145deg, #101E36 0%, #162B4D 52%, #138866 100%);
+ background: linear-gradient(145deg, #3A2113 0%, #3A2113 52%, #84301A 100%);
  color: #ffffff;
  padding: 26px 0 32px;
  border-bottom-left-radius: 28px;
  border-bottom-right-radius: 28px;
- box-shadow: 0 14px 36px rgba(16, 30, 54, 0.24);
+ box-shadow: 0 14px 36px rgba(58, 33, 19, 0.24);
  position: relative;
  overflow: visible;
  }
@@ -1277,13 +1277,13 @@ export default function Home() {
  display: inline-flex;
  align-items: center;
  gap: 7px;
- background: rgba(0, 191, 208, 0.16);
- border: 1px solid rgba(154, 232, 232, 0.38);
+ background: rgba(166, 61, 33, 0.16);
+ border: 1px solid rgba(240, 161, 115, 0.38);
  border-radius: 999px;
  padding: 5px 14px;
  font-size: 0.8rem;
  font-weight: 800;
- color: #9AE8E8;
+ color: #F0A173;
  margin-bottom: 10px;
  }
  .modern-hero-title {
@@ -1295,7 +1295,7 @@ export default function Home() {
  }
  .modern-hero-sub {
  font-size: 0.92rem;
- color: #e2e8f0;
+ color: #F9E4D8;
  margin: 0 auto 18px;
  max-width: 620px;
  line-height: 1.55;
@@ -1327,7 +1327,7 @@ export default function Home() {
  }
  .hero-search-icon {
  font-size: 1.15rem;
- color: #8fe0c8;
+ color: #F0A173;
  flex-shrink: 0;
  }
  .hero-search-input {
@@ -1354,7 +1354,7 @@ export default function Home() {
  border-radius: 50%;
  border: 1px solid rgba(255, 255, 255, 0.28);
  background: rgba(255, 255, 255, 0.10);
- color: #101E36;
+ color: #3A2113;
  display: inline-flex;
  align-items: center;
  justify-content: center;
@@ -1385,10 +1385,10 @@ export default function Home() {
  max-height: 62vh;
  overflow-y: auto;
  background: #ffffff;
- color: #101E36;
+ color: #3A2113;
  border-radius: 20px;
- border: 1.5px solid #cbd5e1;
- box-shadow: 0 22px 50px rgba(16, 30, 54, 0.28);
+ border: 1.5px solid #F3C6A5;
+ box-shadow: 0 22px 50px rgba(58, 33, 19, 0.28);
  padding: 10px;
  text-align: start;
  z-index: 80;
@@ -1401,15 +1401,15 @@ export default function Home() {
  padding: 10px 12px;
  border-radius: 14px;
  text-decoration: none;
- color: #101E36;
- border-bottom: 1px solid #f1f5f9;
+ color: #3A2113;
+ border-bottom: 1px solid #FBF3E9;
  transition: background 0.15s ease;
  }
  .hero-live-item:last-of-type {
  border-bottom: none;
  }
  .hero-live-item:hover {
- background: #F3F7FC;
+ background: #FBF3E9;
  }
  .hero-quick-tags {
  display: flex;
@@ -1457,31 +1457,31 @@ export default function Home() {
  border-radius: 6px;
  border: 1px solid rgba(255, 255, 255, 0.22);
  background: transparent;
- color: #f8fafc !important;
+ color: #FBF3E9 !important;
  font-size: 0.84rem;
  font-weight: 500;
  cursor: pointer;
  transition: all 0.18s ease;
  }
  :root:not([data-theme="dark"]) .bento-persona-pill {
- border-color: #e3e8ef;
+ border-color: #F9E4D8;
  background: transparent;
- color: #5b6b80 !important;
+ color: #7A5C44 !important;
  }
  .bento-persona-pill:hover {
- border-color: #c7d0dc;
- color: #16233a !important;
+ border-color: #F3C6A5;
+ color: #3A2113 !important;
  }
  .bento-persona-pill.active {
- background: #0d1f38 !important;
+ background: #3A2113 !important;
  color: #ffffff !important;
- border-color: #0d1f38 !important;
+ border-color: #3A2113 !important;
  box-shadow: none;
  }
  :root:not([data-theme="dark"]) .bento-persona-pill.active {
- background: #0d1f38 !important;
+ background: #3A2113 !important;
  color: #ffffff !important;
- border-color: #0d1f38 !important;
+ border-color: #3A2113 !important;
  }
  .bento-grid {
  display: grid;
@@ -1492,25 +1492,25 @@ export default function Home() {
  display: flex;
  flex-direction: column;
  justify-content: space-between;
- background: #0d1f38;
+ background: #3A2113;
  border: 1.5px solid rgba(255, 255, 255, 0.14);
  border-radius: 20px;
  padding: 16px;
  text-decoration: none;
- color: #f8fafc !important;
+ color: #FBF3E9 !important;
  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.35);
  transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease;
  }
  :root:not([data-theme="dark"]) .bento-card {
  background: #ffffff;
- border-color: #e2e8f0;
- color: #0D1F38 !important;
- box-shadow: 0 6px 20px rgba(16, 30, 54, 0.05);
+ border-color: #F9E4D8;
+ color: #3A2113 !important;
+ box-shadow: 0 6px 20px rgba(58, 33, 19, 0.05);
  }
  .bento-card:hover {
  transform: translateY(-3px);
- box-shadow: 0 12px 28px rgba(16, 185, 129, 0.25);
- border-color: var(--accent-color, #10b981);
+ box-shadow: 0 12px 28px rgba(132, 48, 26, 0.25);
+ border-color: var(--accent-color, #84301A);
  }
  .bento-card-head {
  display: flex;
@@ -1551,7 +1551,7 @@ export default function Home() {
  .bento-card p {
  margin: 0;
  font-size: 0.82rem;
- color: #cbd5e1 !important;
+ color: #F3C6A5 !important;
  line-height: 1.45;
  display: -webkit-box;
  -webkit-line-clamp: 2;
@@ -1559,7 +1559,7 @@ export default function Home() {
  overflow: hidden;
  }
  :root:not([data-theme="dark"]) .bento-card p {
- color: #64748b !important;
+ color: #7A5C44 !important;
  }
  @media (max-width: 760px) {
  .modern-hero {
@@ -1675,7 +1675,7 @@ export default function Home() {
  <div ref={searchWrapRef} className="hero-live-search-wrap">
  <div style={{ position: "relative", zIndex: 85 }}>
  <form onSubmit={go} data-tour="hero-search"className="hero-live-search-form"role="search">
- <span className="hero-search-icon"aria-hidden="true"style={{ display: "inline-flex", alignItems: "center"}}><HeroSearchVectorIcon size={20} color="#8fe0c8"/></span>
+ <span className="hero-search-icon"aria-hidden="true"style={{ display: "inline-flex", alignItems: "center"}}><HeroSearchVectorIcon size={20} color="#F0A173"/></span>
  <input
  type="search"
  className="hero-search-input"
@@ -1719,7 +1719,7 @@ export default function Home() {
  style={{
  background: 'transparent',
  border: 'none',
- color: '#94a3b8',
+ color: '#A98A6D',
  cursor: 'pointer',
  fontSize: '0.9rem',
  padding: '4px 6px',
@@ -1746,7 +1746,7 @@ export default function Home() {
  title={tr(lang, 'مسح الباركود أو QR بالكاميرا', 'Scan barcode or QR with camera')}
  aria-label={tr(lang, 'مسح الباركود بالكاميرا', 'Scan barcode')}
  >
- <HeroScannerVectorIcon size={19} color="#138866"/>
+ <HeroScannerVectorIcon size={19} color="#84301A"/>
  </Link>
  </form>
 
@@ -1759,7 +1759,7 @@ export default function Home() {
  style={{
  fontSize: '0.74rem',
  fontWeight: 900,
- color: '#065f46',
+ color: '#3A2113',
  padding: '2px 6px 6px',
  display: 'flex',
  alignItems: 'center',
@@ -1780,10 +1780,10 @@ export default function Home() {
  <div style={{ display: 'flex', alignItems: 'center', gap: '8px', minWidth: 0 }}>
  <span style={{ fontSize: '1.25rem', flexShrink: 0 }}><Icon name={glyphName(sm.icon)} size={18} style={{ verticalAlign: '-0.15em', marginInlineEnd: 4 }} /></span>
  <div style={{ minWidth: 0 }}>
- <div style={{ fontWeight: 900, fontSize: '0.9rem', color: '#101E36'}}>
+ <div style={{ fontWeight: 900, fontSize: '0.9rem', color: '#3A2113'}}>
  {isAr ? sm.titleAr : sm.titleEn}
  </div>
- <div style={{ fontSize: '0.75rem', color: '#64748b'}}>
+ <div style={{ fontSize: '0.75rem', color: '#7A5C44'}}>
  {isAr ? sm.subAr : sm.subEn}
  </div>
  </div>
@@ -1809,7 +1809,7 @@ export default function Home() {
  {quickMatches.length > 0 ? (
  <>
  {universalSiteMatches.length > 0 && (
- <div style={{ fontSize: '0.74rem', fontWeight: 900, color: '#0369a1', padding: '4px 6px 4px', borderTop: '1px solid #e2e8f0'}}>
+ <div style={{ fontSize: '0.74rem', fontWeight: 900, color: '#84301A', padding: '4px 6px 4px', borderTop: '1px solid #F9E4D8'}}>
  {isAr ? 'أدوية مطابقة من الموسوعة (26,572+ دواء):': 'Matching Medicines:'}
  </div>
  )}
@@ -1830,15 +1830,15 @@ export default function Home() {
  size={38}
  />
  <div style={{ minWidth: 0, flex: 1 }}>
- <div style={{ fontWeight: 900, fontSize: '0.93rem', color: '#101E36'}}>
+ <div style={{ fontWeight: 900, fontSize: '0.93rem', color: '#3A2113'}}>
  {highlightHomeMatch(isAr ? pkg.titleAr : pkg.titleEn, q)}{''}
  {pkg.priceEgp ? (
- <span style={{ color: '#008B99', fontWeight: 800 }}>
+ <span style={{ color: '#84301A', fontWeight: 800 }}>
  — {pkg.priceEgp} {isAr ? 'ج.م': 'EGP'}
  </span>
  ) : null}
  </div>
- <div style={{ fontSize: '0.76rem', color: '#64748b', overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap'}}>
+ <div style={{ fontSize: '0.76rem', color: '#7A5C44', overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap'}}>
  {pkg.sub}
  </div>
  </div>
@@ -1883,13 +1883,13 @@ export default function Home() {
  alignItems: 'center',
  paddingTop: '8px',
  marginTop: '4px',
- borderTop: '1px solid #e2e8f0',
+ borderTop: '1px solid #F9E4D8',
  fontSize: '0.8rem',
  }}
  >
  <Link
  to={`/medicines?q=${encodeURIComponent(q.trim())}`}
- style={{ fontWeight: 800, color: '#008B99', textDecoration: 'none'}}
+ style={{ fontWeight: 800, color: '#84301A', textDecoration: 'none'}}
  onClick={() => setFocused(false)}
  >
  {tr(lang, 'عرض كل النتائج في موسوعة دوايا ', 'See all matching drugs ')}
@@ -1903,7 +1903,7 @@ export default function Home() {
  style={{
  background: 'transparent',
  border: 'none',
- color: '#64748b',
+ color: '#7A5C44',
  fontWeight: 700,
  cursor: 'pointer',
  fontSize: '0.78rem',
@@ -1914,7 +1914,7 @@ export default function Home() {
  </div>
  </>
  ) : universalSiteMatches.length > 0 ? null : (
- <div style={{ padding: '12px', textAlign: 'center', fontSize: '0.86rem', color: '#64748b'}}>
+ <div style={{ padding: '12px', textAlign: 'center', fontSize: '0.86rem', color: '#7A5C44'}}>
  {tr(lang, 'لا توجد مطابقة مباشرة — اضغط للبحث الشامل في المنصة:', 'No exact match — try full platform search:')}{''}
  <button
  type="button"
@@ -1923,8 +1923,8 @@ export default function Home() {
  setSpotlightOpen(true);
  }}
  style={{
- background: '#138866',
- color: '#101E36',
+ background: '#84301A',
+ color: '#3A2113',
  border: 'none',
  borderRadius: '999px',
  padding: '4px 12px',
@@ -1950,8 +1950,8 @@ export default function Home() {
  to="/pharmacies?tab=nearby"
  className="hero-quick-tag"
  style={{
- background: 'rgba(14, 165, 233, 0.34)',
- borderColor: '#7dd3fc',
+ background: 'rgba(166, 61, 33, 0.34)',
+ borderColor: '#F0A173',
  color: '#ffffff',
  display: 'inline-flex',
  alignItems: 'center',
@@ -2076,12 +2076,12 @@ export default function Home() {
 
 
  {/* Quick Symptom & Condition Finder Strip */}
- <section className="card"style={{ padding: '14px 16px', borderTop: '1px solid #e3e8ef'}}>
+ <section className="card"style={{ padding: '14px 16px', borderTop: '1px solid #F9E4D8'}}>
  <div className="row wrapRow"style={{ justifyContent: 'space-between', marginBottom: '10px', gap: '8px'}}>
  <b style={{ fontSize: '0.96rem', color: 'var(--navy)'}}>
  {tr(lang, 'ابحث سريعاً حسب العرض أو التخصص الطبي:', 'Quick Browse by Symptom or Specialty:')}
  </b>
- <Link to="/medicines"className="small"style={{ fontWeight: 700, textDecoration: 'none', color: '#0a6b4e'}}>
+ <Link to="/medicines"className="small"style={{ fontWeight: 700, textDecoration: 'none', color: '#5C3420'}}>
  {tr(lang, 'تصفح كل الفئات (22 فئة) ', 'Browse All Categories ')}
  </Link>
  </div>
@@ -2103,9 +2103,9 @@ export default function Home() {
  style={{
  padding: "8px 14px",
  borderRadius: "999px",
- background: "rgba(56, 189, 248, 0.16)",
- border: "1.2px solid rgba(56, 189, 248, 0.45)",
- color: "#7dd3fc",
+ background: "rgba(184, 74, 38, 0.16)",
+ border: "1.2px solid rgba(184, 74, 38, 0.45)",
+ color: "#F0A173",
  textDecoration: "none",
  fontWeight: 800,
  fontSize: "0.84rem",
@@ -2159,7 +2159,7 @@ export default function Home() {
  >
  {isAr ? rm.nameAr : rm.nameEn}
  {rm.priceEgp ? (
- <span style={{ color: '#0a6b4e', marginInlineStart: '6px'}}>
+ <span style={{ color: '#5C3420', marginInlineStart: '6px'}}>
  ({rm.priceEgp.toFixed(0)} {isAr ? 'ج.م': 'EGP'})
  </span>
  ) : null}
@@ -2264,7 +2264,7 @@ export default function Home() {
  {siteVisibility.showAntibioticLegacySections && (
  <>
  {/* WHO AWaRe & Rational Medication Stewardship Section (Preserved from Original Site inside Comprehensive DAWAYA Identity) */}
- <section className="card stack"style={{ borderTop: '4px solid #138866'}}>
+ <section className="card stack"style={{ borderTop: '4px solid #84301A'}}>
  <div className="head"style={{ flexWrap: 'wrap', gap: '10px'}}>
  <div>
  <span className="dawaya-pill-badge"style={{ marginBottom: '6px'}}>
@@ -2443,7 +2443,7 @@ export default function Home() {
  position: 'fixed',
  inset: 0,
  zIndex: 99980,
- background: 'rgba(15, 23, 42, 0.68)',
+ background: 'rgba(36, 22, 16, 0.68)',
  backdropFilter: 'blur(4px)',
  display: 'flex',
  alignItems: 'center',
@@ -2458,20 +2458,20 @@ export default function Home() {
  maxWidth: '520px',
  background: '#ffffff',
  borderRadius: '22px',
- border: '2px solid #10b981',
+ border: '2px solid #84301A',
  boxShadow: '0 22px 50px rgba(0, 0, 0, 0.35)',
  padding: '18px 18px 16px',
- color: '#0f172a',
+ color: '#241610',
  maxHeight: '90vh',
  overflowY: 'auto',
  }}
  >
  <div style={{ display: 'flex', alignItems: 'flex-start', justifyContent: 'space-between', gap: '10px', marginBottom: '12px'}}>
  <div>
- <div style={{ fontSize: '0.78rem', fontWeight: 900, color: '#059669', marginBottom: '2px'}}>
+ <div style={{ fontSize: '0.78rem', fontWeight: 900, color: '#84301A', marginBottom: '2px'}}>
  {isAr ? 'دليل دوايا السريع': 'DAWAYA quick guide'}
  </div>
- <h2 style={{ margin: 0, fontSize: '1.12rem', fontWeight: 900, color: '#0f172a'}}>
+ <h2 style={{ margin: 0, fontSize: '1.12rem', fontWeight: 900, color: '#241610'}}>
  {isAr ? 'أهلاً بيك! داخل تعمل إيه النهاردة؟': 'What would you like to do today?'}
  </h2>
  </div>
@@ -2485,9 +2485,9 @@ export default function Home() {
  minWidth: '44px',
  minHeight: '44px',
  borderRadius: '50%',
- border: '1.5px solid #cbd5e1',
- background: '#f8fafc',
- color: '#334155',
+ border: '1.5px solid #F3C6A5',
+ background: '#FBF3E9',
+ color: '#5C3420',
  fontSize: '1.05rem',
  fontWeight: 900,
  cursor: 'pointer',
@@ -2508,16 +2508,16 @@ export default function Home() {
  icon: 'scanLine',
  title: isAr ? 'أصوّر روشتة أو شريط مقطوع وأسعّره': 'Scan & Price Prescription / Strip',
  sub: isAr ? 'قراءة وتسعير الروشتة + أرخص بديل مصري': 'OCR pricing & cheaper generics',
- bg: '#ecfdf5',
- border: '#6ee7b7',
+ bg: '#FBF3E9',
+ border: '#D97B4F',
  },
  {
  to: '/cost-saver',
  icon: 'receiptText',
  title: isAr ? 'أعرف سعر دواء أو بديله الأرخص': 'Check Drug Price & Cheaper Generic',
  sub: isAr ? 'مقارنة 26,572+ دواء بالسعر الاسترشادي المسجل': 'Compare 26,572+ indicative EGP prices',
- bg: '#eff6ff',
- border: '#93c5fd',
+ bg: '#FBF3E9',
+ border: '#F0A173',
  },
  {
  to: '/symptom-triage',
@@ -2532,8 +2532,8 @@ export default function Home() {
  icon: 'mapPin',
  title: isAr ? 'ألاقي صيدلية بتوصل لقريتي': 'Find Pharmacy Delivering to My Village',
  sub: isAr ? 'بحث بالمحافظة والمركز والقرية': 'Search by Governorate, Markaz & Village',
- bg: '#f5f3ff',
- border: '#c4b5fd',
+ bg: '#FBF3E9',
+ border: '#F3C6A5',
  },
  {
  to: '/tracker',
@@ -2557,13 +2557,13 @@ export default function Home() {
  background: item.bg,
  border: `1.5px solid ${item.border}`,
  textDecoration: 'none',
- color: '#0f172a',
+ color: '#241610',
  }}
  >
- <span style={{ display: 'inline-flex', flexShrink: 0, color: '#0a6b4e'}}><Icon name={item.icon as any} size={22} /></span>
+ <span style={{ display: 'inline-flex', flexShrink: 0, color: '#5C3420'}}><Icon name={item.icon as any} size={22} /></span>
  <div style={{ minWidth: 0 }}>
  <div style={{ fontWeight: 900, fontSize: '0.88rem', lineHeight: 1.3 }}>{item.title}</div>
- <div style={{ fontSize: '0.75rem', color: '#475569'}}>{item.sub}</div>
+ <div style={{ fontSize: '0.75rem', color: '#6B4E36'}}>{item.sub}</div>
  </div>
  </Link>
  ))}
@@ -2577,9 +2577,9 @@ export default function Home() {
  width: '100%',
  padding: '9px',
  borderRadius: '12px',
- border: '1px solid #cbd5e1',
- background: '#f8fafc',
- color: '#475569',
+ border: '1px solid #F3C6A5',
+ background: '#FBF3E9',
+ color: '#6B4E36',
  fontWeight: 800,
  fontSize: '0.84rem',
  cursor: 'pointer',
@@ -2609,7 +2609,7 @@ export default function Home() {
  position: 'fixed',
  inset: 0,
  zIndex: 99999,
- background: 'rgba(5, 13, 26, 0.86)',
+ background: 'rgba(29, 18, 12, 0.86)',
  backdropFilter: 'blur(6px)',
  overflowY: 'auto',
  padding: '12px',
@@ -2627,7 +2627,7 @@ export default function Home() {
  marginBottom: '10px',
  padding: '10px 14px',
  borderRadius: '14px',
- background: '#0D1F38',
+ background: '#3A2113',
  border: '1px solid rgba(207, 210, 157, 0.35)',
  color: '#FFFFFF',
  }}
@@ -2654,7 +2654,7 @@ export default function Home() {
  </div>
  <Suspense
  fallback={
- <div style={{ padding: '40px 20px', textAlign: 'center', borderRadius: '18px', background: '#FFFFFF', color: '#0D1F38', fontWeight: 800 }}>
+ <div style={{ padding: '40px 20px', textAlign: 'center', borderRadius: '18px', background: '#FFFFFF', color: '#3A2113', fontWeight: 800 }}>
  {tr(lang, 'جاري فتح خريطة تحديد الألم...', 'Loading Body Pain Map...')}
  </div>
  }

@@ -501,7 +501,7 @@ export function DawayaMedicineAdminManager({
  )}
 
  {editingItem && (
- <form onSubmit={handleSaveEditedMedicine} className="card form"style={{ border: '2px solid #138866'}}>
+ <form onSubmit={handleSaveEditedMedicine} className="card form"style={{ border: '2px solid #84301A'}}>
  <h3>
  {isAr ? `تعديل سجل الدواء (${editingItem.i})`: `Edit Medicine Record (${editingItem.i})`}
  </h3>
@@ -580,7 +580,7 @@ export function DawayaMedicineAdminManager({
 
  {subView === 'bulk_import'&& (
  <div className="stack">
- <div className="card stack"style={{ border: '2px solid #10b981'}}>
+ <div className="card stack"style={{ border: '2px solid #84301A'}}>
  <h3>
  <Icon name="refreshCw"size={16} style={{ verticalAlign: "-0.15em", marginInlineEnd: 6 }} />{''}
  {isAr
@@ -921,23 +921,23 @@ export function DawayaSystemAiDataSourcesAndAuditAdmin({
  <div className="dawaya-kpi-grid">
  <div className="dawaya-kpi-card">
  <div className="small muted">{isAr ? 'إجمالي الأدوية المستوردة': 'Total Imported Medicines'}</div>
- <div style={{ fontSize: '1.6rem', fontWeight: 900, color: '#138866'}}>
+ <div style={{ fontSize: '1.6rem', fontWeight: 900, color: '#84301A'}}>
  {(importReport?.totalRecordsFound ?? totalCount).toLocaleString()}
  </div>
  </div>
  <div className="dawaya-kpi-card">
  <div className="small muted">{isAr ? 'عبوات المضادات الموثقة': 'Antibiotic Packages'}</div>
- <div style={{ fontSize: '1.6rem', fontWeight: 900, color: '#24C8B8'}}>267</div>
+ <div style={{ fontSize: '1.6rem', fontWeight: 900, color: '#A63D21'}}>267</div>
  </div>
  <div className="dawaya-kpi-card">
  <div className="small muted">{isAr ? 'المواد والتركيبات الفعالة': 'Active Ingredients'}</div>
- <div style={{ fontSize: '1.6rem', fontWeight: 900, color: '#0284C7'}}>
+ <div style={{ fontSize: '1.6rem', fontWeight: 900, color: '#84301A'}}>
  {(importReport?.uniqueActiveIngredientCombinations ?? 8991).toLocaleString()}
  </div>
  </div>
  <div className="dawaya-kpi-card">
  <div className="small muted">{isAr ? 'الأدوية متعددة المواد الفعالة': 'Multi-Ingredient Drugs'}</div>
- <div style={{ fontSize: '1.6rem', fontWeight: 900, color: '#7C3AED'}}>
+ <div style={{ fontSize: '1.6rem', fontWeight: 900, color: '#B84A26'}}>
  {(importReport?.multiIngredientMedicinesCount ?? 10212).toLocaleString()}
  </div>
  </div>

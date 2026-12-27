@@ -2585,7 +2585,7 @@ export const DEFAULT_PARTNER_CATEGORIES: PartnerCategoryRecord[] = [
  descriptionAr: 'سلاسل الصيدليات المرخصة ذات الفروع المتعددة وخدمات التوصيل المنزلي في المحافظات المصرية.',
  descriptionEn: 'Licensed multi-branch pharmacy chains providing medication dispensing and delivery across Egypt.',
  icon: 'hospital',
- color: '#0d9488',
+ color: '#84301A',
  displayOrder: 1,
  active: true,
  isPharmacyType: true,
@@ -2604,7 +2604,7 @@ export const DEFAULT_PARTNER_CATEGORIES: PartnerCategoryRecord[] = [
  descriptionAr: 'صيدليات المجتمع المرخصة التي تخدم الأحياء والمدن والمراكز المحلية بكفاءة صيدلانية مباشرة.',
  descriptionEn: 'Licensed community and neighborhood pharmacies serving local districts and cities.',
  icon: 'pill',
- color: '#0284c7',
+ color: '#84301A',
  displayOrder: 2,
  active: true,
  isPharmacyType: true,
@@ -2623,7 +2623,7 @@ export const DEFAULT_PARTNER_CATEGORIES: PartnerCategoryRecord[] = [
  descriptionAr: 'منصات رقمية مرخصة تربط المرضى بالصيدليات المعتمدة لصرف الروشتات وتوصيل الأدوية.',
  descriptionEn: 'Authorized digital healthcare platforms connecting patients with licensed pharmacies.',
  icon: '',
- color: '#4f46e5',
+ color: '#B84A26',
  displayOrder: 3,
  active: true,
  isPharmacyType: true,
@@ -2642,7 +2642,7 @@ export const DEFAULT_PARTNER_CATEGORIES: PartnerCategoryRecord[] = [
  descriptionAr: 'معامل التحاليل الطبية وإجراء المزارع البكتيرية واختبارات الحساسية للمضادات الحيوية (Culture & Sensitivity).',
  descriptionEn: 'Diagnostic laboratories offering bacterial cultures, antibiograms, and clinical pathology.',
  icon: 'flaskConical',
- color: '#7c3aed',
+ color: '#B84A26',
  displayOrder: 4,
  active: true,
  isPharmacyType: false,
@@ -2661,7 +2661,7 @@ export const DEFAULT_PARTNER_CATEGORIES: PartnerCategoryRecord[] = [
  descriptionAr: 'مراكز الأشعة المقطعية والرنين المغناطيسي والموجات فوق الصوتية المعتمدة.',
  descriptionEn: 'Diagnostic imaging centers offering X-ray, CT, MRI, and ultrasound services.',
  icon: '',
- color: '#0369a1',
+ color: '#84301A',
  displayOrder: 5,
  active: true,
  isPharmacyType: false,
@@ -2737,7 +2737,7 @@ export const DEFAULT_PARTNER_CATEGORIES: PartnerCategoryRecord[] = [
  descriptionAr: 'النقابات الطبية والصيدلانية والجمعيات العلمية ومبادرات ترشيد المضادات الحيوية.',
  descriptionEn: 'Medical syndicates, scientific societies, and AMR stewardship organizations.',
  icon: '',
- color: '#0f766e',
+ color: '#5C3420',
  displayOrder: 9,
  active: true,
  isPharmacyType: false,
@@ -2756,7 +2756,7 @@ export const DEFAULT_PARTNER_CATEGORIES: PartnerCategoryRecord[] = [
  descriptionAr: 'مبادرات الرعاية الصحية والتوعية المجتمعية والخدمات المساندة.',
  descriptionEn: 'Other healthcare initiatives, wellness programs, and supporting services.',
  icon: '',
- color: '#64748b',
+ color: '#7A5C44',
  displayOrder: 10,
  active: true,
  isPharmacyType: false,
@@ -2812,28 +2812,28 @@ export const PLACEMENT_LOCATION_LABELS: Record<PlacementLocationId, Bi> = {
 };
 
 export const PARTNERSHIP_STATUS_LABELS: Record<PartnershipStatus, Bi & { color: string; bg: string }> = {
- draft: { ar: 'مسودة (Draft)', en: 'Draft', color: '#475569', bg: '#f1f5f9'},
+ draft: { ar: 'مسودة (Draft)', en: 'Draft', color: '#6B4E36', bg: '#FBF3E9'},
  pending: { ar: 'قيد المراجعة (Pending)', en: 'Pending Approval', color: '#b45309', bg: '#fef3c7'},
  active: { ar: 'شريك نشط (Active)', en: 'Active Partner', color: '#166534', bg: '#dcfce7'},
- inactive: { ar: 'غير نشط (Inactive)', en: 'Inactive', color: '#64748b', bg: '#e2e8f0'},
+ inactive: { ar: 'غير نشط (Inactive)', en: 'Inactive', color: '#7A5C44', bg: '#F9E4D8'},
  suspended: { ar: 'موقوف مؤقتاً (Suspended)', en: 'Suspended', color: '#991b1b', bg: '#fee2e2'},
  expired: { ar: 'منتهي الصلاحية (Expired)', en: 'Expired', color: '#9a3412', bg: '#ffedd5'},
- archived: { ar: 'مؤرشف (Archived)', en: 'Archived', color: '#334155', bg: '#cbd5e1'},
+ archived: { ar: 'مؤرشف (Archived)', en: 'Archived', color: '#5C3420', bg: '#F3C6A5'},
 };
 
 export const VERIFICATION_STATUS_LABELS: Record<VerificationStatus, Bi & { color: string; bg: string }> = {
- unverified: { ar: 'غير موثق بعد', en: 'Unverified', color: '#64748b', bg: '#f1f5f9'},
+ unverified: { ar: 'غير موثق بعد', en: 'Unverified', color: '#7A5C44', bg: '#FBF3E9'},
  pending_verification: { ar: 'قيد التحقق من التراخيص', en: 'Pending Verification', color: '#b45309', bg: '#fef3c7'},
- verified: { ar:'جهة مرخصة وموثقة', en:'Verified Organization', color:'#0369a1', bg:'#e0f2fe'},
+ verified: { ar:'جهة مرخصة وموثقة', en:'Verified Organization', color:'#84301A', bg:'#F9E4D8'},
  revoked: { ar: 'تم إلغاء التوثيق', en: 'Verification Revoked', color: '#991b1b', bg: '#fee2e2'},
 };
 
 export const PUBLICATION_STATUS_LABELS: Record<PublicationStatus, Bi & { color: string; bg: string }> = {
- draft: { ar: 'مسودة غير منشورة (Draft)', en: 'Unpublished Draft', color: '#475569', bg: '#f1f5f9'},
- scheduled: { ar: 'مجدول للنشر (Scheduled)', en: 'Scheduled Publication', color: '#6d28d9', bg: '#ede9fe'},
+ draft: { ar: 'مسودة غير منشورة (Draft)', en: 'Unpublished Draft', color: '#6B4E36', bg: '#FBF3E9'},
+ scheduled: { ar: 'مجدول للنشر (Scheduled)', en: 'Scheduled Publication', color: '#B84A26', bg: '#FBF3E9'},
  published: { ar: 'منشور للجمهور (Published)', en: 'Published Live', color: '#15803d', bg: '#dcfce7'},
  hidden: { ar: 'مخفي من الموقع العام (Hidden)', en: 'Hidden from Public', color: '#b45309', bg: '#fef3c7'},
- archived: { ar: 'مؤرشف (Archived)', en: 'Archived', color: '#334155', bg: '#e2e8f0'},
+ archived: { ar: 'مؤرشف (Archived)', en: 'Archived', color: '#5C3420', bg: '#F9E4D8'},
 };
 
 export const INTEGRATION_METHOD_LABELS: Record<IntegrationMethodType, Bi> = {
@@ -3010,13 +3010,13 @@ export const PHARMACY_APPLICATION_STATUS_LABELS: Record<
  PharmacyApplicationStatus,
  { ar: string; en: string; color: string; bg: string }
 > = {
- draft: { ar: 'مسودة', en: 'Draft', color: '#475569', bg: '#f1f5f9'},
+ draft: { ar: 'مسودة', en: 'Draft', color: '#6B4E36', bg: '#FBF3E9'},
  pending_review: { ar: 'قيد المراجعة الأولية', en: 'Pending Review', color: '#b45309', bg: '#fef3c7'},
- under_verification: { ar: 'جاري فحص التراخيص والوثائق', en: 'Under Verification', color: '#0369a1', bg: '#e0f2fe'},
+ under_verification: { ar: 'جاري فحص التراخيص والوثائق', en: 'Under Verification', color: '#84301A', bg: '#F9E4D8'},
  approved: { ar: 'معتمدة ومفعلة بالشبكة', en: 'Approved & Active', color: '#15803d', bg: '#dcfce7'},
  rejected: { ar: 'مرفوضة', en: 'Rejected', color: '#b91c1c', bg: '#fee2e2'},
  suspended: { ar: 'موقوفة مؤقتاً', en: 'Suspended', color: '#9a3412', bg: '#ffedd5'},
- archived: { ar: 'مؤرشفة', en: 'Archived', color: '#64748b', bg: '#e2e8f0'},
+ archived: { ar: 'مؤرشفة', en: 'Archived', color: '#7A5C44', bg: '#F9E4D8'},
 };
 
 export interface PharmacyVerificationHistoryEntry {
@@ -3082,7 +3082,7 @@ export const PHARMACY_STOCK_STATUS_LABELS: Record<
  available: { ar: 'متوفر بالصيدلية', en: 'Available in Stock', color: '#15803d', bg: '#dcfce7'},
  low_stock: { ar: 'كمية محدودة (أوشك على النفاد)', en: 'Low Stock', color: '#b45309', bg: '#fef3c7'},
  out_of_stock: { ar: 'غير متوفر حالياً', en: 'Out of Stock', color: '#b91c1c', bg: '#fee2e2'},
- unconfirmed: { ar: 'التوفر غير مؤكد (يتطلب استفسار)', en: 'Availability Unconfirmed', color: '#475569', bg: '#f1f5f9'},
+ unconfirmed: { ar: 'التوفر غير مؤكد (يتطلب استفسار)', en: 'Availability Unconfirmed', color: '#6B4E36', bg: '#FBF3E9'},
 };
 
 export interface PharmacyInventoryItem {
@@ -3138,13 +3138,13 @@ export const CUSTOMER_ORDER_STATUS_LABELS: Record<
  CustomerOrderLifecycleStatus,
  { ar: string; en: string; color: string; bg: string }
 > = {
- new_order: { ar: 'طلب جديد (بانتظار قبول الصيدلية)', en: 'New Order (Awaiting Pharmacy Acceptance)', color: '#0369a1', bg: '#e0f2fe'},
- pharmacy_confirmation: { ar: 'تم قبول وتأكيد الطلب من الصيدلية', en: 'Confirmed by Pharmacy', color: '#0d9488', bg: '#ccfbf1'},
+ new_order: { ar: 'طلب جديد (بانتظار قبول الصيدلية)', en: 'New Order (Awaiting Pharmacy Acceptance)', color: '#84301A', bg: '#F9E4D8'},
+ pharmacy_confirmation: { ar: 'تم قبول وتأكيد الطلب من الصيدلية', en: 'Confirmed by Pharmacy', color: '#84301A', bg: '#F9E4D8'},
  preparing: { ar: 'جاري تحضير ومراجعة الدواء صيدلانياً', en: 'Preparing Medication', color: '#b45309', bg: '#fef3c7'},
- ready_for_delivery: { ar: 'جاهز للتوصيل / الاستلام', en: 'Ready for Delivery / Pickup', color: '#4f46e5', bg: '#e0e7ff'},
- out_for_delivery: { ar: 'مع مندوب التوصيل في الطريق إليك', en: 'Out for Delivery', color: '#7c3aed', bg: '#ede9fe'},
+ ready_for_delivery: { ar: 'جاهز للتوصيل / الاستلام', en: 'Ready for Delivery / Pickup', color: '#B84A26', bg: '#F9E4D8'},
+ out_for_delivery: { ar: 'مع مندوب التوصيل في الطريق إليك', en: 'Out for Delivery', color: '#B84A26', bg: '#FBF3E9'},
  delivered: { ar: 'تم التسليم بنجاح', en: 'Delivered', color: '#15803d', bg: '#dcfce7'},
- cancelled: { ar: 'ملغى من العميل', en: 'Cancelled', color: '#64748b', bg: '#f1f5f9'},
+ cancelled: { ar: 'ملغى من العميل', en: 'Cancelled', color: '#7A5C44', bg: '#FBF3E9'},
  rejected: { ar: 'معتذر عنه / مرفوض من الصيدلية', en: 'Rejected by Pharmacy', color: '#b91c1c', bg: '#fee2e2'},
 };
 

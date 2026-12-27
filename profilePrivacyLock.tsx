@@ -269,7 +269,7 @@ export function HealthProfilePrivacyGate({
  <section
  className="card stack center"
  style={{
- background: 'linear-gradient(145deg, #0D1F38 0%, #132742 100%)',
+ background: 'linear-gradient(145deg, #3A2113 0%, #3A2113 100%)',
  color: '#ffffff',
  borderRadius: '24px',
  border: '2px solid #CFD29D',
@@ -283,8 +283,8 @@ export function HealthProfilePrivacyGate({
  width: '60px',
  height: '60px',
  borderRadius: '50%',
- background: 'rgba(16, 185, 129, 0.2)',
- border: '2px solid #10b981',
+ background: 'rgba(132, 48, 26, 0.2)',
+ border: '2px solid #84301A',
  display: 'inline-flex',
  alignItems: 'center',
  justifyContent: 'center',
@@ -297,7 +297,7 @@ export function HealthProfilePrivacyGate({
  <h1 style={{ margin: 0, color: '#ffffff', fontSize: '1.4rem'}}>
  {isAr ? 'ملفك الصحي محمي بقفل الخصوصية': 'Health Profile Protected by Privacy Lock'}
  </h1>
- <p className="small"style={{ margin: 0, color: '#cbd5e1'}}>
+ <p className="small"style={{ margin: 0, color: '#F3C6A5'}}>
  {isAr
  ? 'أدخل رمز الخصوصية المكون من 4 أرقام أو استخدم بصمة الهاتف لعرض أمراضك وأدويتك وحساسيتك المسجلة.'
  : 'Enter your 4-digit Privacy PIN or use device biometrics to view your medical records.'}
@@ -320,7 +320,7 @@ export function HealthProfilePrivacyGate({
  borderRadius: '14px',
  border: '1.5px solid #CFD29D',
  background: '#ffffff',
- color: '#0D1F38',
+ color: '#3A2113',
  fontWeight: 900,
  }}
  required
@@ -333,7 +333,7 @@ export function HealthProfilePrivacyGate({
  <button
  type="submit"
  className="btn"
- style={{ background: '#10b981', borderColor: '#10b981', color: '#ffffff', fontWeight: 900 }}
+ style={{ background: '#84301A', borderColor: '#84301A', color: '#ffffff', fontWeight: 900 }}
  >
  {isAr ? 'فتح الملف الصحي ': 'Unlock Health Profile '}
  </button>
@@ -366,7 +366,7 @@ export function HealthProfilePrivacyGate({
  style={{
  padding: '10px 16px',
  borderRadius: '14px',
- background: 'rgba(13, 31, 56, 0.05)',
+ background: 'rgba(58, 33, 19, 0.05)',
  border: '1px solid var(--line)',
  display: 'flex',
  alignItems: 'center',
@@ -435,7 +435,7 @@ export function HealthProfilePrivacyGate({
  style={{
  marginTop: '10px',
  borderRadius: '16px',
- border: '1.5px solid #059669',
+ border: '1.5px solid #84301A',
  padding: '16px',
  gap: '10px',
  }}

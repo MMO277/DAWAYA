@@ -116,18 +116,18 @@ export default function RamadanFastingClock() {
  <section
  className="card"
  style={{
- background: 'linear-gradient(135deg, #0D1F38 0%, #152E52 55%, #138866 100%)',
+ background: 'linear-gradient(135deg, #3A2113 0%, #3A2113 55%, #84301A 100%)',
  color: '#ffffff',
  borderRadius: '20px',
  border: '1.5px solid #CFD29D',
- boxShadow: '0 12px 34px rgba(13, 31, 56, 0.35)',
+ boxShadow: '0 12px 34px rgba(58, 33, 19, 0.35)',
  }}
  >
  <div className="head"style={{ marginBottom: '8px'}}>
  <div>
  <span
  className="badge"
- style={{ background: '#CFD29D', color: '#0D1F38', fontWeight: 800, marginBottom: '6px'}}
+ style={{ background: '#CFD29D', color: '#3A2113', fontWeight: 800, marginBottom: '6px'}}
  >
  {tr(lang, 'خدمة حصرية لصيام رمضان والنوافل', 'Fasting & Ramadan Medical Clock')}
  </span>
@@ -137,7 +137,7 @@ export default function RamadanFastingClock() {
  </div>
  </div>
 
- <p className="small"style={{ color: '#E2E8F0', maxWidth: '78ch', margin: '4px 0 14px'}}>
+ <p className="small"style={{ color: '#F9E4D8', maxWidth: '78ch', margin: '4px 0 14px'}}>
  {tr(
  lang,
  'أعد ترتيب جدول أدويتك اليومية تلقائياً بين أذان المغرب والسحور بأمان تام، مع تنبيهات لتجنب هبوط السكر المفاجئ وجفاف الكلى مع مدرات البول.',
@@ -196,7 +196,7 @@ export default function RamadanFastingClock() {
  position: 'absolute',
  top: 'calc(100% + 4px)',
  insetInline: 0,
- background: '#0D1F38',
+ background: '#3A2113',
  borderRadius: '12px',
  border: '1.5px solid #CFD29D',
  boxShadow: '0 12px 30px rgba(0,0,0,0.5)',
@@ -225,9 +225,9 @@ export default function RamadanFastingClock() {
  >
  <div>
  <b style={{ color: '#CFD29D'}}>{isAr ? res.a || res.n : res.n}</b>
- <div className="small"style={{ color: '#cbd5e1'}}>{res.g} · {res.s}</div>
+ <div className="small"style={{ color: '#F3C6A5'}}>{res.g} · {res.s}</div>
  </div>
- <span className="badge"style={{ background: '#138866', color: '#fff', fontWeight: 800 }}>
+ <span className="badge"style={{ background: '#84301A', color: '#fff', fontWeight: 800 }}>
  + أضف للصيام
  </span>
  </button>
@@ -276,7 +276,7 @@ export default function RamadanFastingClock() {
  key={med.id}
  className="card stack"
  style={{
- borderInlineStart: med.fastingSafety === 'caution'? '5px solid #d97706': '5px solid #138866',
+ borderInlineStart: med.fastingSafety === 'caution'? '5px solid #d97706': '5px solid #84301A',
  justifyContent: 'space-between',
  }}
  >
@@ -288,8 +288,8 @@ export default function RamadanFastingClock() {
  <span
  className="badge"
  style={{
- background: med.ramadanTiming === 'iftar'? 'rgba(19, 136, 102, 0.15)': 'rgba(207, 210, 157, 0.35)',
- color: med.ramadanTiming === 'iftar'? '#138866': '#0D1F38',
+ background: med.ramadanTiming === 'iftar'? 'rgba(132, 48, 26, 0.15)': 'rgba(207, 210, 157, 0.35)',
+ color: med.ramadanTiming === 'iftar'? '#84301A': '#3A2113',
  fontWeight: 800,
  }}
  >
@@ -302,7 +302,7 @@ export default function RamadanFastingClock() {
  </div>
 
  <div style={{ marginTop: '10px', padding: '10px', borderRadius: '10px', background: 'var(--tint)'}}>
- <b style={{ color: '#0D1F38', fontSize: '0.88rem', display: 'block'}}>
+ <b style={{ color: '#3A2113', fontSize: '0.88rem', display: 'block'}}>
  {isAr ? 'إرشادات التناول الصحيحة أثناء الصيام:': 'Fasting Dosing Guidance:'}
  </b>
  <p className="small"style={{ margin: '4px 0 0'}}>
@@ -321,7 +321,7 @@ export default function RamadanFastingClock() {
  target="_blank"
  rel="noopener noreferrer"
  className="btn small ghost"
- style={{ color: '#138866', borderColor: 'rgba(19, 136, 102, 0.4)'}}
+ style={{ color: '#84301A', borderColor: 'rgba(132, 48, 26, 0.4)'}}
  >
  {isAr ? 'مشاركة عبر واتساب': 'Share'}
  </a>

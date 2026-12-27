@@ -76,18 +76,18 @@ export default function SteroidTaperingCalendar() {
  <section
  className="card"
  style={{
- background: 'linear-gradient(135deg, #0D1F38 0%, #152E52 55%, #138866 100%)',
+ background: 'linear-gradient(135deg, #3A2113 0%, #3A2113 55%, #84301A 100%)',
  color: '#ffffff',
  borderRadius: '20px',
  border: '1.5px solid #CFD29D',
- boxShadow: '0 12px 34px rgba(13, 31, 56, 0.35)',
+ boxShadow: '0 12px 34px rgba(58, 33, 19, 0.35)',
  }}
  >
  <div className="head"style={{ marginBottom: '8px'}}>
  <div>
  <span
  className="badge"
- style={{ background: '#CFD29D', color: '#0D1F38', fontWeight: 800, marginBottom: '6px'}}
+ style={{ background: '#CFD29D', color: '#3A2113', fontWeight: 800, marginBottom: '6px'}}
  >
  {tr(lang, 'دليل الأمان والغدة الكظرية', 'Safe Adrenal Recovery & Steroid Tapering')}
  </span>
@@ -98,14 +98,14 @@ export default function SteroidTaperingCalendar() {
  <button
  type="button"
  className="btn small"
- style={{ background: '#CFD29D', color: '#0D1F38', fontWeight: 800 }}
+ style={{ background: '#CFD29D', color: '#3A2113', fontWeight: 800 }}
  onClick={() => window.print()}
  >
  {isAr ? 'طباعة الجدول (A4)': 'Print Schedule'}
  </button>
  </div>
 
- <p className="small"style={{ color: '#E2E8F0', maxWidth: '78ch', margin: '4px 0 14px'}}>
+ <p className="small"style={{ color: '#F9E4D8', maxWidth: '78ch', margin: '4px 0 14px'}}>
  {tr(
  lang,
  'احمِ نفسك من الصدمة الكظرية وهبوط الضغط الحاد: التوقف المفاجئ عن الكورتيزون (سولوبريد، بريدسول، ديكساميثازون) كارثة طبية؛ احسب جدول الخفض اليومي المدرج بالتواريخ للتوقف التام بأمان.',
@@ -174,7 +174,7 @@ export default function SteroidTaperingCalendar() {
  target="_blank"
  rel="noopener noreferrer"
  className="btn small"
- style={{ background: '#138866', color: '#fff', fontWeight: 800 }}
+ style={{ background: '#84301A', color: '#fff', fontWeight: 800 }}
  >
  {isAr ? 'إرسال الجدول للواتساب': 'Share on WhatsApp'}
  </a>
@@ -189,7 +189,7 @@ export default function SteroidTaperingCalendar() {
  borderRadius: '14px',
  background: 'var(--tint)',
  border: '1.5px solid var(--line)',
- borderInlineStart: idx === 0 ? '6px solid #b91c1c': idx === taperingPlan.length - 1 ? '6px solid #138866': '6px solid #d97706',
+ borderInlineStart: idx === 0 ? '6px solid #b91c1c': idx === taperingPlan.length - 1 ? '6px solid #84301A': '6px solid #d97706',
  display: 'flex',
  justifyContent: 'space-between',
  alignItems: 'center',
@@ -198,14 +198,14 @@ export default function SteroidTaperingCalendar() {
  }}
  >
  <div>
- <b style={{ color: '#0D1F38', fontSize: '1.02rem', display: 'block'}}>
- {step.dayRange}: <span style={{ color: '#138866'}}>{isAr ? step.tabletsDescriptionAr : step.tabletsDescriptionEn}</span> ({step.doseMg} {isAr ? 'مجم': 'mg'})
+ <b style={{ color: '#3A2113', fontSize: '1.02rem', display: 'block'}}>
+ {step.dayRange}: <span style={{ color: '#84301A'}}>{isAr ? step.tabletsDescriptionAr : step.tabletsDescriptionEn}</span> ({step.doseMg} {isAr ? 'مجم': 'mg'})
  </b>
  <span className="small muted">
  {isAr ? step.notesAr : step.notesEn}
  </span>
  </div>
- <span className="badge"style={{ background: '#fff', border: '1px solid var(--line)', color: '#0D1F38', fontWeight: 700 }}>
+ <span className="badge"style={{ background: '#fff', border: '1px solid var(--line)', color: '#3A2113', fontWeight: 700 }}>
  {isAr ? 'تم الالتزام': 'Completed'}
  </span>
  </div>

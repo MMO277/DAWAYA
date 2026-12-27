@@ -64,7 +64,7 @@ export const CRYSTALS_GUIDE = [
  id: 'phosphate-crystals',
  nameAr: 'أملاح الفوسفات الجيرية (Amorphous Phosphates)',
  nameEn: 'Phosphate Crystals (Alkaline Urine)',
- color: '#0284c7',
+ color: '#84301A',
  symptomsAr: 'بول عكر أبيض كالجير أو اللبن في نهاية التبول مع ثقل في الجانبين (تتكون في البول القلوي).',
  forbiddenFoodsAr: 'التقليل من: الإفراط في الألبان والجبن المملح والمياه الغازية.',
  allowedAndEffervescentAr: 'الفوار الصحيح: فوار فيتامين C الفوار (أقراص فيتاسيد C) أو عصير البرتقال والليمون والتوت البري (Cranberry) لزيادة حمضية البول وإذابة الفوسفات.',
@@ -102,7 +102,7 @@ export default function OrthopedicsClinic() {
  <section
  className="card"
  style={{
- background: 'linear-gradient(135deg, #0D1F38 0%, #92400e 55%, #d97706 100%)',
+ background: 'linear-gradient(135deg, #3A2113 0%, #92400e 55%, #d97706 100%)',
  color: '#ffffff',
  borderRadius: '20px',
  padding: '28px 24px',
@@ -113,7 +113,7 @@ export default function OrthopedicsClinic() {
  <span style={{ background: 'rgba(255,255,255,0.2)', padding: '6px 14px', borderRadius: '30px', fontSize: '0.84rem', fontWeight: 700, color: '#fef3c7'}}>
  {tr(lang, 'عيادة واستشاري العظام والعمود الفقري والروماتيزم (خبرة 40 عاماً)', 'Senior Orthopedics, Spine & Rheumatology Clinic')}
  </span>
- <Link to="/clinics"className="btn small"style={{ background: '#ffffff', color: '#0D1F38', fontWeight: 800, textDecoration: 'none', borderRadius: '20px'}}>
+ <Link to="/clinics"className="btn small"style={{ background: '#ffffff', color: '#3A2113', fontWeight: 800, textDecoration: 'none', borderRadius: '20px'}}>
  {tr(lang, 'العودة لمجمع العيادات', 'Back to Clinics Hub')}
  </Link>
  </div>
@@ -151,8 +151,8 @@ export default function OrthopedicsClinic() {
  padding: '14px',
  borderRadius: '14px',
  border: sel ? '2px solid #d97706': '1px solid var(--line)',
- background: sel ? 'linear-gradient(135deg, #0D1F38 0%, #b45309 100%)': '#ffffff',
- color: sel ? '#ffffff': '#0f172a',
+ background: sel ? 'linear-gradient(135deg, #3A2113 0%, #b45309 100%)': '#ffffff',
+ color: sel ? '#ffffff': '#241610',
  cursor: 'pointer',
  }}
  >
@@ -171,13 +171,13 @@ export default function OrthopedicsClinic() {
  <span style={{ background: '#ffffff', color: sp.color, fontWeight: 900, fontSize: '0.82rem', padding: '4px 12px', borderRadius: '20px', display: 'inline-block', marginBottom: '8px'}}>
  {sp.badgeAr}
  </span>
- <h3 style={{ margin: '0 0 10px', fontSize: '1.25rem', fontWeight: 900, color: '#0D1F38'}}>{sp.typeAr}</h3>
- <p className="small"style={{ margin: '0 0 10px', color: '#1e293b', fontWeight: 600, lineHeight: 1.55 }}>
+ <h3 style={{ margin: '0 0 10px', fontSize: '1.25rem', fontWeight: 900, color: '#3A2113'}}>{sp.typeAr}</h3>
+ <p className="small"style={{ margin: '0 0 10px', color: '#3A2113', fontWeight: 600, lineHeight: 1.55 }}>
  <b> الأعراض المميزة: </b>{sp.symptomsAr}
  </p>
  <div style={{ background: '#ffffff', padding: '12px', borderRadius: '10px', border: '1px solid rgba(0,0,0,0.08)'}}>
- <b style={{ color: '#0D1F38', fontSize: '0.88rem', display: 'block', marginBottom: '4px'}}> خطة التصرف والعلاج السليم:</b>
- <span className="small"style={{ color: '#334155', fontWeight: 600, lineHeight: 1.5 }}>{sp.treatmentAr}</span>
+ <b style={{ color: '#3A2113', fontSize: '0.88rem', display: 'block', marginBottom: '4px'}}> خطة التصرف والعلاج السليم:</b>
+ <span className="small"style={{ color: '#5C3420', fontWeight: 600, lineHeight: 1.5 }}>{sp.treatmentAr}</span>
  </div>
  </div>
  ))}
@@ -188,15 +188,15 @@ export default function OrthopedicsClinic() {
  <section style={{ display: 'grid', gap: '18px', marginBottom: '28px'}}>
  {CRYSTALS_GUIDE.map((cr) => (
  <div key={cr.id} className="card"style={{ borderRadius: '16px', padding: '20px', borderTop: `5px solid ${cr.color}`}}>
- <h3 style={{ margin: '0 0 8px', fontSize: '1.25rem', fontWeight: 900, color: '#0D1F38'}}>{cr.nameAr}</h3>
- <p className="small"style={{ margin: '0 0 10px', fontWeight: 600, color: '#334155'}}><b>الأعراض: </b>{cr.symptomsAr}</p>
+ <h3 style={{ margin: '0 0 8px', fontSize: '1.25rem', fontWeight: 900, color: '#3A2113'}}>{cr.nameAr}</h3>
+ <p className="small"style={{ margin: '0 0 10px', fontWeight: 600, color: '#5C3420'}}><b>الأعراض: </b>{cr.symptomsAr}</p>
  <div style={{ background: '#fef2f2', padding: '12px', borderRadius: '10px', border: '1px solid #fecaca', marginBottom: '10px', color: '#991b1b', fontSize: '0.88rem', fontWeight: 700 }}>
  {cr.forbiddenFoodsAr}
  </div>
  <div style={{ background: '#f0fdf4', padding: '12px', borderRadius: '10px', border: '1px solid #bbf7d0', marginBottom: '10px', color: '#14532d', fontSize: '0.88rem', fontWeight: 700 }}>
  {cr.allowedAndEffervescentAr}
  </div>
- <div style={{ background: '#f8fafc', padding: '10px 14px', borderRadius: '10px', borderRight: '4px solid #0D1F38', fontSize: '0.85rem', fontStyle: 'italic'}}>
+ <div style={{ background: '#FBF3E9', padding: '10px 14px', borderRadius: '10px', borderRight: '4px solid #3A2113', fontSize: '0.85rem', fontStyle: 'italic'}}>
  <b>نصيحة الاستشاري: </b>«{cr.consultantTipAr}»
  </div>
  </div>
@@ -206,14 +206,14 @@ export default function OrthopedicsClinic() {
 
  {activeTab === 'knee_oa'&& (
  <section className="card"style={{ borderRadius: '16px', padding: '22px', marginBottom: '28px'}}>
- <h2 style={{ margin: '0 0 14px', fontSize: '1.35rem', fontWeight: 900, color: '#0D1F38'}}>
+ <h2 style={{ margin: '0 0 14px', fontSize: '1.35rem', fontWeight: 900, color: '#3A2113'}}>
  بروتوكول خشونة الركبة وتقوية العضلات بدون جراحة
  </h2>
  <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(280px, 1fr))', gap: '14px'}}>
  {KNEE_EXERCISES_AND_RULES.map((kn, i) => (
  <div key={i} style={{ background: 'var(--tint)', padding: '16px', borderRadius: '12px', border: '1px solid var(--line)'}}>
  <b style={{ color: '#b45309', fontSize: '0.95rem', display: 'block', marginBottom: '6px'}}>{kn.titleAr}</b>
- <p className="small"style={{ margin: 0, color: '#1e293b', lineHeight: 1.55, fontWeight: 600 }}>{kn.descAr}</p>
+ <p className="small"style={{ margin: 0, color: '#3A2113', lineHeight: 1.55, fontWeight: 600 }}>{kn.descAr}</p>
  </div>
  ))}
  </div>
@@ -250,7 +250,7 @@ export default function OrthopedicsClinic() {
 
  {activeTab === 'sprain_price'&& (
  <section className="card"style={{ borderRadius: '16px', padding: '22px', marginBottom: '28px'}}>
- <h2 style={{ margin: '0 0 12px', fontSize: '1.35rem', fontWeight: 900, color: '#0D1F38'}}>
+ <h2 style={{ margin: '0 0 12px', fontSize: '1.35rem', fontWeight: 900, color: '#3A2113'}}>
  بروتوكول إنقاذ التواء الكاحل والكدمات الحادة في أول 48 ساعة (قاعدة PRICE)
  </h2>
  <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(220px, 1fr))', gap: '12px', marginBottom: '14px'}}>
@@ -261,8 +261,8 @@ export default function OrthopedicsClinic() {
  { step: 'C & E - Compression & Elevation', desc: 'رباط ضاغط خفيف (يفك أثناء النوم) + رفع القدم على مخدتين أعلى من مستوى القلب لتصريف التورم + أقراص ألفينترن قبل الأكل بساعة.'},
  ].map((s, idx) => (
  <div key={idx} style={{ background: 'var(--tint)', padding: '14px', borderRadius: '12px', border: '1px solid var(--line)'}}>
- <b style={{ color: '#0284c7', display: 'block', marginBottom: '4px'}}>{s.step}</b>
- <span className="small"style={{ color: '#334155', fontWeight: 600 }}>{s.desc}</span>
+ <b style={{ color: '#84301A', display: 'block', marginBottom: '4px'}}>{s.step}</b>
+ <span className="small"style={{ color: '#5C3420', fontWeight: 600 }}>{s.desc}</span>
  </div>
  ))}
  </div>
@@ -271,7 +271,7 @@ export default function OrthopedicsClinic() {
 
  {activeTab === 'vitd_calcium'&& (
  <section className="card"style={{ borderRadius: '16px', padding: '22px', marginBottom: '28px'}}>
- <h2 style={{ margin: '0 0 12px', fontSize: '1.35rem', fontWeight: 900, color: '#0D1F38'}}>
+ <h2 style={{ margin: '0 0 12px', fontSize: '1.35rem', fontWeight: 900, color: '#3A2113'}}>
  دستور فيتامين د3، الكالسيوم، وفيتامين K2 لتقوية العظام ومنع الهشاشة
  </h2>
  <div style={{ display: 'grid', gap: '12px'}}>
@@ -282,8 +282,8 @@ export default function OrthopedicsClinic() {
  </p>
  </div>
  <div style={{ background: 'var(--tint)', padding: '14px', borderRadius: '12px', border: '1px solid var(--line)'}}>
- <b style={{ color: '#0D1F38'}}>٢. دور الماغنسيوم وفيتامين K2:</b>
- <p className="small"style={{ margin: '4px 0 0', color: '#334155', fontWeight: 600 }}>
+ <b style={{ color: '#3A2113'}}>٢. دور الماغنسيوم وفيتامين K2:</b>
+ <p className="small"style={{ margin: '4px 0 0', color: '#5C3420', fontWeight: 600 }}>
  الماغنسيوم ينشط فيتامين د في الكبد والكلى، وفيتامين K2 يوجه الكالسيوم ليدخل في العظام والأسنان ويمنع ترسبه في جدران الشرايين أو الكلى.
  </p>
  </div>

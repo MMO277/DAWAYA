@@ -73,14 +73,14 @@ export default function AccountRolesAdmin({ dark = false }: { dark?: boolean }) 
 
   const colors = dark
     ? {
-        panel: '#0F172A', panel2: '#1E293B', text: '#F1F5F9', muted: '#94A3B8',
-        border: '#334155', input: '#1E293B', accent: '#138866', accentText: '#FFFFFF',
-        soft: 'rgba(19,136,102,0.16)', danger: '#FCA5A5',
+        panel: '#241610', panel2: '#3A2113', text: '#FBF3E9', muted: '#A98A6D',
+        border: '#5C3420', input: '#3A2113', accent: '#84301A', accentText: '#FFFFFF',
+        soft: 'rgba(132, 48, 26, 0.16)', danger: '#FCA5A5',
       }
     : {
-        panel: '#FFFFFF', panel2: '#F8FAFC', text: '#0D1F38', muted: '#5B6B80',
-        border: '#E2E8F0', input: '#FFFFFF', accent: '#0A6B4E', accentText: '#FFFFFF',
-        soft: 'rgba(10,107,78,0.09)', danger: '#B91C1C',
+        panel: '#FFFFFF', panel2: '#FBF3E9', text: '#3A2113', muted: '#7A5C44',
+        border: '#F9E4D8', input: '#FFFFFF', accent: '#5C3420', accentText: '#FFFFFF',
+        soft: 'rgba(92, 52, 32, 0.09)', danger: '#B91C1C',
       };
 
   const inputStyle: React.CSSProperties = {

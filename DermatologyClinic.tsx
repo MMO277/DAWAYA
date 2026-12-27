@@ -61,7 +61,7 @@ export default function DermatologyClinic() {
  <section
  className="card"
  style={{
- background: 'linear-gradient(135deg, #0D1F38 0%, #5b21b6 55%, #7c3aed 100%)',
+ background: 'linear-gradient(135deg, #3A2113 0%, #A63D21 55%, #B84A26 100%)',
  color: '#ffffff',
  borderRadius: '20px',
  padding: '28px 24px',
@@ -69,10 +69,10 @@ export default function DermatologyClinic() {
  }}
  >
  <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', flexWrap: 'wrap', gap: '10px', marginBottom: '10px'}}>
- <span style={{ background: 'rgba(255,255,255,0.2)', padding: '6px 14px', borderRadius: '30px', fontSize: '0.84rem', fontWeight: 700, color: '#ede9fe'}}>
+ <span style={{ background: 'rgba(255,255,255,0.2)', padding: '6px 14px', borderRadius: '30px', fontSize: '0.84rem', fontWeight: 700, color: '#FBF3E9'}}>
  {tr(lang, 'عيادة واستشاري الجلدية والحروق والعناية بالجروح (خبرة 40 عاماً)', 'Senior Dermatology, Burns & Wound Care Clinic')}
  </span>
- <Link to="/clinics"className="btn small"style={{ background: '#ffffff', color: '#0D1F38', fontWeight: 800, textDecoration: 'none', borderRadius: '20px'}}>
+ <Link to="/clinics"className="btn small"style={{ background: '#ffffff', color: '#3A2113', fontWeight: 800, textDecoration: 'none', borderRadius: '20px'}}>
  {tr(lang, 'العودة لمجمع العيادات', 'Back to Clinics Hub')}
  </Link>
  </div>
@@ -109,9 +109,9 @@ export default function DermatologyClinic() {
  textAlign: isAr ? 'right': 'left',
  padding: '14px',
  borderRadius: '14px',
- border: sel ? '2px solid #7c3aed': '1px solid var(--line)',
- background: sel ? 'linear-gradient(135deg, #0D1F38 0%, #6d28d9 100%)': '#ffffff',
- color: sel ? '#ffffff': '#0f172a',
+ border: sel ? '2px solid #B84A26': '1px solid var(--line)',
+ background: sel ? 'linear-gradient(135deg, #3A2113 0%, #B84A26 100%)': '#ffffff',
+ color: sel ? '#ffffff': '#241610',
  cursor: 'pointer',
  }}
  >
@@ -127,7 +127,7 @@ export default function DermatologyClinic() {
  <section style={{ display: 'grid', gap: '16px', marginBottom: '28px'}}>
  {STEROID_CREAMS_TIERS.map((st, idx) => (
  <div key={idx} className="card"style={{ borderRadius: '16px', padding: '20px', borderTop: `5px solid ${st.color}`}}>
- <h3 style={{ margin: '0 0 8px', fontSize: '1.2rem', fontWeight: 900, color: '#0D1F38'}}>{st.tierAr}</h3>
+ <h3 style={{ margin: '0 0 8px', fontSize: '1.2rem', fontWeight: 900, color: '#3A2113'}}>{st.tierAr}</h3>
  <p className="small"style={{ margin: '0 0 10px', color: '#991b1b', fontWeight: 700, lineHeight: 1.55 }}>{st.warningAr}</p>
  <div style={{ background: 'var(--tint)', padding: '10px 14px', borderRadius: '10px', fontWeight: 600, fontSize: '0.88rem'}}>
  <Icon name="circleCheck"size={15} style={{ verticalAlign: "-0.15em"}} /> {st.allowedUseAr}
@@ -163,7 +163,7 @@ export default function DermatologyClinic() {
  <section style={{ display: 'grid', gap: '16px', marginBottom: '28px'}}>
  {RASH_DIFFERENTIATION.map((r, idx) => (
  <div key={idx} className="card"style={{ borderRadius: '16px', padding: '20px'}}>
- <h3 style={{ margin: '0 0 8px', fontSize: '1.2rem', fontWeight: 900, color: '#0D1F38'}}>{r.nameAr}</h3>
+ <h3 style={{ margin: '0 0 8px', fontSize: '1.2rem', fontWeight: 900, color: '#3A2113'}}>{r.nameAr}</h3>
  <p className="small"style={{ margin: '0 0 8px', fontWeight: 600 }}><b> الشكل المميز: </b>{r.lookAr}</p>
  <div style={{ background: '#fef2f2', padding: '10px 12px', borderRadius: '10px', marginBottom: '8px', color: '#991b1b', fontWeight: 700, fontSize: '0.86rem'}}>
  {r.trapAr}
@@ -178,7 +178,7 @@ export default function DermatologyClinic() {
 
  {activeTab === 'diaper_rash'&& (
  <section className="card"style={{ borderRadius: '16px', padding: '22px', marginBottom: '28px'}}>
- <h2 style={{ margin: '0 0 12px', fontSize: '1.35rem', fontWeight: 900, color: '#0D1F38'}}>
+ <h2 style={{ margin: '0 0 12px', fontSize: '1.35rem', fontWeight: 900, color: '#3A2113'}}>
  بروتوكول تسلخات الحفاضة: متى تكون تسلخاً عادياً ومتى تكون فطريات (كانديدا)؟
  </h2>
  <p className="small"style={{ fontWeight: 600, lineHeight: 1.65 }}>
@@ -190,7 +190,7 @@ export default function DermatologyClinic() {
 
  {activeTab === 'wound_dressing'&& (
  <section className="card"style={{ borderRadius: '16px', padding: '22px', marginBottom: '28px'}}>
- <h2 style={{ margin: '0 0 12px', fontSize: '1.35rem', fontWeight: 900, color: '#0D1F38'}}>
+ <h2 style={{ margin: '0 0 12px', fontSize: '1.35rem', fontWeight: 900, color: '#3A2113'}}>
  القواعد الجراحية الصحيحة للغيار على الجروح والغرز والقدم السكري
  </h2>
  <div style={{ display: 'grid', gap: '12px'}}>
@@ -212,7 +212,7 @@ export default function DermatologyClinic() {
 
  {activeTab === 'acne_roaccutane'&& (
  <section className="card"style={{ borderRadius: '16px', padding: '22px', marginBottom: '28px'}}>
- <h2 style={{ margin: '0 0 12px', fontSize: '1.35rem', fontWeight: 900, color: '#0D1F38'}}>
+ <h2 style={{ margin: '0 0 12px', fontSize: '1.35rem', fontWeight: 900, color: '#3A2113'}}>
  دستور علاج حب الشباب وضوابط الأمان الصارمة لكبسولات الإيزوتريتينوين (نت لوك / رواكوتان)
  </h2>
  <p className="small"style={{ fontWeight: 600, lineHeight: 1.65 }}>

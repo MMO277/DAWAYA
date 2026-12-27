@@ -204,15 +204,15 @@ export default function Research() {
  <section
  className="card"
  style={{
- border: '2px solid #0284c7',
- background: 'linear-gradient(135deg, rgba(2, 132, 199, 0.08), rgba(22, 163, 74, 0.08))',
+ border: '2px solid #84301A',
+ background: 'linear-gradient(135deg, rgba(132, 48, 26, 0.08), rgba(22, 163, 74, 0.08))',
  padding: '14px 18px',
  }}
  >
  <div className="row wrapRow"style={{ justifyContent: 'space-between', alignItems: 'center', gap: '10px'}}>
  <div>
  <div className="row wrapRow"style={{ gap: '8px', alignItems: 'center'}}>
- <span className="badge"style={{ background: '#0284c7', color: '#fff', fontWeight: 800 }}>
+ <span className="badge"style={{ background: '#84301A', color: '#fff', fontWeight: 800 }}>
  {isAr ? 'محرر الاستبيان المباشر (Live Survey Editor)': 'Live Survey Editor'}
  </span>
  <span className="badge"style={{ background: cfg?.enabled ? '#dcfce7': '#fee2e2', color: cfg?.enabled ? '#166534': '#991b1b', fontWeight: 700 }}>
@@ -390,7 +390,7 @@ export default function Research() {
  <button
  type="button"
  className="btn ghost small"
- style={{ padding: '4px 10px', fontSize: '0.78rem', borderColor: '#0284c7', color: '#0284c7', fontWeight: 700 }}
+ style={{ padding: '4px 10px', fontSize: '0.78rem', borderColor: '#84301A', color: '#84301A', fontWeight: 700 }}
  onClick={() => {
  setEditingQIdx(qIdx);
  setAddingNewQ(false);

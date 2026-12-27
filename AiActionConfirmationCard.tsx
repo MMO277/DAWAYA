@@ -80,8 +80,8 @@ export default function AiActionConfirmationCard({
  typeof safety.status,
  { bg: string; border: string; text: string }
  > = {
- safe: { bg: '#ecfdf5', border: '#6ee7b7', text: '#065f46'},
- caution: { bg: '#eff6ff', border: '#93c5fd', text: '#1e40af'},
+ safe: { bg: '#FBF3E9', border: '#D97B4F', text: '#3A2113'},
+ caution: { bg: '#FBF3E9', border: '#F0A173', text: '#A63D21'},
  warning: { bg: '#fffbeb', border: '#fcd34d', text: '#92400e'},
  urgent: { bg: '#fef2f2', border: '#fca5a5', text: '#991b1b'},
  };
@@ -135,13 +135,13 @@ export default function AiActionConfirmationCard({
  boxSizing: 'border-box',
  overflowX: 'hidden',
  background: '#ffffff',
- border: '1.5px solid #cbd5e1',
- borderTop: '4px solid #138866',
+ border: '1.5px solid #F3C6A5',
+ borderTop: '4px solid #84301A',
  borderRadius: '14px',
  padding: '12px 14px',
  marginTop: '8px',
- boxShadow: '0 6px 18px rgba(13, 31, 56, 0.08)',
- color: '#0f172a',
+ boxShadow: '0 6px 18px rgba(58, 33, 19, 0.08)',
+ color: '#241610',
  fontSize: '0.88rem',
  }}
  >
@@ -155,16 +155,16 @@ export default function AiActionConfirmationCard({
  flexWrap: 'wrap',
  marginBottom: '8px',
  paddingBottom: '8px',
- borderBottom: '1px solid #e2e8f0',
+ borderBottom: '1px solid #F9E4D8',
  }}
  >
  <div style={{ display: 'flex', alignItems: 'center', gap: '8px'}}>
  <span style={{ fontSize: '1.25rem'}}><Icon name={glyphName(proposal.icon)} size={18} style={{ verticalAlign: '-0.15em', marginInlineEnd: 4 }} /></span>
  <div>
- <strong style={{ color: '#0D1F38', fontSize: '0.93rem', display: 'block'}}>
+ <strong style={{ color: '#3A2113', fontSize: '0.93rem', display: 'block'}}>
  {isAr ? proposal.titleAr : proposal.titleEn}
  </strong>
- <span style={{ fontSize: '0.74rem', color: '#64748b'}}>
+ <span style={{ fontSize: '0.74rem', color: '#7A5C44'}}>
  {isAr ? proposal.sourceLabelAr : proposal.sourceLabelEn}
  </span>
  </div>
@@ -176,7 +176,7 @@ export default function AiActionConfirmationCard({
  proposal.status === 'confirmed_saved'
  ? '#dcfce7'
  : proposal.status === 'cancelled'
- ? '#f1f5f9'
+ ? '#FBF3E9'
  : proposal.status === 'failed'
  ? '#fee2e2'
  : '#fef3c7',
@@ -184,7 +184,7 @@ export default function AiActionConfirmationCard({
  proposal.status === 'confirmed_saved'
  ? '#166534'
  : proposal.status === 'cancelled'
- ? '#475569'
+ ? '#6B4E36'
  : proposal.status === 'failed'
  ? '#991b1b'
  : '#92400e',
@@ -220,10 +220,10 @@ export default function AiActionConfirmationCard({
  display: 'flex',
  alignItems: 'center',
  gap: '10px',
- background: '#f8fafc',
+ background: '#FBF3E9',
  padding: '8px',
  borderRadius: '8px',
- border: '1px solid #e2e8f0',
+ border: '1px solid #F9E4D8',
  }}
  >
  <img
@@ -234,11 +234,11 @@ export default function AiActionConfirmationCard({
  height: '64px',
  objectFit: 'cover',
  borderRadius: '6px',
- border: '1px solid #cbd5e1',
+ border: '1px solid #F3C6A5',
  flexShrink: 0,
  }}
  />
- <div style={{ fontSize: '0.78rem', color: '#334155'}}>
+ <div style={{ fontSize: '0.78rem', color: '#5C3420'}}>
  <div style={{ fontWeight: 700 }}>
  {isAr ? 'معاينة الصورة المرفوعة': 'Medical Attachment Preview'}
  </div>
@@ -305,8 +305,8 @@ export default function AiActionConfirmationCard({
  key={field.key}
  style={{
  gridColumn: isFullWidth ? '1 / -1': undefined,
- background: isUncertain ? '#fffbeb': '#f8fafc',
- border: isUncertain ? '1px solid #f59e0b': '1px solid #e2e8f0',
+ background: isUncertain ? '#fffbeb': '#FBF3E9',
+ border: isUncertain ? '1px solid #f59e0b': '1px solid #F9E4D8',
  borderRadius: '8px',
  padding: '6px 8px',
  }}
@@ -317,7 +317,7 @@ export default function AiActionConfirmationCard({
  justifyContent: 'space-between',
  alignItems: 'center',
  fontSize: '0.76rem',
- color: isUncertain ? '#b45309': '#475569',
+ color: isUncertain ? '#b45309': '#6B4E36',
  fontWeight: 700,
  marginBottom: editing ? '4px': '2px',
  }}
@@ -349,7 +349,7 @@ export default function AiActionConfirmationCard({
  width: '100%',
  padding: '6px 8px',
  borderRadius: '6px',
- border: '1px solid #94a3b8',
+ border: '1px solid #A98A6D',
  fontSize: '0.84rem',
  background: '#fff',
  }}
@@ -374,14 +374,14 @@ export default function AiActionConfirmationCard({
  width: '100%',
  padding: '6px 8px',
  borderRadius: '6px',
- border: '1px solid #94a3b8',
+ border: '1px solid #A98A6D',
  fontSize: '0.84rem',
  background: '#fff',
  }}
  />
  )
  ) : (
- <div style={{ fontWeight: 600, color: currentVal ? '#0f172a': '#b45309'}}>
+ <div style={{ fontWeight: 600, color: currentVal ? '#241610': '#b45309'}}>
  {field.options
  ? (() => {
  const matchedOpt = field.options.find((o) => o.value === currentVal);
@@ -442,7 +442,7 @@ export default function AiActionConfirmationCard({
  <span
  key={i}
  style={{
- background: '#0D1F38',
+ background: '#3A2113',
  color: '#CFD29D',
  padding: '2px 9px',
  borderRadius: '999px',
@@ -465,7 +465,7 @@ export default function AiActionConfirmationCard({
  flexWrap: 'wrap',
  gap: '6px',
  fontSize: '0.74rem',
- color: '#64748b',
+ color: '#7A5C44',
  padding: '2px 4px',
  marginBottom: '8px',
  }}
@@ -526,7 +526,7 @@ export default function AiActionConfirmationCard({
  disabled={saving}
  onClick={handleConfirmClick}
  style={{
- background: safety.status === 'urgent'? '#dc2626': 'linear-gradient(135deg, #0D1F38 0%, #138866 100%)',
+ background: safety.status === 'urgent'? '#dc2626': 'linear-gradient(135deg, #3A2113 0%, #84301A 100%)',
  color: '#fff',
  fontWeight: 800,
  padding: '8px 16px',
@@ -553,7 +553,7 @@ export default function AiActionConfirmationCard({
  padding: '7px 12px',
  borderRadius: '8px',
  fontSize: '0.82rem',
- border: '1px solid #94a3b8',
+ border: '1px solid #A98A6D',
  }}
  >
  {editing
@@ -584,7 +584,7 @@ export default function AiActionConfirmationCard({
  ) : (
  <div
  style={{
- borderTop: '1px solid #e2e8f0',
+ borderTop: '1px solid #F9E4D8',
  paddingTop: '8px',
  display: 'flex',
  justifyContent: 'space-between',
@@ -602,7 +602,7 @@ export default function AiActionConfirmationCard({
  ? '#166534'
  : proposal.status === 'failed'
  ? '#991b1b'
- : '#475569',
+ : '#6B4E36',
  }}
  >
  {isAr ? proposal.resultMessageAr : proposal.resultMessageEn}
@@ -615,7 +615,7 @@ export default function AiActionConfirmationCard({
  style={{
  fontSize: '0.78rem',
  fontWeight: 700,
- color: '#0284c7',
+ color: '#84301A',
  textDecoration: 'none',
  }}
  >

@@ -833,7 +833,7 @@ export async function ensureNativeAlarmChannel(): Promise<void> {
  visibility: 1,
  vibration: true,
  lights: true,
- lightColor: '#0B3C5D',
+ lightColor: '#3A2113',
  });
  } catch (err) {
  console.warn('Could not create notification channel:', err);

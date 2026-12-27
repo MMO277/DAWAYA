@@ -34,9 +34,9 @@ function makeTileTexture(): THREE.Texture {
   c.height = 256;
   const g = c.getContext('2d');
   if (g) {
-    g.fillStyle = '#e4eaf0';
+    g.fillStyle = '#F9E4D8';
     g.fillRect(0, 0, 256, 256);
-    g.strokeStyle = '#c6cfd9';
+    g.strokeStyle = '#EAD9C6';
     g.lineWidth = 5;
     for (let i = 0; i <= 256; i += 64) {
       g.beginPath();
@@ -63,13 +63,13 @@ function makeVinylTexture(): THREE.Texture {
   c.height = 128;
   const g = c.getContext('2d');
   if (g) {
-    g.fillStyle = '#e2e8ee';
+    g.fillStyle = '#F9E4D8';
     g.fillRect(0, 0, 128, 128);
     // Sheet seams at the roll edges plus a light fleck, so vinyl is not a flat fill.
-    g.strokeStyle = '#b9c4cf';
+    g.strokeStyle = '#C9AE97';
     g.lineWidth = 3;
     g.strokeRect(1.5, 1.5, 125, 125);
-    g.fillStyle = 'rgba(190,200,210,0.55)';
+    g.fillStyle = 'rgba(201, 174, 151, 0.55)';
     for (let i = 0; i < 40; i += 1) g.fillRect((i * 29) % 124, (i * 47) % 124, 3, 3);
   }
   const t = new THREE.CanvasTexture(c);
@@ -85,12 +85,12 @@ function makeCeilingTexture(): THREE.Texture {
   c.width = size;
   c.height = size;
   const ctx = c.getContext('2d')!;
-  ctx.fillStyle = '#f4f6f8';
+  ctx.fillStyle = '#FBF3E9';
   ctx.fillRect(0, 0, size, size);
-  ctx.strokeStyle = '#d5dbe1';
+  ctx.strokeStyle = '#EAD9C6';
   ctx.lineWidth = 3;
   ctx.strokeRect(0, 0, size, size);
-  ctx.strokeStyle = '#e2e7ec';
+  ctx.strokeStyle = '#F6E8D8';
   ctx.lineWidth = 1;
   ctx.beginPath();
   ctx.moveTo(size / 2, 0);
@@ -113,9 +113,9 @@ function makeWallTileTexture(): THREE.Texture {
   c.height = 128;
   const g = c.getContext('2d');
   if (g) {
-    g.fillStyle = '#eef3f7';
+    g.fillStyle = '#FBF3E9';
     g.fillRect(0, 0, 128, 128);
-    g.strokeStyle = '#c3ceda';
+    g.strokeStyle = '#F3C6A5';
     g.lineWidth = 4;
     for (let i = 0; i <= 128; i += 64) {
       g.beginPath();
@@ -255,9 +255,9 @@ function makeSignTexture(line1: string, line2: string): THREE.Texture {
   c.height = 160;
   const g = c.getContext('2d');
   if (g) {
-    g.fillStyle = '#0d2b45';
+    g.fillStyle = '#3A2113';
     g.fillRect(0, 0, 512, 160);
-    g.fillStyle = '#eaf6ff';
+    g.fillStyle = '#FBF3E9';
     g.fillRect(0, 150, 512, 10);
     g.fillStyle = '#ffffff';
     g.font = 'bold 62px sans-serif';
@@ -265,7 +265,7 @@ function makeSignTexture(line1: string, line2: string): THREE.Texture {
     g.textBaseline = 'middle';
     g.fillText(line1, 256, 58);
     g.font = '38px sans-serif';
-    g.fillStyle = '#9fd2f0';
+    g.fillStyle = '#F0A173';
     g.fillText(line2, 256, 116);
   }
   const t = new THREE.CanvasTexture(c);

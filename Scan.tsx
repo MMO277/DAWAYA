@@ -1349,7 +1349,7 @@ export default function Scan() {
  <section
  className="card stack"
  style={{
- background: 'linear-gradient(135deg, rgba(13, 31, 56, 0.96) 0%, rgba(19, 136, 102, 0.92) 100%)',
+ background: 'linear-gradient(135deg, rgba(58, 33, 19, 0.96) 0%, rgba(132, 48, 26, 0.92) 100%)',
  color: '#ffffff',
  borderRadius: '20px',
  padding: '18px 20px',
@@ -1379,7 +1379,7 @@ export default function Scan() {
  ? 'معاك شريط دواء مقصوص ومش عارف اسمه؟ صوره أو اكتب الحروف الباقية عليه!'
  : 'Have a cut blister strip? Snap a photo or type the remaining visible letters!'}
  </h2>
- <p className="small"style={{ margin: '4px 0 0', color: '#e2e8f0'}}>
+ <p className="small"style={{ margin: '4px 0 0', color: '#F9E4D8'}}>
  {isAr
  ? 'يعمل بفلتر إزالة لمعة الألومنيوم ومطابقة أجزاء الكلمات (حتى لو فاضل 3 أو 4 حروف بس على الشريط مع رقم التركيز) وسط 26,572 دواء.'
  : 'Uses anti-glare foil filtering and partial-word matching across 26,572 medicines even if only 3-4 letters remain.'}
@@ -1390,7 +1390,7 @@ export default function Scan() {
  className="btn"
  style={{
  background: '#CFD29D',
- color: '#0D1F38',
+ color: '#3A2113',
  borderColor: '#CFD29D',
  fontWeight: 900,
  cursor: 'pointer',
@@ -1435,7 +1435,7 @@ export default function Scan() {
  borderRadius: '999px',
  border: '1.5px solid #CFD29D',
  background: '#ffffff',
- color: '#0D1F38',
+ color: '#3A2113',
  fontWeight: 700,
  fontSize: '0.88rem',
  }}
@@ -1445,7 +1445,7 @@ export default function Scan() {
  {stripCandidates.length > 0 && (
  <div
  style={{
- background: 'rgba(13, 31, 56, 0.78)',
+ background: 'rgba(58, 33, 19, 0.78)',
  borderRadius: '14px',
  padding: '12px',
  border: '1px solid rgba(207, 210, 157, 0.4)',
@@ -1476,7 +1476,7 @@ export default function Scan() {
  >
  <div>
  <div style={{ fontWeight: 800, fontSize: '0.9rem'}}>{cand.item.a || cand.item.n}</div>
- <div className="small"style={{ color: '#cbd5e1', fontSize: '0.76rem'}} dir="ltr">
+ <div className="small"style={{ color: '#F3C6A5', fontSize: '0.76rem'}} dir="ltr">
  {cand.item.n} • {cand.item.g}
  </div>
  </div>
@@ -1484,7 +1484,7 @@ export default function Scan() {
  style={{
  padding: '4px 10px',
  borderRadius: '999px',
- background: '#10b981',
+ background: '#84301A',
  color: '#ffffff',
  fontWeight: 800,
  fontSize: '0.75rem',
@@ -1507,16 +1507,16 @@ export default function Scan() {
  padding: '14px 16px',
  borderRadius: '12px',
  margin: '4px 0 10px',
- border: '1px solid #bae6fd',
- background: '#f0f9ff',
+ border: '1px solid #F3C6A5',
+ background: '#FBF3E9',
  }}
  >
- <p style={{ margin: '0 0 6px', fontSize: '0.96rem', color: '#0369a1', fontWeight: 700 }}>
+ <p style={{ margin: '0 0 6px', fontSize: '0.96rem', color: '#84301A', fontWeight: 700 }}>
  {isAr
  ? 'قراءة ذكية تلقائية لجميع الأدوية والروشتات (26,572+ دواء بالعربية أو الإنجليزية):'
  : 'Universal Smart Scanner for All 26,572+ Medicines & Prescriptions (Arabic or English):'}
  </p>
- <p style={{ margin: 0, fontSize: '0.88rem', color: '#0c4a6e', lineHeight: 1.65 }}>
+ <p style={{ margin: 0, fontSize: '0.88rem', color: '#5C3420', lineHeight: 1.65 }}>
  {isAr
  ? 'سواء قمت بتصوير اسم الدواء باللغة العربية أو الإنجليزية (وش العلبة، الشريط، أو اسم الدواء المكتوب) أو مسح الباركود، يقرأ النظام أي مضاد حيوي مسجل في المنصة (267 عبوة تجارية و32 مادة فعالة) ويعرض كافة معلوماته الطبية، جرعاته، تحذيراته، وبدائله المصرية فوراً.'
  : 'Whether you photograph the medicine name in English or Arabic (box front, blister strip, or printed text) or scan the barcode, the system reads any antibiotic on the platform (267 commercial packages & 32 active ingredients) and displays all clinical info immediately.'}
@@ -1526,7 +1526,7 @@ export default function Scan() {
  <div id="filereader"style={{ display: 'none'}} />
 
  {/* Scan Control Action Box: 3 Separate, Clear Actions */}
- <section className="card stack"style={{ borderTop: '4px solid #0284c7'}}>
+ <section className="card stack"style={{ borderTop: '4px solid #84301A'}}>
  <div
  role="note"
  style={{
@@ -1557,7 +1557,7 @@ export default function Scan() {
  type="button"
  className="btn"
  onClick={captureLiveFrameForVision}
- style={{ background: '#10b981', borderColor: '#059669'}}
+ style={{ background: '#84301A', borderColor: '#84301A'}}
  >
  {isAr ? 'التقاط صورة للعلبة الآن': 'Capture Frame Now'}
  </button>
@@ -1568,7 +1568,7 @@ export default function Scan() {
  )}
 
  {/* Action 2: Snap Photo via Mobile Camera Directly */}
- <label className="btn"style={{ cursor: 'pointer', background: '#0891b2', borderColor: '#0891b2'}}>
+ <label className="btn"style={{ cursor: 'pointer', background: '#84301A', borderColor: '#84301A'}}>
  {busy ? t('loading') : L('صوّر العلبة بالكاميرا', 'Take Photo with Camera')}
  <input
  type="file"
@@ -1582,7 +1582,7 @@ export default function Scan() {
  </label>
 
  {/* Action 3: Upload Existing Image from Phone Gallery / Files */}
- <label className="btn ghost"style={{ cursor: 'pointer', borderColor: '#0284c7', color: '#0369a1'}}>
+ <label className="btn ghost"style={{ cursor: 'pointer', borderColor: '#84301A', color: '#84301A'}}>
  {busy ? t('loading') : L('ارفع صورة من المعرض / الملفات', 'Upload from Gallery / Files')}
  <input
  type="file"
@@ -1660,7 +1660,7 @@ export default function Scan() {
  style={{
  background: '#f0fdf4',
  border: '2px solid #22c55e',
- color: '#0f172a',
+ color: '#241610',
  marginTop: '8px',
  }}
  >
@@ -1719,17 +1719,17 @@ export default function Scan() {
  />
  )}
  <div style={{ flex: 1, minWidth: 'min(100%, 220px)'}}>
- <h2 style={{ margin: '0 0 6px', color: '#065f46', fontSize: '1.3rem'}}>
+ <h2 style={{ margin: '0 0 6px', color: '#3A2113', fontSize: '1.3rem'}}>
  {scanResult.matchedTradeName || scanResult.detectedText}
  </h2>
  {fullMedicine && (
- <p style={{ margin: '0 0 6px', fontWeight: 700, color: '#0f172a', fontSize: '0.96rem'}}>
+ <p style={{ margin: '0 0 6px', fontWeight: 700, color: '#241610', fontSize: '0.96rem'}}>
  {isAr ? 'المادة الفعالة: ': 'Active Ingredient: '}
  {pick(fullMedicine.genericName, lang)}
  </p>
  )}
  {(scanResult.strength || scanResult.manufacturer || scanResult.barcode) && (
- <div className="small muted"style={{ marginBottom: '8px', color: '#334155'}}>
+ <div className="small muted"style={{ marginBottom: '8px', color: '#5C3420'}}>
  {scanResult.strength && (
  <span>
  {isAr ? 'التركيز: ': 'Strength: '}
@@ -1762,7 +1762,7 @@ export default function Scan() {
  gap: '10px',
  }}
  >
- <h3 style={{ margin: 0, color: '#065f46', fontSize: '1.08rem'}}>
+ <h3 style={{ margin: 0, color: '#3A2113', fontSize: '1.08rem'}}>
  {isAr ? 'المعلومات الطبية والدوائية الكاملة للمستحضر:': 'Complete Clinical & Pharmaceutical Information:'}
  </h3>
 
@@ -1795,7 +1795,7 @@ export default function Scan() {
  style={{
  margin: '0 0 6px',
  fontSize: '0.95rem',
- color: isWarning ? '#92400e': '#0b3c5d',
+ color: isWarning ? '#92400e': '#3A2113',
  }}
  >
  {isWarning ? '': ''}
@@ -1807,7 +1807,7 @@ export default function Scan() {
  fontSize: '0.88rem',
  lineHeight: 1.65,
  whiteSpace: 'pre-line',
- color: '#1e293b',
+ color: '#3A2113',
  }}
  >
  {content}
@@ -1830,7 +1830,7 @@ export default function Scan() {
  gap: '8px',
  }}
  >
- <h3 style={{ margin: 0, color: '#065f46', fontSize: '1.05rem'}}>
+ <h3 style={{ margin: 0, color: '#3A2113', fontSize: '1.05rem'}}>
  🇪🇬{''}
  {isAr
  ? `جميع العبوات والبدائل المصرية المتطابقة في نفس المادة الفعالة (${commercialAlternatives.length} مستحضر):`
@@ -1848,7 +1848,7 @@ export default function Scan() {
  key={pkg.productId}
  style={{
  background: '#ffffff',
- border: '1px solid #cbd5e1',
+ border: '1px solid #F3C6A5',
  borderRadius: '8px',
  padding: '10px 12px',
  display: 'flex',
@@ -1857,7 +1857,7 @@ export default function Scan() {
  gap: '4px',
  }}
  >
- <div style={{ fontWeight: 700, color: '#0f172a', fontSize: '0.92rem'}}>
+ <div style={{ fontWeight: 700, color: '#241610', fontSize: '0.92rem'}}>
  {isAr ? pkg.tradeNameAr : pkg.tradeNameEn}
  </div>
  <div className="small muted"style={{ fontSize: '0.82rem'}}>
@@ -1870,7 +1870,7 @@ export default function Scan() {
  {pkg.priceEgp ? (
  <span
  className="badge"
- style={{ background: '#ecfdf5', color: '#065f46', fontWeight: 700, fontSize: '0.8rem'}}
+ style={{ background: '#FBF3E9', color: '#3A2113', fontWeight: 700, fontSize: '0.8rem'}}
  >
  {pkg.priceEgp} {isAr ? 'ج.م': 'EGP'}
  </span>
@@ -1912,7 +1912,7 @@ export default function Scan() {
  >
  {isAr ? 'توثيق الروشتة وبدء رحلة العلاج ←': 'Verify Rx & Start Treatment Journey →'}
  </button>
- <Link to={`/cost-saver?prod=${encodeURIComponent(scanResult.matchedIngredientId || '')}`} className="btn ghost"style={{ color: '#138866', borderColor: '#138866', fontWeight: 700 }}>
+ <Link to={`/cost-saver?prod=${encodeURIComponent(scanResult.matchedIngredientId || '')}`} className="btn ghost"style={{ color: '#84301A', borderColor: '#84301A', fontWeight: 700 }}>
  {isAr ? 'حساب وفر هذا الدواء في حاسبة الروشتة ': 'Calculate Savings in Rx Optimizer '}
  </Link>
  <Link to="/prescription-radar"className="btn ghost">
@@ -1968,7 +1968,7 @@ export default function Scan() {
  right: 0,
  zIndex: 20,
  background: '#fff',
- border: '1px solid #cbd5e1',
+ border: '1px solid #F3C6A5',
  borderRadius: '8px',
  boxShadow: '0 4px 12px rgba(0,0,0,0.1)',
  marginTop: '4px',
@@ -1980,7 +1980,7 @@ export default function Scan() {
  key={s.productId}
  style={{
  padding: '10px 14px',
- borderBottom: '1px solid #f1f5f9',
+ borderBottom: '1px solid #FBF3E9',
  cursor: 'pointer',
  display: 'flex',
  justifyContent: 'space-between',
@@ -1994,13 +1994,13 @@ export default function Scan() {
  }}
  >
  <div>
- <span style={{ fontWeight: 700, color: '#0f172a'}}>
+ <span style={{ fontWeight: 700, color: '#241610'}}>
  {s.tradeNameAr} ({s.tradeNameEn})
  </span>{''}
  <span className="small muted">({s.strength})</span>
  </div>
  {s.priceEgp && (
- <span className="badge"style={{ background: '#ecfdf5', color: '#065f46', fontSize: '0.8rem', fontWeight: 700 }}>
+ <span className="badge"style={{ background: '#FBF3E9', color: '#3A2113', fontSize: '0.8rem', fontWeight: 700 }}>
  {s.priceEgp} {isAr ? 'ج.م': 'EGP'}
  </span>
  )}

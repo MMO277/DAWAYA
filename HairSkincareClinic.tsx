@@ -20,7 +20,7 @@ export default function HairSkincareClinic() {
       <section
         className="card"
         style={{
-          background: 'linear-gradient(135deg, #0D1F38 0%, #86198f 55%, #c026d3 100%)',
+          background: 'linear-gradient(135deg, #3A2113 0%, #86198f 55%, #c026d3 100%)',
           color: '#ffffff',
           borderRadius: '20px',
           padding: '28px 24px',
@@ -31,7 +31,7 @@ export default function HairSkincareClinic() {
           <span style={{ background: 'rgba(255,255,255,0.2)', padding: '6px 14px', borderRadius: '30px', fontSize: '0.84rem', fontWeight: 700, color: '#fae8ff'}}>
  ‍ {tr(lang, 'عيادة واستشاري علاج الشعر والصلع الوراثي والبشرة (خبرة 40 عاماً)', 'Senior Trichology, Hair Loss & Clinical Skincare Clinic')}
           </span>
-          <Link to="/clinics"className="btn small"style={{ background: '#ffffff', color: '#0D1F38', fontWeight: 800, textDecoration: 'none', borderRadius: '20px'}}>
+          <Link to="/clinics"className="btn small"style={{ background: '#ffffff', color: '#3A2113', fontWeight: 800, textDecoration: 'none', borderRadius: '20px'}}>
  {tr(lang, 'العودة لمجمع العيادات (20 عيادة)', 'Back to Clinics Hub')}
           </Link>
         </div>
@@ -69,8 +69,8 @@ export default function HairSkincareClinic() {
                 padding: '14px',
                 borderRadius: '14px',
                 border: sel ? '2px solid #c026d3': '1px solid var(--line)',
-                background: sel ? 'linear-gradient(135deg, #0D1F38 0%, #86198f 100%)': '#ffffff',
-                color: sel ? '#ffffff': '#0f172a',
+                background: sel ? 'linear-gradient(135deg, #3A2113 0%, #86198f 100%)': '#ffffff',
+                color: sel ? '#ffffff': '#241610',
                 cursor: 'pointer',
               }}
             >
@@ -85,14 +85,14 @@ export default function HairSkincareClinic() {
       {activeTab === 'hair_diff'&& (
         <section style={{ display: 'grid', gap: '14px', marginBottom: '28px'}}>
           <div className="card"style={{ borderRadius: '16px', padding: '18px', borderLeft: '5px solid #16a34a'}}>
-            <h3 style={{ margin: '0 0 6px', color: '#0D1F38'}}>١. التساقط التفاعلي الكربي (Telogen Effluvium - يعود بالكامل!)</h3>
+            <h3 style={{ margin: '0 0 6px', color: '#3A2113'}}>١. التساقط التفاعلي الكربي (Telogen Effluvium - يعود بالكامل!)</h3>
             <p className="small"style={{ margin: 0, fontWeight: 600, lineHeight: 1.6 }}>
               • الوصف: سقوط كثيف ومفاجئ للشعر من كل الرأس بملء المشط واليد، يبدأ دائماً بعد 3 أشهر من حدث معين: (بعد الولادة، بعد رجيم قاسٍ، بعد سخونة أو كورونا، بعد صدمة نفسية، أو نقص مخزون الحديد).<br />
               • الخبر المطمئن: البصيلات حية تماماً ولا يسبب صلعاً! يعود الشعر لكثافته خلال 4-6 أشهر بمجرد تعويض مخزون الحديد والفيتامينات دون الحاجة للمينوكسيديل مدى الحياة.
             </p>
           </div>
           <div className="card"style={{ borderRadius: '16px', padding: '18px', borderLeft: '5px solid #d97706'}}>
-            <h3 style={{ margin: '0 0 6px', color: '#0D1F38'}}>٢. الصلع الوراثي للرجال والسيدات (Androgenetic Alopecia)</h3>
+            <h3 style={{ margin: '0 0 6px', color: '#3A2113'}}>٢. الصلع الوراثي للرجال والسيدات (Androgenetic Alopecia)</h3>
             <p className="small"style={{ margin: 0, fontWeight: 600, lineHeight: 1.6 }}>
               • الوصف: لا يقع الشعر فجأة بكثافة، بل ترق الشعرة وتضعف تدريجياً وتظهر فروة الرأس في مقدمة الرأس وفرق الشعر (Christmas-tree pattern في السيدات) بينما يظل شعر مؤخرة الرأس الخلفي كثيفاً وقوياً.<br />
               • العلاج الأساسي: المينوكسيديل الموضعي + مضادات الأندروجين الموضعية أو الفموية (مثل سبيرونولاكتون للسيدات أو فيناسترايد للرجال بإشراف الطبيب) + جلسات الديرمابن والبلازما.
@@ -106,7 +106,7 @@ export default function HairSkincareClinic() {
           <h2 style={{ margin: '0 0 12px', fontSize: '1.35rem', fontWeight: 900, color: '#86198f'}}>
  الدستور الكامل للمينوكسيديل (Minoxidil 5% & 2%): أسرار النجاح ومنع تساقط الوجه
           </h2>
-          <ul className="small"style={{ margin: 0, paddingRight: '20px', lineHeight: 1.8, fontWeight: 700, color: '#1e293b'}}>
+          <ul className="small"style={{ margin: 0, paddingRight: '20px', lineHeight: 1.8, fontWeight: 700, color: '#3A2113'}}>
             <li>١. سر «تساقط أول 4 أسابيع (Dread Shed)»: في أول شهر من رش المينوكسيديل يزداد سقوط الشعر الضعيف! إياك أن تتوقف وتظن أن البخاخ أضر شعرك؛ المينوكسيديل يدفع الشعرة الميتة لتسقط حتى تخرج مكانها شعرة سميكة قوية في الشهر الثالث!</li>
             <li>٢. كيف تمنعين ظهور شعر زائد في الجبهة والوجه؟ ضعي 6 بخات على جلد فروة الرأس الجافة فقط (وليس على الشعر نفسه)، ودلكي بأصابعك، واغسلي يديكِ بالماء والصابون فوراً، واستخدمي المينوكسيديل قبل النوم بـ 2 ساعة كاملة حتى يجف ولا ينتقل للمخدة ثم لوجهكِ أثناء النوم!</li>
             <li>٣. لو اضطررت لسحب وإيقاف المينوكسيديل (في التساقط غير الوراثي): ممنوع قطعه فجأة! اسحبه تدريجياً على مدار شهرين (مرة يومياً لمدة أسبوعين ← ثم يوم بعد يوم لمدة أسبوعين ← ثم مرتين أسبوعياً مع استبداله بسيروم كافيين وروزماري وبيبتيد).</li>
@@ -116,7 +116,7 @@ export default function HairSkincareClinic() {
 
       {activeTab === 'hair_labs'&& (
         <section className="card"style={{ borderRadius: '16px', padding: '22px', marginBottom: '28px'}}>
-          <h2 style={{ margin: '0 0 12px', fontSize: '1.35rem', fontWeight: 900, color: '#0D1F38'}}>
+          <h2 style={{ margin: '0 0 12px', fontSize: '1.35rem', fontWeight: 900, color: '#3A2113'}}>
  التحاليل الـ 5 الإلزامية قبل شراء أي أمبولات أو فيتامينات للشعر
           </h2>
           <p className="small"style={{ fontWeight: 600, lineHeight: 1.7 }}>
@@ -130,13 +130,13 @@ export default function HairSkincareClinic() {
 
       {activeTab === 'skin_type_routine'&& (
         <section className="card"style={{ borderRadius: '16px', padding: '22px', marginBottom: '28px'}}>
-          <h2 style={{ margin: '0 0 12px', fontSize: '1.35rem', fontWeight: 900, color: '#0D1F38'}}>
+          <h2 style={{ margin: '0 0 12px', fontSize: '1.35rem', fontWeight: 900, color: '#3A2113'}}>
  روتين العناية الطبي الاقتصادي حسب نوع بشرتكِ
           </h2>
           <div style={{ display: 'flex', gap: '8px', marginBottom: '14px', flexWrap: 'wrap'}}>
-            <button type="button"onClick={() => setSelectedSkinType('oily')} className="btn small"style={{ background: selectedSkinType === 'oily'? '#86198f': '#fff', color: selectedSkinType === 'oily'? '#fff': '#0f172a', fontWeight: 800 }}>البشرة الدهنية والمعرضة للحبوب</button>
-            <button type="button"onClick={() => setSelectedSkinType('dry')} className="btn small"style={{ background: selectedSkinType === 'dry'? '#86198f': '#fff', color: selectedSkinType === 'dry'? '#fff': '#0f172a', fontWeight: 800 }}>البشرة الجافة والحساسة</button>
-            <button type="button"onClick={() => setSelectedSkinType('combination')} className="btn small"style={{ background: selectedSkinType === 'combination'? '#86198f': '#fff', color: selectedSkinType === 'combination'? '#fff': '#0f172a', fontWeight: 800 }}>البشرة المختلطة</button>
+            <button type="button"onClick={() => setSelectedSkinType('oily')} className="btn small"style={{ background: selectedSkinType === 'oily'? '#86198f': '#fff', color: selectedSkinType === 'oily'? '#fff': '#241610', fontWeight: 800 }}>البشرة الدهنية والمعرضة للحبوب</button>
+            <button type="button"onClick={() => setSelectedSkinType('dry')} className="btn small"style={{ background: selectedSkinType === 'dry'? '#86198f': '#fff', color: selectedSkinType === 'dry'? '#fff': '#241610', fontWeight: 800 }}>البشرة الجافة والحساسة</button>
+            <button type="button"onClick={() => setSelectedSkinType('combination')} className="btn small"style={{ background: selectedSkinType === 'combination'? '#86198f': '#fff', color: selectedSkinType === 'combination'? '#fff': '#241610', fontWeight: 800 }}>البشرة المختلطة</button>
           </div>
 
           {selectedSkinType === 'oily'&& (
@@ -175,7 +175,7 @@ export default function HairSkincareClinic() {
 
       {activeTab === 'dandruff_nails'&& (
         <section className="card"style={{ borderRadius: '16px', padding: '22px', marginBottom: '28px'}}>
-          <h2 style={{ margin: '0 0 12px', fontSize: '1.35rem', fontWeight: 900, color: '#0D1F38'}}>
+          <h2 style={{ margin: '0 0 12px', fontSize: '1.35rem', fontWeight: 900, color: '#3A2113'}}>
   الطريقة الصحيحة لاستخدام شامبو القشرة الطبي (نيزورال / نيزابكس / سيلينجينا)
           </h2>
           <p className="small"style={{ fontWeight: 600, lineHeight: 1.7 }}>

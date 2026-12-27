@@ -134,18 +134,18 @@ export default function SeniorPillVisualIdentifier() {
  <section
  className="card"
  style={{
- background: 'linear-gradient(135deg, #0D1F38 0%, #152E52 55%, #138866 100%)',
+ background: 'linear-gradient(135deg, #3A2113 0%, #3A2113 55%, #84301A 100%)',
  color: '#ffffff',
  borderRadius: '20px',
  border: '1.5px solid #CFD29D',
- boxShadow: '0 12px 34px rgba(13, 31, 56, 0.35)',
+ boxShadow: '0 12px 34px rgba(58, 33, 19, 0.35)',
  }}
  >
  <div className="head"style={{ marginBottom: '8px'}}>
  <div>
  <span
  className="badge"
- style={{ background: '#CFD29D', color: '#0D1F38', fontWeight: 800, marginBottom: '6px'}}
+ style={{ background: '#CFD29D', color: '#3A2113', fontWeight: 800, marginBottom: '6px'}}
  >
  {tr(lang, 'مساعد كبار السن وأولياء الأمور بالصوت والألوان', 'Senior Pill Visual & Audio Identifier')}
  </span>
@@ -153,12 +153,12 @@ export default function SeniorPillVisualIdentifier() {
  {tr(lang, 'فاحص شكل ولون الحبة والمساعد الصوتي لكبار السن', 'Pill Visual & Voice Identifier for Seniors')}
  </h1>
  </div>
- <Link to="/daily-schedule"className="btn small"style={{ background: '#CFD29D', color: '#0D1F38', fontWeight: 800 }}>
+ <Link to="/daily-schedule"className="btn small"style={{ background: '#CFD29D', color: '#3A2113', fontWeight: 800 }}>
  {isAr ? 'جدول المواعيد اليومي': 'Daily Schedule'}
  </Link>
  </div>
 
- <p className="small"style={{ color: '#E2E8F0', maxWidth: '78ch', margin: '4px 0 14px'}}>
+ <p className="small"style={{ color: '#F9E4D8', maxWidth: '78ch', margin: '4px 0 14px'}}>
  {tr(
  lang,
  'حل مشكلة خلط الأدوية عند كبار السن: ابحث بلون الحبة وشكلها («الحبة الصفراء بتاعة الضغط»، «القرص الأبيض المقسوم للسكر»)، واضغط زر السماعة ليستمع الوالد أو الوالدة لشرح الجرعة بصوت عربي واضح وعالٍ.',
@@ -171,7 +171,7 @@ export default function SeniorPillVisualIdentifier() {
  <button
  type="button"
  className={`btn small ${selectedColor === 'all'? '': 'ghost'}`}
- style={selectedColor === 'all'? { background: '#CFD29D', color: '#0D1F38', fontWeight: 800 } : { color: '#CFD29D', borderColor: '#CFD29D'}}
+ style={selectedColor === 'all'? { background: '#CFD29D', color: '#3A2113', fontWeight: 800 } : { color: '#CFD29D', borderColor: '#CFD29D'}}
  onClick={() => setSelectedColor('all')}
  >
  {isAr ? 'جميع الألوان': 'All Colors'}
@@ -187,7 +187,7 @@ export default function SeniorPillVisualIdentifier() {
  <button
  type="button"
  className="btn small"
- style={{ background: '#ffffff', color: '#0f172a', fontWeight: 800 }}
+ style={{ background: '#ffffff', color: '#241610', fontWeight: 800 }}
  onClick={() => setSelectedColor('أبيض')}
  >
  {isAr ? 'أبيض': 'White'}
@@ -212,7 +212,7 @@ export default function SeniorPillVisualIdentifier() {
  key={p.id}
  className="card stack"
  style={{
- borderInlineStart: `6px solid ${p.colorHex === '#ffffff'? '#0D1F38': p.colorHex}`,
+ borderInlineStart: `6px solid ${p.colorHex === '#ffffff'? '#3A2113': p.colorHex}`,
  justifyContent: 'space-between',
  }}
  >
@@ -225,7 +225,7 @@ export default function SeniorPillVisualIdentifier() {
  height: '28px',
  borderRadius: p.shapeType === 'round'? '50%': p.shapeType === 'capsule_two_tone'? '8px': '14px',
  background: p.colorHex,
- border: '2px solid #0D1F38',
+ border: '2px solid #3A2113',
  boxShadow: '0 2px 6px rgba(0,0,0,0.15)',
  flexShrink: 0,
  }}
@@ -242,7 +242,7 @@ export default function SeniorPillVisualIdentifier() {
  type="button"
  className="btn small"
  style={{
- background: isSpeaking ? '#dc2626': '#138866',
+ background: isSpeaking ? '#dc2626': '#84301A',
  color: '#ffffff',
  fontWeight: 800,
  display: 'inline-flex',
@@ -257,7 +257,7 @@ export default function SeniorPillVisualIdentifier() {
  </div>
 
  <div style={{ marginTop: '10px', padding: '10px', borderRadius: '10px', background: 'var(--tint)'}}>
- <b style={{ color: '#0D1F38', fontSize: '0.86rem', display: 'block'}}>
+ <b style={{ color: '#3A2113', fontSize: '0.86rem', display: 'block'}}>
  {isAr ? 'الدواء ده بيعالج إيه؟': 'Indication:'}
  </b>
  <p className="small"style={{ margin: '3px 0 0', fontWeight: 600 }}>
@@ -266,7 +266,7 @@ export default function SeniorPillVisualIdentifier() {
  </div>
 
  <div style={{ marginTop: '8px'}}>
- <span className="badge"style={{ background: 'rgba(13, 31, 56, 0.08)', color: '#0D1F38', fontWeight: 700 }}>
+ <span className="badge"style={{ background: 'rgba(58, 33, 19, 0.08)', color: '#3A2113', fontWeight: 700 }}>
  <Icon name="search"size={15} style={{ verticalAlign: "-0.15em"}} /> {isAr ? p.shapeLabelAr : p.shapeLabelEn}
  </span>
  </div>
@@ -282,7 +282,7 @@ export default function SeniorPillVisualIdentifier() {
  target="_blank"
  rel="noopener noreferrer"
  className="btn small ghost"
- style={{ width: '100%', textAlign: 'center', color: '#138866', borderColor: 'rgba(19, 136, 102, 0.4)'}}
+ style={{ width: '100%', textAlign: 'center', color: '#84301A', borderColor: 'rgba(132, 48, 26, 0.4)'}}
  >
  {isAr ? 'إرسال التوضيح للوالدين على واتساب': 'WhatsApp Family Share'}
  </a>

@@ -233,8 +233,8 @@ export default function CompareDrugs() {
  {mode === 'dawaya_all'&& (
  <section className="stack">
  <div className="grid"style={{ gridTemplateColumns: 'repeat(auto-fit, minmax(min(100%, 280px), 1fr))'}}>
- <div className="card"style={{ borderTop: '4px solid #0a6b4e'}}>
- <label style={{ fontWeight: 800, display: 'block', marginBottom: '8px', color: '#0a6b4e'}}>
+ <div className="card"style={{ borderTop: '4px solid #5C3420'}}>
+ <label style={{ fontWeight: 800, display: 'block', marginBottom: '8px', color: '#5C3420'}}>
  1 {isAr ? 'ابحث واختر الدواء الأول (من 26,572 دواء):': 'Search & Select First Medicine (from 26,572):'}
  </label>
  <input
@@ -264,15 +264,15 @@ export default function CompareDrugs() {
  </div>
  )}
  {dwMedA && (
- <div style={{ marginTop: '10px', padding: '10px', borderRadius: '10px', background: 'var(--bg-subtle, #f8fafc)'}}>
+ <div style={{ marginTop: '10px', padding: '10px', borderRadius: '10px', background: 'var(--bg-subtle, #FBF3E9)'}}>
  <div style={{ fontWeight: 900 }}>{dwMedA.brandNameAr} ({dwMedA.brandNameEn})</div>
  <div className="small muted">{dwMedA.genericName}</div>
  </div>
  )}
  </div>
 
- <div className="card"style={{ borderTop: '4px solid #24C8B8'}}>
- <label style={{ fontWeight: 800, display: 'block', marginBottom: '8px', color: '#0a6b4e'}}>
+ <div className="card"style={{ borderTop: '4px solid #A63D21'}}>
+ <label style={{ fontWeight: 800, display: 'block', marginBottom: '8px', color: '#5C3420'}}>
  2 {isAr ? 'ابحث واختر الدواء الثاني (من 26,572 دواء):': 'Search & Select Second Medicine (from 26,572):'}
  </label>
  <input
@@ -302,7 +302,7 @@ export default function CompareDrugs() {
  </div>
  )}
  {dwMedB && (
- <div style={{ marginTop: '10px', padding: '10px', borderRadius: '10px', background: 'var(--bg-subtle, #f8fafc)'}}>
+ <div style={{ marginTop: '10px', padding: '10px', borderRadius: '10px', background: 'var(--bg-subtle, #FBF3E9)'}}>
  <div style={{ fontWeight: 900 }}>{dwMedB.brandNameAr} ({dwMedB.brandNameEn})</div>
  <div className="small muted">{dwMedB.genericName}</div>
  </div>
@@ -349,10 +349,10 @@ export default function CompareDrugs() {
  <thead>
  <tr>
  <th style={{ width: '22%'}}>{isAr ? 'وجه المقارنة': 'Attribute'}</th>
- <th style={{ width: '39%', color: '#0a6b4e'}}>
+ <th style={{ width: '39%', color: '#5C3420'}}>
  {dwMedA.brandNameAr} ({dwMedA.brandNameEn})
  </th>
- <th style={{ width: '39%', color: '#0a6b4e'}}>
+ <th style={{ width: '39%', color: '#5C3420'}}>
  {dwMedB.brandNameAr} ({dwMedB.brandNameEn})
  </th>
  </tr>
@@ -476,8 +476,8 @@ export default function CompareDrugs() {
 
  {/* Selectors */}
  <div className="grid"style={{ gridTemplateColumns: 'repeat(auto-fit, minmax(min(100%, 260px), 1fr))'}}>
- <div className="card"style={{ borderTop: '4px solid #0284c7'}}>
- <label style={{ fontWeight: 700, display: 'block', marginBottom: '8px', color: '#0284c7'}}>
+ <div className="card"style={{ borderTop: '4px solid #84301A'}}>
+ <label style={{ fontWeight: 700, display: 'block', marginBottom: '8px', color: '#84301A'}}>
  1 {isAr ? 'المستحضر التجاري الأول:': 'First Commercial Package:'}
  </label>
  <SmartNativeSelect value={pkgIdA} onChange={(e) => setPkgIdA(e.target.value)}>
@@ -491,8 +491,8 @@ export default function CompareDrugs() {
  </SmartNativeSelect>
  </div>
 
- <div className="card"style={{ borderTop: '4px solid #0a6b4e'}}>
- <label style={{ fontWeight: 700, display: 'block', marginBottom: '8px', color: '#0a6b4e'}}>
+ <div className="card"style={{ borderTop: '4px solid #5C3420'}}>
+ <label style={{ fontWeight: 700, display: 'block', marginBottom: '8px', color: '#5C3420'}}>
  2 {isAr ? 'المستحضر التجاري الثاني:': 'Second Commercial Package:'}
  </label>
  <SmartNativeSelect value={pkgIdB} onChange={(e) => setPkgIdB(e.target.value)}>
@@ -514,7 +514,7 @@ export default function CompareDrugs() {
  borderLeft: packageVerdict.exactMatch
  ? '5px solid #16a34a'
  : packageVerdict.sameIng
- ? '5px solid #0284c7'
+ ? '5px solid #84301A'
  : '5px solid #d97706',
  }}
  >
@@ -554,10 +554,10 @@ export default function CompareDrugs() {
  <thead>
  <tr>
  <th style={{ width: '24%'}}>{isAr ? 'وجه المقارنة': 'Attribute'}</th>
- <th style={{ width: '38%', color: '#0284c7'}}>
+ <th style={{ width: '38%', color: '#84301A'}}>
  {isAr ? pkgA.tradeNameAr : pkgA.tradeNameEn}
  </th>
- <th style={{ width: '38%', color: '#0a6b4e'}}>
+ <th style={{ width: '38%', color: '#5C3420'}}>
  {isAr ? pkgB.tradeNameAr : pkgB.tradeNameEn}
  </th>
  </tr>
@@ -682,8 +682,8 @@ export default function CompareDrugs() {
 
  {/* Selectors */}
  <div className="grid"style={{ gridTemplateColumns: 'repeat(auto-fit, minmax(min(100%, 260px), 1fr))'}}>
- <div className="card"style={{ borderTop: '4px solid #0284c7'}}>
- <label style={{ fontWeight: 700, display: 'block', marginBottom: '8px', color: '#0284c7'}}>
+ <div className="card"style={{ borderTop: '4px solid #84301A'}}>
+ <label style={{ fontWeight: 700, display: 'block', marginBottom: '8px', color: '#84301A'}}>
  1 {isAr ? 'المادة الفعالة الأولى:': 'First Active Ingredient:'}
  </label>
  <SmartNativeSelect value={medIdA} onChange={(e) => setMedIdA(e.target.value)}>
@@ -695,8 +695,8 @@ export default function CompareDrugs() {
  </SmartNativeSelect>
  </div>
 
- <div className="card"style={{ borderTop: '4px solid #0a6b4e'}}>
- <label style={{ fontWeight: 700, display: 'block', marginBottom: '8px', color: '#0a6b4e'}}>
+ <div className="card"style={{ borderTop: '4px solid #5C3420'}}>
+ <label style={{ fontWeight: 700, display: 'block', marginBottom: '8px', color: '#5C3420'}}>
  2 {isAr ? 'المادة الفعالة الثانية:': 'Second Active Ingredient:'}
  </label>
  <SmartNativeSelect value={medIdB} onChange={(e) => setMedIdB(e.target.value)}>
@@ -715,7 +715,7 @@ export default function CompareDrugs() {
  <thead>
  <tr>
  <th style={{ width: '20%', minWidth: '140px'}}>{isAr ? 'المعيار السريري': 'Clinical Dimension'}</th>
- <th style={{ width: '40%', minWidth: '240px', color: '#0284c7'}}>
+ <th style={{ width: '40%', minWidth: '240px', color: '#84301A'}}>
  <div style={{ fontSize: '1.05rem'}}>{pick(medA.genericName, lang)}</div>
  {ingMetaA && (
  <span className="badge"style={{ marginTop: '4px'}}>
@@ -723,7 +723,7 @@ export default function CompareDrugs() {
  </span>
  )}
  </th>
- <th style={{ width: '40%', minWidth: '240px', color: '#0a6b4e'}}>
+ <th style={{ width: '40%', minWidth: '240px', color: '#5C3420'}}>
  <div style={{ fontSize: '1.05rem'}}>{pick(medB.genericName, lang)}</div>
  {ingMetaB && (
  <span className="badge"style={{ marginTop: '4px'}}>
@@ -736,7 +736,7 @@ export default function CompareDrugs() {
  <tbody>
  {CLINICAL_ROWS.map((row) => (
  <tr key={row.field}>
- <td style={{ verticalAlign: 'top', fontWeight: 700, background: 'var(--bg-subtle, #f8fafc)'}}>
+ <td style={{ verticalAlign: 'top', fontWeight: 700, background: 'var(--bg-subtle, #FBF3E9)'}}>
  <Icon name={glyphName(row.icon)} size={18} style={{ verticalAlign: '-0.15em', marginInlineEnd: 4 }} /> {isAr ? row.labelAr : row.labelEn}
  </td>
  <td style={{ verticalAlign: 'top', whiteSpace: 'pre-wrap', lineHeight: 1.65 }}>

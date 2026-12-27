@@ -126,8 +126,8 @@ const ROLE_LABELS: Record<Role, RoleMetaInfo> = {
  warehouse_owner: {
  ar: 'صاحب مخزن أدوية (B2B)',
  en: 'Drug Warehouse Owner',
- badgeBg: 'rgba(15, 118, 110, 0.14)',
- badgeText: '#0F766E',
+ badgeBg: 'rgba(92, 52, 32, 0.14)',
+ badgeText: '#5C3420',
  },
  pharmacy_owner: {
  ar: 'مالك صيدلية معتمد (Pharmacy Owner)',
@@ -491,7 +491,7 @@ export default function UsersTab({ myUid }: { myUid: string }) {
  <div style={{ display: 'flex', flexWrap: 'wrap', alignItems: 'center', justifyContent: 'space-between', gap: '12px'}}>
  <div>
  <h2 style={{ margin: '0 0 4px', display: 'flex', alignItems: 'center', gap: '8px'}}>
- <UnslopIcon name="shield"size={22} color="#059669"/>
+ <UnslopIcon name="shield"size={22} color="#84301A"/>
  {tr(
  lang,
  'إدارة المستخدمين المسجلين والرتب الوظيفية (RBAC)',
@@ -523,12 +523,12 @@ export default function UsersTab({ myUid }: { myUid: string }) {
  alignItems: 'center',
  justifyContent: 'space-between',
  gap: '10px',
- background: 'rgba(16, 185, 129, 0.06)',
- border: '1px solid rgba(16, 185, 129, 0.25)',
+ background: 'rgba(132, 48, 26, 0.06)',
+ border: '1px solid rgba(132, 48, 26, 0.25)',
  }}
  >
  <div className="small"style={{ display: 'flex', alignItems: 'center', gap: '8px', flexWrap: 'wrap'}}>
- <UnslopIcon name="user"size={17} color="#059669"/>
+ <UnslopIcon name="user"size={17} color="#84301A"/>
  <b>{tr(lang, 'معرّف حسابك الحالي (Your UID):', 'Your Account UID:')}</b>
  <code
  dir="ltr"
@@ -562,8 +562,8 @@ export default function UsersTab({ myUid }: { myUid: string }) {
  <div
  style={{
  padding: '0.75rem 1rem',
- background: 'rgba(16, 185, 129, 0.12)',
- border: '1px solid rgba(16, 185, 129, 0.35)',
+ background: 'rgba(132, 48, 26, 0.12)',
+ border: '1px solid rgba(132, 48, 26, 0.35)',
  color: 'var(--navy)',
  fontWeight: 700,
  borderRadius: 10,
@@ -572,7 +572,7 @@ export default function UsersTab({ myUid }: { myUid: string }) {
  gap: '8px',
  }}
  >
- <UnslopIcon name="check"size={18} color="#059669"/>
+ <UnslopIcon name="check"size={18} color="#84301A"/>
  <span>{msg}</span>
  </div>
  )}
@@ -593,8 +593,8 @@ export default function UsersTab({ myUid }: { myUid: string }) {
  fontWeight: 800,
  padding: '3px 10px',
  borderRadius: '999px',
- background: 'rgba(16, 185, 129, 0.12)',
- color: '#047857',
+ background: 'rgba(132, 48, 26, 0.12)',
+ color: '#5C3420',
  }}
  >
  {selectedNewRoleMeta.badge}
@@ -675,7 +675,7 @@ export default function UsersTab({ myUid }: { myUid: string }) {
  }}
  >
  <div>
- <b style={{ color: '#059669'}}>{getRoleLabel(newRole)}: </b>
+ <b style={{ color: '#84301A'}}>{getRoleLabel(newRole)}: </b>
  <span className="muted">{getRoleDescription(newRole)}</span>
  </div>
  </div>
@@ -752,8 +752,8 @@ export default function UsersTab({ myUid }: { myUid: string }) {
  width: '38px',
  height: '38px',
  borderRadius: '50%',
- border: '2px solid #10b981',
- background: '#0D1F38',
+ border: '2px solid #84301A',
+ background: '#3A2113',
  color: '#CFD29D',
  display: 'flex',
  alignItems: 'center',
@@ -833,7 +833,7 @@ export default function UsersTab({ myUid }: { myUid: string }) {
  <td className="small muted"style={{ maxWidth: '280px'}}>
  <div>{roleMeta ? (lang === 'ar'? roleMeta.descAr : roleMeta.descEn) : u.role}</div>
  {u.lastLoginAt && (
- <div dir="ltr"style={{ fontSize: '0.73rem', color: '#059669', marginTop: '3px', fontWeight: 700 }}>
+ <div dir="ltr"style={{ fontSize: '0.73rem', color: '#84301A', marginTop: '3px', fontWeight: 700 }}>
  {isAr ? 'آخر ظهور: ': 'Last seen: '}
  {u.lastLoginAt.slice(0, 16).replace('T', '')}
  </div>

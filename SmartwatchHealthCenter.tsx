@@ -180,8 +180,8 @@ export default function SmartwatchHealthCenter({
  <section
  className="card stack no-print"
  style={{
- borderInlineStart: '5px solid #0284c7',
- background: 'linear-gradient(135deg, rgba(14,165,233,0.06), rgba(16,185,129,0.04))',
+ borderInlineStart: '5px solid #84301A',
+ background: 'linear-gradient(135deg, rgba(166, 61, 33, 0.06), rgba(132, 48, 26, 0.04))',
  }}
  >
  <div className="row wrapRow"style={{ justifyContent: 'space-between', alignItems: 'center', gap: '10px'}}>
@@ -196,7 +196,7 @@ export default function SmartwatchHealthCenter({
  </p>
  </div>
  <div className="row"style={{ gap: '6px', flexWrap: 'wrap'}}>
- <span className="badge"style={{ background: isApk ? '#dcfce7': '#e0f2fe', color: isApk ? '#166534': '#075985'}}>
+ <span className="badge"style={{ background: isApk ? '#dcfce7': '#F9E4D8', color: isApk ? '#166534': '#5C3420'}}>
  {isApk ? (isAr ? 'وضع APK الأصلي': 'Native APK Mode') : (isAr ? 'وضع الويب الذكي': 'Smart Web Mode')}
  </span>
  {state.hydration.connectedWatchName && (
@@ -237,9 +237,9 @@ export default function SmartwatchHealthCenter({
  className="card"
  style={{
  padding: '10px 14px',
- background: '#eff6ff',
- border: '1px solid #93c5fd',
- color: '#1e3a8a',
+ background: '#FBF3E9',
+ border: '1px solid #F0A173',
+ color: '#84301A',
  display: 'flex',
  justifyContent: 'space-between',
  alignItems: 'center',
@@ -338,20 +338,20 @@ export default function SmartwatchHealthCenter({
  ? '#dc2626'
  : latestReading.alertLevel === 'warning'
  ? '#f59e0b'
- : '#10b981'
+ : '#84301A'
  }`,
  background:
  latestReading.alertLevel === 'critical'
  ? '#fef2f2'
  : latestReading.alertLevel === 'warning'
  ? '#fffbeb'
- : '#ecfdf5',
+ : '#FBF3E9',
  color:
  latestReading.alertLevel === 'critical'
  ? '#991b1b'
  : latestReading.alertLevel === 'warning'
  ? '#92400e'
- : '#065f46',
+ : '#3A2113',
  }}
  >
  <div className="row wrapRow"style={{ justifyContent: 'space-between', alignItems: 'center'}}>
@@ -393,12 +393,12 @@ export default function SmartwatchHealthCenter({
  </button>
  </div>
 
- <div style={{ width: '100%', height: '10px', borderRadius: '999px', background: '#e2e8f0', overflow: 'hidden'}}>
+ <div style={{ width: '100%', height: '10px', borderRadius: '999px', background: '#F9E4D8', overflow: 'hidden'}}>
  <div
  style={{
  width: `${waterPercent}%`,
  height: '100%',
- background: 'linear-gradient(90deg, #0284c7, #10b981)',
+ background: 'linear-gradient(90deg, #84301A, #84301A)',
  transition: 'width 0.3s ease',
  }}
  />

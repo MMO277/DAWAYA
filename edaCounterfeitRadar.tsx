@@ -152,8 +152,8 @@ export function EdaCounterfeitRadarCard({
  border: hasRedFlag
  ? '2px solid #dc2626'
  : allVerifiedGreen
- ? '2px solid #10b981'
- : '1.5px solid #0D1F38',
+ ? '2px solid #84301A'
+ : '1.5px solid #3A2113',
  background: hasRedFlag
  ? 'rgba(220, 38, 38, 0.04)'
  : 'var(--card-bg)',
@@ -168,7 +168,7 @@ export function EdaCounterfeitRadarCard({
  width: '42px',
  height: '42px',
  borderRadius: '12px',
- background: '#0D1F38',
+ background: '#3A2113',
  color: '#CFD29D',
  display: 'inline-flex',
  alignItems: 'center',
@@ -184,7 +184,7 @@ export function EdaCounterfeitRadarCard({
  style={{
  fontSize: '0.74rem',
  fontWeight: 800,
- color: '#059669',
+ color: '#84301A',
  display: 'block',
  }}
  >
@@ -206,8 +206,8 @@ export function EdaCounterfeitRadarCard({
  style={{
  padding: '5px 12px',
  borderRadius: '999px',
- background: 'rgba(16, 185, 129, 0.12)',
- color: '#047857',
+ background: 'rgba(132, 48, 26, 0.12)',
+ color: '#5C3420',
  fontWeight: 800,
  fontSize: '0.78rem',
  }}
@@ -229,11 +229,11 @@ export function EdaCounterfeitRadarCard({
  style={{
  padding: '12px 14px',
  borderRadius: '14px',
- background: 'rgba(16, 185, 129, 0.06)',
- border: '1px solid rgba(16, 185, 129, 0.28)',
+ background: 'rgba(132, 48, 26, 0.06)',
+ border: '1px solid rgba(132, 48, 26, 0.28)',
  }}
  >
- <b className="small"style={{ color: '#047857', display: 'block', marginBottom: '6px'}}>
+ <b className="small"style={{ color: '#5C3420', display: 'block', marginBottom: '6px'}}>
  <Icon name="circleCheck"size={15} style={{ verticalAlign: "-0.15em"}} /> {isAr ? 'علامات مطمئنة ظاهرياً (مش إثبات أصالة):': 'Reassuring visible signs (not proof of authenticity):'}
  </b>
  <ul className="small"style={{ margin: 0, paddingInlineStart: '18px', lineHeight: 1.6 }}>
@@ -388,7 +388,7 @@ export function EdaCounterfeitRadarCard({
  padding: '10px 14px',
  borderRadius: '12px',
  background: '#dcfce7',
- border: '1.5px solid #10b981',
+ border: '1.5px solid #84301A',
  color: '#166534',
  fontWeight: 800,
  fontSize: '0.84rem',

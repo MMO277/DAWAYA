@@ -231,11 +231,11 @@ function MicroscopeMiniGameWidget({
  transform: `scale(${scaleFactor})`,
  }}
  >
- <line x1="80"y1="10"x2="80"y2="150"stroke="rgba(15,23,42,0.18)"strokeDasharray="3 3"/>
- <line x1="10"y1="80"x2="150"y2="80"stroke="rgba(15,23,42,0.18)"strokeDasharray="3 3"/>
+ <line x1="80"y1="10"x2="80"y2="150"stroke="rgba(36, 22, 16, 0.18)"strokeDasharray="3 3"/>
+ <line x1="10"y1="80"x2="150"y2="80"stroke="rgba(36, 22, 16, 0.18)"strokeDasharray="3 3"/>
 
  {config.gramStainType === 'gram_pos_cocci'&& (
- <g fill="#5b21b6"stroke="#3b0764"strokeWidth="1.2">
+ <g fill="#A63D21"stroke="#3A2113"strokeWidth="1.2">
  <circle cx="64"cy="66"r="6"/>
  <circle cx="74"cy="63"r="6"/>
  <circle cx="69"cy="74"r="6"/>
@@ -262,18 +262,18 @@ function MicroscopeMiniGameWidget({
 
  {config.gramStainType === 'viral_no_bacteria'&& (
  <g>
- <ellipse cx="62"cy="74"rx="22"ry="16"fill="rgba(147,197,253,0.45)"stroke="#2563eb"strokeWidth="1.2"/>
- <circle cx="62"cy="74"r="5"fill="#1d4ed8"/>
- <ellipse cx="102"cy="94"rx="20"ry="15"fill="rgba(147,197,253,0.45)"stroke="#2563eb"strokeWidth="1.2"/>
- <circle cx="102"cy="94"r="5"fill="#1d4ed8"/>
+ <ellipse cx="62"cy="74"rx="22"ry="16"fill="rgba(240, 161, 115, 0.45)"stroke="#B84A26"strokeWidth="1.2"/>
+ <circle cx="62"cy="74"r="5"fill="#A63D21"/>
+ <ellipse cx="102"cy="94"rx="20"ry="15"fill="rgba(240, 161, 115, 0.45)"stroke="#B84A26"strokeWidth="1.2"/>
+ <circle cx="102"cy="94"r="5"fill="#A63D21"/>
  </g>
  )}
 
  {config.gramStainType === 'skin_contaminant'&& (
  <g>
  <polygon points="45,55 95,48 110,92 60,108"fill="rgba(253,224,71,0.28)"stroke="#ca8a04"strokeWidth="1.2"/>
- <circle cx="74"cy="76"r="5"fill="#6d28d9"/>
- <circle cx="82"cy="79"r="5"fill="#6d28d9"/>
+ <circle cx="74"cy="76"r="5"fill="#B84A26"/>
+ <circle cx="82"cy="79"r="5"fill="#B84A26"/>
  </g>
  )}
  </svg>
@@ -392,7 +392,7 @@ function AstReportWidget({
  </table>
  </div>
 
- <div className="small"style={{ color: '#a7f3d0'}}>
+ <div className="small"style={{ color: '#F3C6A5'}}>
  <Icon name="shieldCheck"size={16} style={{ verticalAlign: "-0.15em", marginInlineEnd: 6 }} /> <strong>{isAr ? 'مبدأ ترشيد المضادات (Stewardship):': 'Stewardship Principle:'}</strong>{''}
  {pick(config.stewardshipNote, lang)}
  </div>
@@ -418,7 +418,7 @@ function TriageCardWidget({
  </span>
  </div>
 
- <div className="small"style={{ color: '#e2e8f0'}}>
+ <div className="small"style={{ color: '#F9E4D8'}}>
  <strong>{isAr ? 'الشكوى الرئيسية:': 'Chief Complaint:'}</strong> {pick(config.chiefComplaint, lang)}
  </div>
 
@@ -480,7 +480,7 @@ function NursingChecklistWidget({
  </span>
  </div>
 
- <div className="small"style={{ color: '#e0f2fe'}}>
+ <div className="small"style={{ color: '#F9E4D8'}}>
  <strong>{isAr ? 'سياق الحالة التدريبية:': 'Clinical Scenario Context:'}</strong>{''}
  {pick(config.patientContext, lang)}
  </div>
@@ -497,7 +497,7 @@ function NursingChecklistWidget({
  ))}
  </div>
 
- <div className="small"style={{ color: '#a7f3d0'}}>
+ <div className="small"style={{ color: '#F3C6A5'}}>
  <Icon name="shieldCheck"size={16} style={{ verticalAlign: "-0.15em", marginInlineEnd: 6 }} /> <strong>{isAr ? 'القاعدة المهنية:': 'Safety Standard:'}</strong>{''}
  {pick(config.safetyPrinciple, lang)}
  </div>
@@ -1654,7 +1654,7 @@ function Cartoon3DGameInner({ config, uid, initial, remote, localOffer }: InnerG
  </button>
  </div>
 
- <p className="small muted"style={{ margin: 0, color: '#94a3b8'}}>
+ <p className="small muted"style={{ margin: 0, color: '#A98A6D'}}>
  {isAr
  ? `تُفتح المهمة ١ تلقائياً، وتُفتح كل مهمة تالية فور إتمام المهمة السابقة. ${
  uid
@@ -2040,7 +2040,7 @@ function Cartoon3DGameInner({ config, uid, initial, remote, localOffer }: InnerG
  : 'Inspect Now'}
  </button>
  </div>
- <div className="small"style={{ color: solved ? '#bbf7d0': '#94a3b8'}}>
+ <div className="small"style={{ color: solved ? '#bbf7d0': '#A98A6D'}}>
  {solved
  ? pick(prop.completionClueSummary, lang)
  : isAr
@@ -2470,7 +2470,7 @@ function Cartoon3DGameInner({ config, uid, initial, remote, localOffer }: InnerG
  <button
  type="button"
  className="btn"
- style={{ background: '#0284c7', borderColor: '#0284c7'}}
+ style={{ background: '#84301A', borderColor: '#84301A'}}
  onClick={() => startMission(nextM.id, true)}
  >
  {''}
@@ -2500,9 +2500,9 @@ function Cartoon3DGameInner({ config, uid, initial, remote, localOffer }: InnerG
  html.game-mode body .ms-page .ms-topbar,
  html.game-mode body .ms-page .ms-objective-bar { display: none !important; }
  html.game-mode body .ms-page .c3d-cinematic-banner { top: 48px !important; }
- html.game-mode body .ms-page .ms-gm-bar { height: 40px !important; background: #061326e6 !important; border: 1px solid #2b5275 !important; border-radius: 12px !important; padding: 0 10px !important; box-sizing: border-box !important; display: flex !important; position: fixed !important; top: max(6px, env(safe-area-inset-top, 0px)) !important; left: max(6px, env(safe-area-inset-left, 0px)) !important; right: max(6px, env(safe-area-inset-right, 0px)) !important; z-index: 9990 !important; align-items: center !important; gap: 10px !important; }
- html.game-mode body .ms-page .ms-gm-bar strong { flex: 1 1 auto !important; min-width: 0 !important; font-size: .86rem !important; white-space: nowrap !important; overflow: hidden !important; text-overflow: ellipsis !important; color: #eaf4ff !important; }
- html.game-mode body .ms-page .ms-gm-progress { flex: 0 0 auto !important; font-size: .74rem !important; font-weight: 700 !important; color: #bfe3ff !important; background: #0b2440e6 !important; border: 1px solid #2b5275 !important; border-radius: 10px !important; padding: 5px 9px !important; }
+ html.game-mode body .ms-page .ms-gm-bar { height: 40px !important; background: #241610e6 !important; border: 1px solid #84301A !important; border-radius: 12px !important; padding: 0 10px !important; box-sizing: border-box !important; display: flex !important; position: fixed !important; top: max(6px, env(safe-area-inset-top, 0px)) !important; left: max(6px, env(safe-area-inset-left, 0px)) !important; right: max(6px, env(safe-area-inset-right, 0px)) !important; z-index: 9990 !important; align-items: center !important; gap: 10px !important; }
+ html.game-mode body .ms-page .ms-gm-bar strong { flex: 1 1 auto !important; min-width: 0 !important; font-size: .86rem !important; white-space: nowrap !important; overflow: hidden !important; text-overflow: ellipsis !important; color: #FBF3E9 !important; }
+ html.game-mode body .ms-page .ms-gm-progress { flex: 0 0 auto !important; font-size: .74rem !important; font-weight: 700 !important; color: #F3C6A5 !important; background: #3A2113e6 !important; border: 1px solid #84301A !important; border-radius: 10px !important; padding: 5px 9px !important; }
  html.game-mode body .ms-page .ms-game-exit-fab { flex: 0 0 auto !important; display: inline-flex !important; align-items: center !important; justify-content: center !important; min-width: 104px !important; height: 34px !important; border-radius: 11px !important; border: 1px solid #f87171 !important; background: #7f1d1d !important; color: #fff !important; font-size: .78rem !important; font-weight: 800 !important; }
  html body .ms-wrapper.ms-immersive .ms-viewport {
  flex: 1 1 0% !important;

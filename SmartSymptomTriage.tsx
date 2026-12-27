@@ -216,7 +216,7 @@ export default function SmartSymptomTriage() {
  <section
  className="card"
  style={{
- background: 'linear-gradient(135deg, #0D1F38 0%, #0f766e 50%, #138866 100%)',
+ background: 'linear-gradient(135deg, #3A2113 0%, #5C3420 50%, #84301A 100%)',
  color: '#ffffff',
  borderRadius: '20px',
  padding: '28px 24px',
@@ -227,7 +227,7 @@ export default function SmartSymptomTriage() {
  <span style={{ background: 'rgba(255,255,255,0.2)', padding: '6px 14px', borderRadius: '30px', fontSize: '0.84rem', fontWeight: 700, color: '#CFD29D'}}>
  {tr(lang, 'الفرز الإكلينيكي الذكي وتوجيه المريض للتخصص الصحيح', 'Smart Clinical Symptom Triage & Specialty Finder')}
  </span>
- <Link to="/clinics"className="btn small"style={{ background: '#ffffff', color: '#0D1F38', fontWeight: 800, textDecoration: 'none', borderRadius: '20px'}}>
+ <Link to="/clinics"className="btn small"style={{ background: '#ffffff', color: '#3A2113', fontWeight: 800, textDecoration: 'none', borderRadius: '20px'}}>
  {tr(lang, 'العودة لمجمع العيادات (20 عيادة)', 'Back to Clinics Hub')}
  </Link>
  </div>
@@ -245,7 +245,7 @@ export default function SmartSymptomTriage() {
  </section>
 
  {/* Step 1: Select Body Region */}
- <h2 style={{ fontSize: '1.2rem', fontWeight: 900, color: '#0D1F38', margin: '0 0 12px'}}>
+ <h2 style={{ fontSize: '1.2rem', fontWeight: 900, color: '#3A2113', margin: '0 0 12px'}}>
  الخطوة ١: اختر مكان العرض أو الألم في الجسم:
  </h2>
  <section style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(170px, 1fr))', gap: '10px', marginBottom: '24px'}}>
@@ -267,9 +267,9 @@ export default function SmartSymptomTriage() {
  textAlign: isAr ? 'right': 'left',
  padding: '14px',
  borderRadius: '14px',
- border: sel ? '2px solid #138866': '1px solid var(--line)',
- background: sel ? 'linear-gradient(135deg, #0D1F38 0%, #138866 100%)': '#ffffff',
- color: sel ? '#ffffff': '#0f172a',
+ border: sel ? '2px solid #84301A': '1px solid var(--line)',
+ background: sel ? 'linear-gradient(135deg, #3A2113 0%, #84301A 100%)': '#ffffff',
+ color: sel ? '#ffffff': '#241610',
  cursor: 'pointer',
  }}
  >
@@ -282,7 +282,7 @@ export default function SmartSymptomTriage() {
  </section>
 
  {/* Step 2: Matching Scenarios & Direct Clinic Routing */}
- <h2 style={{ fontSize: '1.2rem', fontWeight: 900, color: '#0D1F38', margin: '0 0 12px'}}>
+ <h2 style={{ fontSize: '1.2rem', fontWeight: 900, color: '#3A2113', margin: '0 0 12px'}}>
  <Icon name="search"size={15} style={{ verticalAlign: "-0.15em"}} /> الخطوة ٢: قارن وصف حالتك بالسيناريوهات الطبية التالية:
  </h2>
  <div style={{ display: 'grid', gap: '18px', marginBottom: '28px'}}>
@@ -304,12 +304,12 @@ export default function SmartSymptomTriage() {
  <span style={{ background: badgeBg, color: badgeColor, fontWeight: 900, fontSize: '0.84rem', padding: '5px 14px', borderRadius: '20px'}}>
  {badgeLabel}
  </span>
- <span style={{ background: '#f1f5f9', color: '#0D1F38', fontWeight: 800, fontSize: '0.82rem', padding: '4px 12px', borderRadius: '8px'}}>
+ <span style={{ background: '#FBF3E9', color: '#3A2113', fontWeight: 800, fontSize: '0.82rem', padding: '4px 12px', borderRadius: '8px'}}>
  ‍ التخصص المطلوب: {sc.recommendedSpecialtyAr}
  </span>
  </div>
 
- <h3 style={{ margin: '0 0 6px', fontSize: '1.22rem', fontWeight: 900, color: '#0D1F38'}}>
+ <h3 style={{ margin: '0 0 6px', fontSize: '1.22rem', fontWeight: 900, color: '#3A2113'}}>
  «{sc.symptomTitleAr}»
  </h3>
  <p className="small muted"style={{ margin: '0 0 12px', fontWeight: 700 }}>
@@ -317,7 +317,7 @@ export default function SmartSymptomTriage() {
  </p>
 
  <div style={{ background: 'var(--tint)', padding: '12px', borderRadius: '10px', marginBottom: '10px'}}>
- <b style={{ color: '#0D1F38', fontSize: '0.9rem'}}> الاحتمال الطبي الأقرب: </b>
+ <b style={{ color: '#3A2113', fontSize: '0.9rem'}}> الاحتمال الطبي الأقرب: </b>
  <span style={{ fontWeight: 800, color: borderColor, fontSize: '0.92rem'}}>{sc.possibleConditionAr}</span>
  </div>
 
@@ -325,14 +325,14 @@ export default function SmartSymptomTriage() {
  <b style={{ color: isEr ? '#991b1b': '#166534', fontSize: '0.88rem', display: 'block', marginBottom: '2px'}}>
  التصرف السليم الآن:
  </b>
- <span className="small"style={{ color: '#1e293b', fontWeight: 700, lineHeight: 1.55 }}>{sc.firstActionAr}</span>
+ <span className="small"style={{ color: '#3A2113', fontWeight: 700, lineHeight: 1.55 }}>{sc.firstActionAr}</span>
  </div>
 
  <Link
  to={sc.targetClinicLink}
  className="btn small"
  style={{
- background: '#0D1F38',
+ background: '#3A2113',
  color: '#ffffff',
  fontWeight: 800,
  textDecoration: 'none',

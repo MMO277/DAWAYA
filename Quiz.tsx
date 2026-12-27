@@ -381,7 +381,7 @@ export default function Quiz() {
  </p>
 
  {canEditLive && (
- <div className="card"style={{ border: '2px dashed #0284c7', background: 'var(--tint)'}}>
+ <div className="card"style={{ border: '2px dashed #84301A', background: 'var(--tint)'}}>
  <div className="head"style={{ flexWrap: 'wrap', gap: '8px'}}>
  <div>
  <b> {tr(lang, 'وضع المحرر/الأدمن: تعديل وإضافة أسئلة الاختبار والاستبيان', 'Editor Mode: Manage Quiz & Survey Questions')}</b>
@@ -426,7 +426,7 @@ export default function Quiz() {
  <strong style={{ color: d.color, fontSize: '1.1rem'}}>
  {lang === 'ar'? d.labelAr : lang === 'fr'? d.labelFr : lang === 'es'? d.labelEs : d.labelEn}
  </strong>
- <span style={{ fontSize: '0.8rem', color: '#64748b'}}>
+ <span style={{ fontSize: '0.8rem', color: '#7A5C44'}}>
  ({d.count} {tr(lang, 'سؤال', 'questions', 'questions', 'preguntas')})
  </span>
  {best > 0 && (
@@ -435,7 +435,7 @@ export default function Quiz() {
  </span>
  )}
  </div>
- <p style={{ margin: '4px 0 0', fontSize: '0.88rem', color: '#475569'}}>
+ <p style={{ margin: '4px 0 0', fontSize: '0.88rem', color: '#6B4E36'}}>
  {lang === 'ar'? d.descAr : lang === 'fr'? d.descFr : lang === 'es'? d.descEs : d.descEn}
  </p>
  </div>
@@ -450,7 +450,7 @@ export default function Quiz() {
  className="card stack"
  style={{
  marginTop: '12px',
- border: '1.5px solid rgba(14, 154, 167, 0.4)',
+ border: '1.5px solid rgba(132, 48, 26, 0.4)',
  background: 'linear-gradient(145deg, var(--card-bg) 0%, var(--tint) 100%)',
  }}
  >
@@ -536,7 +536,7 @@ export default function Quiz() {
  type="button"
  className="btn small"
  onClick={() => setActiveCertificate(c)}
- style={{ background: '#0b3c5d', borderColor: '#0b3c5d', color: '#fde047'}}
+ style={{ background: '#3A2113', borderColor: '#3A2113', color: '#fde047'}}
  >
  {tr(lang, 'عرض وتحميل الشهادة', 'View & Download', 'Voir & Télécharger', 'Ver y Descargar')}
  </button>
@@ -613,7 +613,7 @@ export default function Quiz() {
  <span style={{ fontSize: '1.6rem', fontWeight: 800, color: passed ? '#15803d': '#92400e'}}>
  {score}/{total}
  </span>
- <span style={{ fontSize: '0.8rem', color: '#64748b'}}>{pct}%</span>
+ <span style={{ fontSize: '0.8rem', color: '#7A5C44'}}>{pct}%</span>
  </div>
 
  <span
@@ -631,7 +631,7 @@ export default function Quiz() {
 
  {/* Saved indicator */}
  {saved && (
- <p style={{ fontSize: '0.8rem', color: '#0f766e', fontWeight: 600, margin: '4px 0 8px'}}>
+ <p style={{ fontSize: '0.8rem', color: '#5C3420', fontWeight: 600, margin: '4px 0 8px'}}>
  {''}
  {tr(
  lang,
@@ -648,7 +648,7 @@ export default function Quiz() {
  {passed && latestEarnedCert && (
  <div
  style={{
- background: 'linear-gradient(135deg, #061a29 0%, #0b3c5d 100%)',
+ background: 'linear-gradient(135deg, #241610 0%, #3A2113 100%)',
  color: '#ffffff',
  padding: '18px',
  borderRadius: '14px',
@@ -656,14 +656,14 @@ export default function Quiz() {
  margin: '8px auto 16px',
  maxWidth: '480px',
  width: '100%',
- boxShadow: '0 10px 25px rgba(11, 60, 93, 0.25)',
+ boxShadow: '0 10px 25px rgba(58, 33, 19, 0.25)',
  }}
  >
  <div style={{ fontSize: '2rem', marginBottom: '4px'}}><Icon name="star"size={18} /></div>
  <h3 style={{ margin: '0 0 6px', color: '#fde047', fontSize: '1.08rem'}}>
  {tr(lang, 'شهادة سفير الأمان والوعي الدوائي (دوايا | DAWAYA) جاهزة!', 'Your Stewardship Ambassador Certificate is Ready!', 'Votre Certificat d’Ambassadeur est Prêt !', '¡Tu Certificado de Embajador está Listo!')}
  </h3>
- <p style={{ margin: '0 0 12px', fontSize: '0.84rem', color: '#cbd5e1'}}>
+ <p style={{ margin: '0 0 12px', fontSize: '0.84rem', color: '#F3C6A5'}}>
  {tr(
  lang,
  'افتح شهادتك الرسمية بالاسم ورمز الـ QR وحمّلها كصورة عالية الجودة أو شاركها مع أصدقائك:',
@@ -679,7 +679,7 @@ export default function Quiz() {
  style={{
  background: '#fbbf24',
  borderColor: '#fbbf24',
- color: '#041018',
+ color: '#1D120C',
  fontWeight: 800,
  width: '100%',
  }}
@@ -702,7 +702,7 @@ export default function Quiz() {
  type="button"
  className="btn"
  onClick={handleBackToPick}
- style={{ background: '#f1f5f9', color: '#334155', border: '1px solid #cbd5e1'}}
+ style={{ background: '#FBF3E9', color: '#5C3420', border: '1px solid #F3C6A5'}}
  >
  {tr(lang, 'قائمة المستويات وشهاداتي المحفوظة', 'Levels & My Saved Certificates', 'Niveaux & Mes Certificats', 'Niveles y Mis Certificados')}
  </button>
@@ -743,12 +743,12 @@ export default function Quiz() {
  style={{
  padding: '14px',
  background: '#fff',
- border: '1px solid #e2e8f0',
+ border: '1px solid #F9E4D8',
  borderRadius: '10px',
  textAlign: isAr ? 'right': 'left',
  }}
  >
- <p style={{ fontWeight: 700, margin: '0 0 8px', color: '#1e293b', fontSize: '0.95rem'}}>
+ <p style={{ fontWeight: 700, margin: '0 0 8px', color: '#3A2113', fontSize: '0.95rem'}}>
  {pick(w.question.q, lang)}
  </p>
  <p style={{ margin: '0 0 4px', color: '#dc2626', fontSize: '0.88rem'}}>
@@ -762,15 +762,15 @@ export default function Quiz() {
  <div
  style={{
  padding: '10px 12px',
- background: '#f0f9ff',
+ background: '#FBF3E9',
  borderRadius: '8px',
- border: '1px solid #bae6fd',
+ border: '1px solid #F3C6A5',
  }}
  >
- <b style={{ color: '#0369a1', fontSize: '0.82rem'}}>
+ <b style={{ color: '#84301A', fontSize: '0.82rem'}}>
  {tr(lang, 'التوضيح الطبي:', 'Clinical Explanation:', 'Explication médicale :', 'Explicación clínica:')}
  </b>
- <p style={{ margin: '4px 0 0', fontSize: '0.85rem', color: '#0c4a6e', lineHeight: 1.6 }}>
+ <p style={{ margin: '4px 0 0', fontSize: '0.85rem', color: '#5C3420', lineHeight: 1.6 }}>
  {pick(w.question.why, lang)}
  </p>
  </div>
@@ -815,12 +815,12 @@ export default function Quiz() {
  onClick={handleBackToPick}
  style={{
  background: 'none',
- border: '1px solid #cbd5e1',
+ border: '1px solid #F3C6A5',
  borderRadius: '8px',
  padding: '5px 12px',
  cursor: 'pointer',
  fontSize: '0.85rem',
- color: '#64748b',
+ color: '#7A5C44',
  }}
  >
  {isAr ? '← رجوع': '← Back'}
@@ -841,7 +841,7 @@ export default function Quiz() {
  </div>
 
  {/* Progress bar */}
- <div style={{ background: '#e2e8f0', borderRadius: '99px', height: '8px', overflow: 'hidden'}}>
+ <div style={{ background: '#F9E4D8', borderRadius: '99px', height: '8px', overflow: 'hidden'}}>
  <div
  style={{
  height: '100%',
@@ -935,7 +935,7 @@ export default function Quiz() {
  <span
  style={{
  fontWeight: 700,
- color: borderColor === 'var(--line)'? '#94a3b8': borderColor,
+ color: borderColor === 'var(--line)'? '#A98A6D': borderColor,
  flexShrink: 0,
  }}
  >
@@ -953,14 +953,14 @@ export default function Quiz() {
  marginTop: '16px',
  padding: '14px 16px',
  borderRadius: '10px',
- border: '1px solid #bae6fd',
- background: '#f0f9ff',
+ border: '1px solid #F3C6A5',
+ background: '#FBF3E9',
  }}
  >
- <b style={{ color: '#0369a1', display: 'block', marginBottom: '6px', fontSize: '0.9rem'}}>
+ <b style={{ color: '#84301A', display: 'block', marginBottom: '6px', fontSize: '0.9rem'}}>
  {tr(lang, 'التوضيح الطبي:', 'Clinical Explanation:', 'Explication médicale :', 'Explicación clínica:')}
  </b>
- <p style={{ margin: 0, fontSize: '0.9rem', color: '#0c4a6e', lineHeight: 1.65 }}>
+ <p style={{ margin: 0, fontSize: '0.9rem', color: '#5C3420', lineHeight: 1.65 }}>
  {pick(q.why, lang)}
  </p>
  </div>

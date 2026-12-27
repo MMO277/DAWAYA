@@ -249,32 +249,32 @@ export function renderPage(html, page) {
 /** Shared inline styling so the server-rendered block is readable before any CSS loads. */
 export const SSR_STYLE = `
 <style>
-  .dw-ssr{max-width:820px;margin:0 auto;padding:20px 18px 40px;font-family:'IBM Plex Sans Arabic','IBM Plex Sans Arabic Fallback',system-ui,-apple-system,'Segoe UI',Tahoma,Arial,sans-serif;color:#0F172A;background:#F8FAFC;line-height:1.85;direction:rtl;text-align:right}
-  .dw-ssr a{color:#0F7659;text-decoration:none}
+  .dw-ssr{max-width:820px;margin:0 auto;padding:20px 18px 40px;font-family:'IBM Plex Sans Arabic','IBM Plex Sans Arabic Fallback',system-ui,-apple-system,'Segoe UI',Tahoma,Arial,sans-serif;color:#241610;background:#FBF3E9;line-height:1.85;direction:rtl;text-align:right}
+  .dw-ssr a{color:#5C3420;text-decoration:none}
   .dw-ssr a:hover{text-decoration:underline}
-  .dw-ssr h1{font-size:1.6rem;line-height:1.4;margin:6px 0 12px;color:#0B2535}
-  .dw-ssr h2{font-size:1.15rem;margin:26px 0 10px;color:#0B2535}
-  .dw-ssr .dw-ssr-lead{font-size:1.02rem;color:#334155;margin:0 0 18px}
-  .dw-ssr .dw-ssr-crumbs{font-size:.85rem;color:#64748B;margin-bottom:8px}
-  .dw-ssr table{width:100%;border-collapse:collapse;margin:14px 0;background:#fff;border:1px solid #E2E8F0;border-radius:12px;overflow:hidden}
-  .dw-ssr th,.dw-ssr td{padding:9px 12px;border-bottom:1px solid #E2E8F0;font-size:.95rem;text-align:right;vertical-align:top}
-  .dw-ssr th{background:#F1F5F9;font-weight:700;width:38%;color:#0B2535}
+  .dw-ssr h1{font-size:1.6rem;line-height:1.4;margin:6px 0 12px;color:#241610}
+  .dw-ssr h2{font-size:1.15rem;margin:26px 0 10px;color:#241610}
+  .dw-ssr .dw-ssr-lead{font-size:1.02rem;color:#5C3420;margin:0 0 18px}
+  .dw-ssr .dw-ssr-crumbs{font-size:.85rem;color:#7A5C44;margin-bottom:8px}
+  .dw-ssr table{width:100%;border-collapse:collapse;margin:14px 0;background:#fff;border:1px solid #F9E4D8;border-radius:12px;overflow:hidden}
+  .dw-ssr th,.dw-ssr td{padding:9px 12px;border-bottom:1px solid #F9E4D8;font-size:.95rem;text-align:right;vertical-align:top}
+  .dw-ssr th{background:#FBF3E9;font-weight:700;width:38%;color:#241610}
   .dw-ssr ul{padding-inline-start:20px;margin:10px 0}
   .dw-ssr li{margin-bottom:7px}
-  .dw-ssr .dw-ssr-price{font-size:1.15rem;font-weight:800;color:#0F7659}
-  .dw-ssr .dw-ssr-note{font-size:.88rem;color:#475569;background:#FFFBEB;border:1px solid #FDE68A;border-radius:12px;padding:12px 14px;margin:20px 0}
-  .dw-ssr h3{font-size:1rem;margin:18px 0 6px;color:#0B2535}
-  .dw-ssr thead th{background:#E8EEF5;font-size:.88rem;width:auto}
+  .dw-ssr .dw-ssr-price{font-size:1.15rem;font-weight:800;color:#5C3420}
+  .dw-ssr .dw-ssr-note{font-size:.88rem;color:#6B4E36;background:#FFFBEB;border:1px solid #FDE68A;border-radius:12px;padding:12px 14px;margin:20px 0}
+  .dw-ssr h3{font-size:1rem;margin:18px 0 6px;color:#241610}
+  .dw-ssr thead th{background:#F9E4D8;font-size:.88rem;width:auto}
   .dw-ssr .dw-ssr-prices td:first-child{font-weight:700}
-  .dw-ssr .dw-ssr-meta{font-size:.78rem;color:#64748B;margin-top:3px;line-height:1.5}
+  .dw-ssr .dw-ssr-meta{font-size:.78rem;color:#7A5C44;margin-top:3px;line-height:1.5}
   .dw-ssr .dw-ssr-st{white-space:nowrap}
   .dw-ssr .dw-ssr-prices td:last-child{white-space:nowrap}
-  .dw-ssr .dw-ssr-src{font-size:.85rem;color:#475569}
+  .dw-ssr .dw-ssr-src{font-size:.85rem;color:#6B4E36}
   .dw-ssr .dw-ssr-src li{margin-bottom:6px}
   .dw-ssr table{table-layout:auto;word-break:break-word}
   @media (max-width:480px){.dw-ssr{padding:16px 12px 34px}.dw-ssr th,.dw-ssr td{padding:7px 8px;font-size:.87rem}.dw-ssr h1{font-size:1.35rem}}
   .dw-ssr .dw-ssr-links{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
-  .dw-ssr .dw-ssr-links a{border:1px solid #CBD5E1;border-radius:999px;padding:6px 14px;font-size:.9rem;background:#fff}
+  .dw-ssr .dw-ssr-links a{border:1px solid #F3C6A5;border-radius:999px;padding:6px 14px;font-size:.9rem;background:#fff}
 </style>`;
 
 export function articleWrap(inner) {

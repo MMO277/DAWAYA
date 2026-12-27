@@ -61,12 +61,12 @@ export function PublicPartnerCard({
 
  const borderTopStyle =
  disp.cardDesign === 'featured_teal'
- ? '4px solid #0d9488'
+ ? '4px solid #84301A'
  : disp.cardDesign === 'highlight_navy'
- ? '4px solid #0284c7'
+ ? '4px solid #84301A'
  : isFeatured
- ? '4px solid #0d9488'
- : '3px solid var(--line, #cbd5e1)';
+ ? '4px solid #84301A'
+ : '3px solid var(--line, #F3C6A5)';
 
  const govLabels = partner.supportedGovernorates
  .slice(0, 4)
@@ -100,9 +100,9 @@ export function PublicPartnerCard({
  padding: compact ? '14px': '18px',
  background:
  disp.cardDesign === 'highlight_navy'
- ? 'linear-gradient(180deg, rgba(2,132,199,0.05) 0%, var(--card-bg, #fff) 100%)'
+ ? 'linear-gradient(180deg, rgba(132, 48, 26, 0.05) 0%, var(--card-bg, #fff) 100%)'
  : disp.cardDesign === 'featured_teal'
- ? 'linear-gradient(180deg, rgba(13,148,136,0.06) 0%, var(--card-bg, #fff) 100%)'
+ ? 'linear-gradient(180deg, rgba(132, 48, 26, 0.06) 0%, var(--card-bg, #fff) 100%)'
  : 'var(--card-bg, #fff)',
  }}
  >
@@ -115,7 +115,7 @@ export function PublicPartnerCard({
  borderRadius: '10px',
  overflow: 'hidden',
  marginBottom: '12px',
- background: '#0f172a',
+ background: '#241610',
  }}
  >
  <img
@@ -185,8 +185,8 @@ export function PublicPartnerCard({
  <span
  className="badge"
  style={{
- background: '#ccfbf1',
- color: '#0f766e',
+ background: '#F9E4D8',
+ color: '#5C3420',
  fontSize: '0.72rem',
  fontWeight: 700,
  }}
@@ -205,8 +205,8 @@ export function PublicPartnerCard({
  width: '54px',
  height: '54px',
  borderRadius: '12px',
- border: '1px solid var(--line, #e2e8f0)',
- background: '#f8fafc',
+ border: '1px solid var(--line, #F9E4D8)',
+ background: '#FBF3E9',
  display: 'flex',
  alignItems: 'center',
  justifyContent: 'center',
@@ -229,7 +229,7 @@ export function PublicPartnerCard({
  <div style={{ flex: 1 }}>
  <h3 style={{ margin: 0, fontSize: '1.12rem'}}>{displayName}</h3>
  {tagline ? (
- <p className="small"style={{ margin: '2px 0 0', color: '#0d9488', fontWeight: 600 }}>
+ <p className="small"style={{ margin: '2px 0 0', color: '#84301A', fontWeight: 600 }}>
  {tagline}
  </p>
  ) : (
@@ -254,12 +254,12 @@ export function PublicPartnerCard({
  marginTop: '10px',
  padding: '8px 12px',
  borderRadius: '8px',
- background: 'rgba(16, 185, 129, 0.1)',
- border: '1px dashed #10b981',
+ background: 'rgba(132, 48, 26, 0.1)',
+ border: '1px dashed #84301A',
  fontSize: '0.82rem',
  }}
  >
- <strong style={{ color:'#047857'}}> {offerTitle}</strong>
+ <strong style={{ color:'#5C3420'}}> {offerTitle}</strong>
  {disp.specialOfferCode && (
  <code
  dir="ltr"
@@ -284,8 +284,8 @@ export function PublicPartnerCard({
  <span
  className="badge"
  style={{
- background: partner.deliveryAvailable ? '#dcfce7': '#f1f5f9',
- color: partner.deliveryAvailable ? '#166534': '#475569',
+ background: partner.deliveryAvailable ? '#dcfce7': '#FBF3E9',
+ color: partner.deliveryAvailable ? '#166534': '#6B4E36',
  fontWeight: 600,
  }}
  >
@@ -295,7 +295,7 @@ export function PublicPartnerCard({
  ?'استلام من الفرع':'In-Branch Pickup'}
  </span>
  {partner.is24Hours && (
- <span className="badge"style={{ background: '#e0f2fe', color: '#0369a1', fontWeight: 700 }}>
+ <span className="badge"style={{ background: '#F9E4D8', color: '#84301A', fontWeight: 700 }}>
  24/7
  </span>
  )}
@@ -347,7 +347,7 @@ export function PublicPartnerCard({
  style={{
  gap: '8px',
  paddingTop: '10px',
- borderTop: '1px solid var(--line, #f1f5f9)',
+ borderTop: '1px solid var(--line, #FBF3E9)',
  marginTop: '4px',
  }}
  >
@@ -365,7 +365,7 @@ export function PublicPartnerCard({
  <a
  href={`tel:${(partner.hotline || partner.phone).replace(/\s+/g, '')}`}
  className="btn small"
- style={{ flex: '1 1 130px', textAlign: 'center', background: '#0D1F38', borderColor: '#0D1F38', color: '#CFD29D', fontWeight: 900 }}
+ style={{ flex: '1 1 130px', textAlign: 'center', background: '#3A2113', borderColor: '#3A2113', color: '#CFD29D', fontWeight: 900 }}
  >
  {isAr ? `اتصل (${partner.hotline || partner.phone})`: `Call (${partner.hotline || partner.phone})`}
  </a>

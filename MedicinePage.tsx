@@ -140,7 +140,7 @@ function MedicinePackageStudioCard({
  strength,
  dosageForm,
  manufacturer,
- accentColor = '#0a6b4e',
+ accentColor = '#5C3420',
 }: {
  brandEn: string;
  brandAr: string;
@@ -171,8 +171,8 @@ function MedicinePackageStudioCard({
  width: '158px',
  minHeight: '142px',
  borderRadius: '18px',
- background: '#f8fafc',
- border: '1.5px solid #cbd5e1',
+ background: '#FBF3E9',
+ border: '1.5px solid #F3C6A5',
  padding: '12px 10px',
  display: 'flex',
  flexDirection: 'column',
@@ -180,18 +180,18 @@ function MedicinePackageStudioCard({
  justifyContent: 'center',
  position: 'relative',
  flexShrink: 0,
- boxShadow: '0 8px 20px rgba(13, 31, 56, 0.08)',
+ boxShadow: '0 8px 20px rgba(58, 33, 19, 0.08)',
  }}
  >
  <svg width="132"height="104"viewBox="0 0 132 104"fill="none"aria-hidden="true">
  {isDevice ? (
  <>
- <rect x="24"y="14"width="84"height="78"rx="14"fill="#ffffff"stroke="#0284c7"strokeWidth="2.2"/>
- <rect x="34"y="24"width="64"height="34"rx="6"fill="#e0f2fe"stroke="#38bdf8"strokeWidth="1.5"/>
- <text x="66"y="42"textAnchor="middle"fill="#0D1F38"fontSize="8.5"fontWeight="900"fontFamily="system-ui, sans-serif">
+ <rect x="24"y="14"width="84"height="78"rx="14"fill="#ffffff"stroke="#84301A"strokeWidth="2.2"/>
+ <rect x="34"y="24"width="64"height="34"rx="6"fill="#F9E4D8"stroke="#B84A26"strokeWidth="1.5"/>
+ <text x="66"y="42"textAnchor="middle"fill="#3A2113"fontSize="8.5"fontWeight="900"fontFamily="system-ui, sans-serif">
  {shortBrand.slice(0, 12)}
  </text>
- <text x="66"y="53"textAnchor="middle"fill="#0369a1"fontSize="7.2"fontWeight="800"fontFamily="system-ui, sans-serif">
+ <text x="66"y="53"textAnchor="middle"fill="#84301A"fontSize="7.2"fontWeight="800"fontFamily="system-ui, sans-serif">
  {shortStr || 'DIGITAL'}
  </text>
  <circle cx="66"cy="74"r="9"fill={accentColor} />
@@ -199,15 +199,15 @@ function MedicinePackageStudioCard({
  </>
  ) : isPumpOrWash ? (
  <>
- <path d="M58 10H74V22H58V10Z"fill="#0D1F38"/>
- <path d="M66 6H86L92 12"stroke="#0D1F38"strokeWidth="3.5"strokeLinecap="round"/>
- <rect x="38"y="22"width="56"height="72"rx="12"fill="#e0f2fe"stroke="#0284c7"strokeWidth="2"/>
+ <path d="M58 10H74V22H58V10Z"fill="#3A2113"/>
+ <path d="M66 6H86L92 12"stroke="#3A2113"strokeWidth="3.5"strokeLinecap="round"/>
+ <rect x="38"y="22"width="56"height="72"rx="12"fill="#F9E4D8"stroke="#84301A"strokeWidth="2"/>
  <rect x="44"y="36"width="44"height="42"rx="6"fill="#ffffff"/>
- <text x="66"y="55"textAnchor="middle"fill="#0D1F38"fontSize="8.2"fontWeight="900"fontFamily="system-ui, sans-serif">
+ <text x="66"y="55"textAnchor="middle"fill="#3A2113"fontSize="8.2"fontWeight="900"fontFamily="system-ui, sans-serif">
  {shortBrand.slice(0, 11)}
  </text>
  {shortStr && (
- <text x="66"y="67"textAnchor="middle"fill="#0f766e"fontSize="7.2"fontWeight="800"fontFamily="system-ui, sans-serif">
+ <text x="66"y="67"textAnchor="middle"fill="#5C3420"fontSize="7.2"fontWeight="800"fontFamily="system-ui, sans-serif">
  {shortStr}
  </text>
  )}
@@ -215,7 +215,7 @@ function MedicinePackageStudioCard({
  ) : isSyrup ? (
  <>
  {/* Bottle Cap & Amber Glass Syrup Bottle */}
- <rect x="48"y="8"width="36"height="12"rx="4"fill="#0D1F38"/>
+ <rect x="48"y="8"width="36"height="12"rx="4"fill="#3A2113"/>
  <path
  d="M42 28C42 22.5 46.5 20 52 20H80C85.5 20 90 22.5 90 28V88C90 92.4 86.4 96 82 96H50C45.6 96 42 92.4 42 88V28Z"
  fill="#b45309"
@@ -224,11 +224,11 @@ function MedicinePackageStudioCard({
  />
  <rect x="44"y="38"width="44"height="42"rx="4"fill="#ffffff"/>
  <rect x="44"y="38"width="44"height="8"rx="2"fill={accentColor} />
- <text x="66"y="57"textAnchor="middle"fill="#0D1F38"fontSize="8.2"fontWeight="900"fontFamily="system-ui, sans-serif">
+ <text x="66"y="57"textAnchor="middle"fill="#3A2113"fontSize="8.2"fontWeight="900"fontFamily="system-ui, sans-serif">
  {shortBrand.slice(0, 11)}
  </text>
  {shortStr && (
- <text x="66"y="68"textAnchor="middle"fill="#0f766e"fontSize="7.2"fontWeight="800"fontFamily="system-ui, sans-serif">
+ <text x="66"y="68"textAnchor="middle"fill="#5C3420"fontSize="7.2"fontWeight="800"fontFamily="system-ui, sans-serif">
  {shortStr}
  </text>
  )}
@@ -236,15 +236,15 @@ function MedicinePackageStudioCard({
  ) : isCream ? (
  <>
  {/* Topical Cream Tube */}
- <path d="M24 28H92L84 84H32L24 28Z"fill="#ffffff"stroke="#94a3b8"strokeWidth="2"/>
+ <path d="M24 28H92L84 84H32L24 28Z"fill="#ffffff"stroke="#A98A6D"strokeWidth="2"/>
  <rect x="24"y="22"width="68"height="8"rx="2"fill={accentColor} />
- <rect x="46"y="84"width="24"height="12"rx="3"fill="#0D1F38"/>
+ <rect x="46"y="84"width="24"height="12"rx="3"fill="#3A2113"/>
  <rect x="30"y="38"width="56"height="10"rx="3"fill={accentColor} fillOpacity="0.16"/>
- <text x="58"y="46"textAnchor="middle"fill="#0D1F38"fontSize="8.5"fontWeight="900"fontFamily="system-ui, sans-serif">
+ <text x="58"y="46"textAnchor="middle"fill="#3A2113"fontSize="8.5"fontWeight="900"fontFamily="system-ui, sans-serif">
  {shortBrand.slice(0, 12)}
  </text>
  {shortStr && (
- <text x="58"y="60"textAnchor="middle"fill="#0f766e"fontSize="7.5"fontWeight="800"fontFamily="system-ui, sans-serif">
+ <text x="58"y="60"textAnchor="middle"fill="#5C3420"fontSize="7.5"fontWeight="800"fontFamily="system-ui, sans-serif">
  {shortStr}
  </text>
  )}
@@ -252,54 +252,54 @@ function MedicinePackageStudioCard({
  ) : isInj ? (
  <>
  {/* Carton + Glass Vial */}
- <rect x="14"y="18"width="68"height="72"rx="8"fill="#ffffff"stroke="#94a3b8"strokeWidth="2"/>
+ <rect x="14"y="18"width="68"height="72"rx="8"fill="#ffffff"stroke="#A98A6D"strokeWidth="2"/>
  <rect x="14"y="18"width="14"height="72"rx="6"fill={accentColor} />
- <text x="53"y="44"textAnchor="middle"fill="#0D1F38"fontSize="8"fontWeight="900"fontFamily="system-ui, sans-serif">
+ <text x="53"y="44"textAnchor="middle"fill="#3A2113"fontSize="8"fontWeight="900"fontFamily="system-ui, sans-serif">
  {shortBrand.slice(0, 10)}
  </text>
  {shortStr && (
- <text x="53"y="56"textAnchor="middle"fill="#0f766e"fontSize="7.2"fontWeight="800"fontFamily="system-ui, sans-serif">
+ <text x="53"y="56"textAnchor="middle"fill="#5C3420"fontSize="7.2"fontWeight="800"fontFamily="system-ui, sans-serif">
  {shortStr}
  </text>
  )}
- <rect x="92"y="28"width="24"height="10"rx="3"fill="#0284c7"/>
- <rect x="88"y="38"width="32"height="52"rx="6"fill="#e0f2fe"stroke="#0284c7"strokeWidth="1.8"/>
+ <rect x="92"y="28"width="24"height="10"rx="3"fill="#84301A"/>
+ <rect x="88"y="38"width="32"height="52"rx="6"fill="#F9E4D8"stroke="#84301A"strokeWidth="1.8"/>
  <rect x="90"y="52"width="28"height="24"rx="2"fill="#ffffff"/>
  </>
  ) : (
  <>
  {/* 3D Medicine Carton Box + Silver Blister Pack + Capsules */}
- <rect x="10"y="16"width="84"height="62"rx="8"fill="#ffffff"stroke="#94a3b8"strokeWidth="1.8"/>
+ <rect x="10"y="16"width="84"height="62"rx="8"fill="#ffffff"stroke="#A98A6D"strokeWidth="1.8"/>
  <path d="M10 24C10 19.58 13.58 16 18 16H26V78H18C13.58 78 10 74.42 10 70V24Z"fill={accentColor} />
- <rect x="30"y="24"width="56"height="13"rx="3.5"fill="#f1f5f9"/>
- <text x="58"y="33.5"textAnchor="middle"fill="#0D1F38"fontSize="8.2"fontWeight="900"fontFamily="system-ui, sans-serif">
+ <rect x="30"y="24"width="56"height="13"rx="3.5"fill="#FBF3E9"/>
+ <text x="58"y="33.5"textAnchor="middle"fill="#3A2113"fontSize="8.2"fontWeight="900"fontFamily="system-ui, sans-serif">
  {shortBrand.slice(0, 12)}
  </text>
  {shortStr && (
  <rect x="32"y="42"width="42"height="12"rx="6"fill={accentColor} fillOpacity="0.15"/>
  )}
  {shortStr && (
- <text x="53"y="50.5"textAnchor="middle"fill="#065f46"fontSize="7.2"fontWeight="900"fontFamily="system-ui, sans-serif">
+ <text x="53"y="50.5"textAnchor="middle"fill="#3A2113"fontSize="7.2"fontWeight="900"fontFamily="system-ui, sans-serif">
  {shortStr}
  </text>
  )}
- <rect x="32"y="60"width="34"height="4"rx="2"fill="#cbd5e1"/>
- <rect x="32"y="67"width="24"height="3.5"rx="1.75"fill="#e2e8f0"/>
+ <rect x="32"y="60"width="34"height="4"rx="2"fill="#F3C6A5"/>
+ <rect x="32"y="67"width="24"height="3.5"rx="1.75"fill="#F9E4D8"/>
 
  {/* Blister Strip on Right */}
  <g transform="rotate(6 86 24)">
- <rect x="82"y="22"width="38"height="58"rx="6"fill="#e2e8f0"stroke="#94a3b8"strokeWidth="1.5"/>
- <circle cx="93"cy="34"r="4.5"fill="#ffffff"stroke="#64748b"strokeWidth="1.2"/>
- <circle cx="109"cy="34"r="4.5"fill="#ffffff"stroke="#64748b"strokeWidth="1.2"/>
- <circle cx="93"cy="50"r="4.5"fill="#ffffff"stroke="#64748b"strokeWidth="1.2"/>
- <circle cx="109"cy="50"r="4.5"fill="#ffffff"stroke="#64748b"strokeWidth="1.2"/>
- <circle cx="93"cy="66"r="4.5"fill="#ffffff"stroke="#64748b"strokeWidth="1.2"/>
- <circle cx="109"cy="66"r="4.5"fill="#ffffff"stroke="#64748b"strokeWidth="1.2"/>
+ <rect x="82"y="22"width="38"height="58"rx="6"fill="#F9E4D8"stroke="#A98A6D"strokeWidth="1.5"/>
+ <circle cx="93"cy="34"r="4.5"fill="#ffffff"stroke="#7A5C44"strokeWidth="1.2"/>
+ <circle cx="109"cy="34"r="4.5"fill="#ffffff"stroke="#7A5C44"strokeWidth="1.2"/>
+ <circle cx="93"cy="50"r="4.5"fill="#ffffff"stroke="#7A5C44"strokeWidth="1.2"/>
+ <circle cx="109"cy="50"r="4.5"fill="#ffffff"stroke="#7A5C44"strokeWidth="1.2"/>
+ <circle cx="93"cy="66"r="4.5"fill="#ffffff"stroke="#7A5C44"strokeWidth="1.2"/>
+ <circle cx="109"cy="66"r="4.5"fill="#ffffff"stroke="#7A5C44"strokeWidth="1.2"/>
  </g>
 
  {/* Foreground Capsule */}
  <g transform="rotate(-12 36 86)">
- <rect x="20"y="80"width="34"height="13"rx="6.5"fill="#ffffff"stroke="#94a3b8"strokeWidth="1.4"/>
+ <rect x="20"y="80"width="34"height="13"rx="6.5"fill="#ffffff"stroke="#A98A6D"strokeWidth="1.4"/>
  <path d="M20 86.5C20 82.9 22.9 80 26.5 80H37V93H26.5C22.9 93 20 90.1 20 86.5Z"fill={accentColor} />
  </g>
  </>
@@ -310,7 +310,7 @@ function MedicinePackageStudioCard({
  style={{
  fontSize: '0.66rem',
  fontWeight: 800,
- color: '#475569',
+ color: '#6B4E36',
  textAlign: 'center',
  maxWidth: '140px',
  overflow: 'hidden',
@@ -988,15 +988,15 @@ export default function MedicinePage() {
  <div
  className="notice"
  style={{
- background: '#101E36',
- color: '#9AE8E8',
- borderColor: '#0a6b4e',
+ background: '#3A2113',
+ color: '#F0A173',
+ borderColor: '#5C3420',
  fontWeight: 800,
  borderRadius: '14px',
  }}
  >
  {actionToast}{''}
- <Link to="/health-profile"style={{ color: '#34d399', marginInlineStart: '8px'}}>
+ <Link to="/health-profile"style={{ color: '#B84A26', marginInlineStart: '8px'}}>
  {isAr ? 'عرض ملفي الصحي ': 'Open Health Profile '}
  </Link>
  </div>
@@ -1029,7 +1029,7 @@ export default function MedicinePage() {
  {isAr ? 'العودة لموسوعة الأدوية': 'Back to Medicines'}
  </Link>
 
- <div style={{ display: 'inline-flex', background: 'var(--tint, #f1f5f9)', padding: '4px', borderRadius: '999px', border: '1px solid var(--line, #cbd5e1)'}}>
+ <div style={{ display: 'inline-flex', background: 'var(--tint, #FBF3E9)', padding: '4px', borderRadius: '999px', border: '1px solid var(--line, #F3C6A5)'}}>
  <button
  type="button"
  onClick={() => setProMode(false)}
@@ -1037,8 +1037,8 @@ export default function MedicinePage() {
  padding: '6px 14px',
  borderRadius: '999px',
  border: 'none',
- background: !isProMode ? '#0d1f38': 'transparent',
- color: !isProMode ? '#ffffff': 'var(--ink, #0D1F38)',
+ background: !isProMode ? '#3A2113': 'transparent',
+ color: !isProMode ? '#ffffff': 'var(--ink, #3A2113)',
  fontWeight: 800,
  fontSize: '0.8rem',
  cursor: 'pointer',
@@ -1053,8 +1053,8 @@ export default function MedicinePage() {
  padding: '6px 14px',
  borderRadius: '999px',
  border: 'none',
- background: isProMode ? '#0D1F38': 'transparent',
- color: isProMode ? '#CFD29D': 'var(--ink, #0D1F38)',
+ background: isProMode ? '#3A2113': 'transparent',
+ color: isProMode ? '#CFD29D': 'var(--ink, #3A2113)',
  fontWeight: 800,
  fontSize: '0.8rem',
  cursor: 'pointer',
@@ -1072,10 +1072,10 @@ export default function MedicinePage() {
  className="card"
  style={{
  borderRadius: '24px',
- border: '1px solid #e3e8ef',
+ border: '1px solid #F9E4D8',
  background: 'var(--card-bg, #ffffff)',
  padding: '22px',
- boxShadow: '0 12px 32px rgba(13, 31, 56, 0.08)',
+ boxShadow: '0 12px 32px rgba(58, 33, 19, 0.08)',
  }}
  >
  <div
@@ -1107,9 +1107,9 @@ export default function MedicinePage() {
  gap: '5px',
  padding: '5px 11px',
  borderRadius: '999px',
- background: '#eefaf6',
- border: '1px solid #99f6e4',
- color: '#0a6b4e',
+ background: '#FBF3E9',
+ border: '1px solid #F0A173',
+ color: '#5C3420',
  fontSize: '0.74rem',
  fontWeight: 800,
  cursor: 'pointer',
@@ -1140,7 +1140,7 @@ export default function MedicinePage() {
  <div style={{ flex: '1 1 240px', minWidth: 0 }}>
  <div style={{ display: 'flex', flexWrap: 'wrap', gap: '6px', marginBottom: '8px'}}>
  {dawayaRecord && (
- <span className="badge"style={{ background: '#ecfdf5', color: '#065f46', border: '1px solid #a7f3d0', fontWeight: 800 }}>
+ <span className="badge"style={{ background: '#FBF3E9', color: '#3A2113', border: '1px solid #F3C6A5', fontWeight: 800 }}>
  {DAWAYA_CATEGORY_LABELS[dawayaRecord.therapeuticClass]?.icon}{''}
  {isAr
  ? DAWAYA_CATEGORY_LABELS[dawayaRecord.therapeuticClass]?.ar
@@ -1161,11 +1161,11 @@ export default function MedicinePage() {
  )}
  </div>
 
- <h1 style={{ margin: '0 0 4px', fontSize: 'clamp(1.35rem, 3vw, 1.85rem)', lineHeight: 1.3, color: 'var(--ink, #0D1F38)'}}>
+ <h1 style={{ margin: '0 0 4px', fontSize: 'clamp(1.35rem, 3vw, 1.85rem)', lineHeight: 1.3, color: 'var(--ink, #3A2113)'}}>
  {brandConfig ? brandConfig.h1 : name}
  </h1>
  {dawayaRecord?.brandNameEn && isAr && (
- <div dir="ltr"style={{ fontSize: '0.92rem', fontWeight: 800, color: '#0a6b4e', textAlign: 'right', marginBottom: '6px'}}>
+ <div dir="ltr"style={{ fontSize: '0.92rem', fontWeight: 800, color: '#5C3420', textAlign: 'right', marginBottom: '6px'}}>
  {dawayaRecord.brandNameEn}
  </div>
  )}
@@ -1182,29 +1182,29 @@ export default function MedicinePage() {
  gap: '8px',
  }}
  >
- <div style={{ background: 'var(--tint, #f8fafc)', padding: '8px 12px', borderRadius: '12px', border: '1px solid var(--line, #e2e8f0)'}}>
+ <div style={{ background: 'var(--tint, #FBF3E9)', padding: '8px 12px', borderRadius: '12px', border: '1px solid var(--line, #F9E4D8)'}}>
  <span className="small muted"style={{ display: 'block', fontSize: '0.72rem'}}>
  {isAr ? 'المادة الفعالة:': 'Active Ingredient:'}
  </span>
- <strong style={{ fontSize: '0.84rem', color: 'var(--ink, #0D1F38)', wordBreak: 'break-word'}}>
+ <strong style={{ fontSize: '0.84rem', color: 'var(--ink, #3A2113)', wordBreak: 'break-word'}}>
  {dawayaRecord?.genericName || idxItemSync?.g || pick(m.activeIngredients, lang) || '—'}
  </strong>
  </div>
 
- <div style={{ background: 'var(--tint, #f8fafc)', padding: '8px 12px', borderRadius: '12px', border: '1px solid var(--line, #e2e8f0)'}}>
+ <div style={{ background: 'var(--tint, #FBF3E9)', padding: '8px 12px', borderRadius: '12px', border: '1px solid var(--line, #F9E4D8)'}}>
  <span className="small muted"style={{ display: 'block', fontSize: '0.72rem'}}>
  {isAr ? 'التركيز والشكل:': 'Strength & Form:'}
  </span>
- <strong style={{ fontSize: '0.84rem', color: 'var(--ink, #0D1F38)'}}>
+ <strong style={{ fontSize: '0.84rem', color: 'var(--ink, #3A2113)'}}>
  {[dawayaRecord?.strength || idxItemSync?.s, dawayaRecord?.dosageForm || idxItemSync?.f].filter(Boolean).join('• ') || 'عبوة قياسية'}
  </strong>
  </div>
 
- <div style={{ background: 'var(--tint, #f8fafc)', padding: '8px 12px', borderRadius: '12px', border: '1px solid var(--line, #e2e8f0)'}}>
+ <div style={{ background: 'var(--tint, #FBF3E9)', padding: '8px 12px', borderRadius: '12px', border: '1px solid var(--line, #F9E4D8)'}}>
  <span className="small muted"style={{ display: 'block', fontSize: '0.72rem'}}>
  {isAr ? 'الشركة المصنعة:': 'Manufacturer:'}
  </span>
- <strong style={{ fontSize: '0.84rem', color: 'var(--ink, #0D1F38)'}}>
+ <strong style={{ fontSize: '0.84rem', color: 'var(--ink, #3A2113)'}}>
  {dawayaRecord?.manufacturer || idxItemSync?.c || (brands[0]?.brandName ? pick(brands[0].brandName, lang) : 'معتمد بوزارة الصحة')}
  </strong>
  </div>
@@ -1215,7 +1215,7 @@ export default function MedicinePage() {
  {/* Right/End: Prominent Indicative Recorded Price & Quick Savings Callout */}
  <div
  style={{
- background: '#0d1f38',
+ background: '#3A2113',
  color: '#ffffff',
  borderRadius: '18px',
  padding: '16px 20px',
@@ -1225,7 +1225,7 @@ export default function MedicinePage() {
  flexDirection: 'column',
  justifyContent: 'center',
  gap: '4px',
- boxShadow: '0 8px 22px rgba(19, 136, 102, 0.24)',
+ boxShadow: '0 8px 22px rgba(132, 48, 26, 0.24)',
  }}
  >
  {(() => {
@@ -1248,7 +1248,7 @@ export default function MedicinePage() {
  <div
  style={{
  fontSize: '0.72rem',
- color: '#ecfdf5',
+ color: '#FBF3E9',
  background: 'rgba(255,255,255,0.14)',
  padding: '3px 9px',
  borderRadius: '999px',
@@ -1275,7 +1275,7 @@ export default function MedicinePage() {
  style={{
  marginTop: '6px',
  background: '#CFD29D',
- color: '#0D1F38',
+ color: '#3A2113',
  border: 'none',
  borderRadius: '999px',
  padding: '5px 12px',
@@ -1297,7 +1297,7 @@ export default function MedicinePage() {
  padding: '12px 16px',
  borderRadius: '14px',
  background: hasSafetyIssues ? '#fef2f2': profileAssessable ? '#f0fdf4': '#fffbeb',
- border: hasSafetyIssues ? '1.5px solid #ef4444': profileAssessable ? '1.5px solid #10b981': '1.5px solid #d97706',
+ border: hasSafetyIssues ? '1.5px solid #ef4444': profileAssessable ? '1.5px solid #84301A': '1.5px solid #d97706',
  display: 'flex',
  alignItems: 'center',
  justifyContent: 'space-between',
@@ -1308,7 +1308,7 @@ export default function MedicinePage() {
  <div style={{ display: 'flex', alignItems: 'flex-start', gap: '10px', flex: 1 }}>
  <span style={{ fontSize: '1.3rem'}}>{hasSafetyIssues ? '': ''}</span>
  <div>
- <strong style={{ color: hasSafetyIssues ? '#991b1b': profileAssessable ? '#065f46': '#92400e', fontSize: '0.92rem', display: 'block'}}>
+ <strong style={{ color: hasSafetyIssues ? '#991b1b': profileAssessable ? '#3A2113': '#92400e', fontSize: '0.92rem', display: 'block'}}>
  {hasSafetyIssues
  ? isAr
  ? 'تنبيه أمان دوائي مع ملفك الصحي أو أدويتك المسجلة:'
@@ -1345,8 +1345,8 @@ export default function MedicinePage() {
  className="btn small ghost"
  style={{
  borderRadius: '999px',
- borderColor: hasSafetyIssues ? '#dc2626': profileAssessable ? '#059669': '#d97706',
- color: hasSafetyIssues ? '#991b1b': profileAssessable ? '#065f46': '#92400e',
+ borderColor: hasSafetyIssues ? '#dc2626': profileAssessable ? '#84301A': '#d97706',
+ color: hasSafetyIssues ? '#991b1b': profileAssessable ? '#3A2113': '#92400e',
  fontWeight: 800,
  }}
  >
@@ -1359,7 +1359,7 @@ export default function MedicinePage() {
  style={{
  marginTop: '14px',
  paddingTop: '14px',
- borderTop: '1px solid var(--line, #e2e8f0)',
+ borderTop: '1px solid var(--line, #F9E4D8)',
  display: 'flex',
  flexWrap: 'wrap',
  gap: '8px',
@@ -1368,7 +1368,7 @@ export default function MedicinePage() {
  <button
  type="button"
  className="btn small"
- style={{ background: '#0D1F38', borderColor: '#0D1F38', color: '#ffffff', fontWeight: 900 }}
+ style={{ background: '#3A2113', borderColor: '#3A2113', color: '#ffffff', fontWeight: 900 }}
  onClick={handleAddCurrentMedication}
  >
  {isAr ? 'أضف لأدويتي الحالية': 'Add to My Medications'}
@@ -1377,7 +1377,7 @@ export default function MedicinePage() {
  <button
  type="button"
  className="btn small"
- style={{ background: '#0a6b4e', borderColor: '#0a6b4e', color: '#ffffff', fontWeight: 900 }}
+ style={{ background: '#5C3420', borderColor: '#5C3420', color: '#ffffff', fontWeight: 900 }}
  onClick={() => {
  const el = document.getElementById('dawaya-dose-calibrator-box');
  if (el) el.scrollIntoView({ behavior: 'smooth', block: 'center'});
@@ -1390,7 +1390,7 @@ export default function MedicinePage() {
  <button
  type="button"
  className="btn small ghost"
- style={{ borderColor: '#0a6b4e', color: '#0a6b4e', fontWeight: 900 }}
+ style={{ borderColor: '#5C3420', color: '#5C3420', fontWeight: 900 }}
  onClick={() => {
  const el = document.getElementById('dawaya-alternatives-box');
  if (el) el.scrollIntoView({ behavior: 'smooth', block: 'start'});
@@ -1405,7 +1405,7 @@ export default function MedicinePage() {
  <span
  className="btn small ghost"
  aria-disabled="true"
- style={{ background: '#eef2f7', borderColor: '#cbd5e1', color: '#475569', fontWeight: 900, cursor: 'default' }}
+ style={{ background: '#FBF3E9', borderColor: '#F3C6A5', color: '#6B4E36', fontWeight: 900, cursor: 'default' }}
  >
  {isAr ? 'الطلبات غير مفعلة حاليًا': 'Ordering is not active yet'}
  </span>
@@ -1428,7 +1428,7 @@ export default function MedicinePage() {
  type="button"
  className="btn small ghost"
  onClick={handleToggleWatchlist}
- style={inWatchlist ? { background: '#0a6b4e', color: '#fff', borderColor: '#0a6b4e'} : { borderColor: '#d97706', color: '#b45309'}}
+ style={inWatchlist ? { background: '#5C3420', color: '#fff', borderColor: '#5C3420'} : { borderColor: '#d97706', color: '#b45309'}}
  >
  {inWatchlist ? ''+ (isAr ? 'قيد المتابعة ': 'Watching ') : ''+ (isAr ? 'أبلغني عند التوفر': 'Notify If Available')}
  </button>
@@ -1442,9 +1442,9 @@ export default function MedicinePage() {
  <section
  id="dawaya-alternatives-box"
  className="card"
- style={{ scrollMarginTop: '80px', borderRadius: '24px', border: '1px solid #e8ecf1', background: '#ffffff', padding: '22px 20px' }}
+ style={{ scrollMarginTop: '80px', borderRadius: '24px', border: '1px solid #F9E4D8', background: '#ffffff', padding: '22px 20px' }}
  >
- <h2 style={{ margin: '0 0 6px', fontSize: '1.28rem', color: '#0D1F38', fontWeight: 900 }}>
+ <h2 style={{ margin: '0 0 6px', fontSize: '1.28rem', color: '#3A2113', fontWeight: 900 }}>
  {isAr ? 'البدائل المتاحة' : 'Available Alternatives'}
  </h2>
  <p className="small muted" style={{ margin: 0, lineHeight: 1.8 }}>
@@ -1461,10 +1461,10 @@ export default function MedicinePage() {
  style={{
  scrollMarginTop: '80px',
  borderRadius: '24px',
- border: '1px solid #e8ecf1',
+ border: '1px solid #F9E4D8',
  background: '#ffffff',
  padding: '22px 20px',
- boxShadow: '0 14px 34px rgba(13, 33, 66, 0.06)',
+ boxShadow: '0 14px 34px rgba(58, 33, 19, 0.06)',
  }}
  >
  {/* Header of Alternatives Box */}
@@ -1494,7 +1494,7 @@ export default function MedicinePage() {
  >
  {isAr ? 'البدائل بنفس المادة الفعالة — حسب بيانات السجل': 'Same-Ingredient Alternatives — Per Catalogue Record'}
  </span>
- <h2 style={{ margin: 0, fontSize: '1.28rem', color: '#0D1F38', fontWeight: 900 }}>
+ <h2 style={{ margin: 0, fontSize: '1.28rem', color: '#3A2113', fontWeight: 900 }}>
  {isAr
  ? 'البدائل المتاحة'
  : 'Available Alternatives'}
@@ -1514,7 +1514,7 @@ export default function MedicinePage() {
  to={`/cost-saver?q=${encodeURIComponent(dawayaRecord?.brandNameEn || name)}`}
  className="btn small"
  style={{
- background: '#0D1F38',
+ background: '#3A2113',
  color: '#CFD29D',
  borderRadius: '12px',
  fontWeight: 900,
@@ -1529,7 +1529,7 @@ export default function MedicinePage() {
  {cheapestBioequivalent && (
  <div
  style={{
- background: '#0d1f38',
+ background: '#3A2113',
  color: '#ffffff',
  borderRadius: '18px',
  padding: '14px 18px',
@@ -1549,7 +1549,7 @@ export default function MedicinePage() {
  height: '44px',
  borderRadius: '12px',
  background: '#CFD29D',
- color: '#0D1F38',
+ color: '#3A2113',
  display: 'inline-flex',
  alignItems: 'center',
  justifyContent: 'center',
@@ -1561,7 +1561,7 @@ export default function MedicinePage() {
  
  </span>
  <div>
- <div style={{ fontSize: '0.78rem', color: '#a7f3d0', fontWeight: 800 }}>
+ <div style={{ fontSize: '0.78rem', color: '#F3C6A5', fontWeight: 800 }}>
  {isAr
  ? `الأوفر بسعر الوحدة — توفير ${cheapestBioequivalent.comparison.savedPct}% للوحدة (${formatUnitPrice(cheapestBioequivalent.comparison.alternativeUnitPrice, cheapestBioequivalent.comparison.kind, true)} بدلاً من ${formatUnitPrice(cheapestBioequivalent.comparison.targetUnitPrice, cheapestBioequivalent.comparison.kind, true)})`
  : `Cheapest per unit — ${cheapestBioequivalent.comparison.savedPct}% less per unit (${formatUnitPrice(cheapestBioequivalent.comparison.alternativeUnitPrice, cheapestBioequivalent.comparison.kind, false)} vs ${formatUnitPrice(cheapestBioequivalent.comparison.targetUnitPrice, cheapestBioequivalent.comparison.kind, false)})`}
@@ -1578,7 +1578,7 @@ export default function MedicinePage() {
  to={`/medicine/${cheapestBioequivalent.item.i}`}
  className="btn small"
  style={{
- background: '#10b981',
+ background: '#84301A',
  color: '#ffffff',
  border: 'none',
  borderRadius: '999px',
@@ -1635,13 +1635,13 @@ export default function MedicinePage() {
  key={eq.i}
  style={{
  background: '#ffffff',
- border: 'none', borderBottom: '1px solid #eef1f5', borderRadius: '0',
+ border: 'none', borderBottom: '1px solid #F9E4D8', borderRadius: '0',
  padding: '14px 16px',
  display: 'flex',
  flexDirection: 'column',
  justifyContent: 'space-between',
  gap: '10px',
- boxShadow: '0 4px 12px rgba(13, 31, 56, 0.04)',
+ boxShadow: '0 4px 12px rgba(58, 33, 19, 0.04)',
  }}
  >
  <div>
@@ -1652,9 +1652,9 @@ export default function MedicinePage() {
  fontWeight: 900,
  padding: '2px 9px',
  borderRadius: '999px',
- background: isCheaper ? '#dcfce7': '#f1f5f9',
- color: isCheaper ? '#166534': '#475569',
- border: isCheaper ? '1px solid #86efac': '1px solid #cbd5e1',
+ background: isCheaper ? '#dcfce7': '#FBF3E9',
+ color: isCheaper ? '#166534': '#6B4E36',
+ border: isCheaper ? '1px solid #86efac': '1px solid #F3C6A5',
  }}
  >
  {isCheaper
@@ -1672,7 +1672,7 @@ export default function MedicinePage() {
 
  <span
  style={{
- background: '#0D1F38',
+ background: '#3A2113',
  color: '#CFD29D',
  padding: '3px 10px',
  borderRadius: '999px',
@@ -1685,26 +1685,26 @@ export default function MedicinePage() {
  </span>
  </div>
 
- <strong style={{ fontSize: '1rem', color: '#0D1F38', display: 'block', lineHeight: 1.35 }}>
+ <strong style={{ fontSize: '1rem', color: '#3A2113', display: 'block', lineHeight: 1.35 }}>
  {isAr ? eq.a || eq.n : eq.n}
  </strong>
- <div dir="ltr"style={{ fontSize: '0.78rem', color: '#0a6b4e', fontWeight: 700, textAlign: isAr ? 'right': 'left'}}>
+ <div dir="ltr"style={{ fontSize: '0.78rem', color: '#5C3420', fontWeight: 700, textAlign: isAr ? 'right': 'left'}}>
  {eq.n}
  </div>
 
- <div style={{ marginTop: '6px', display: 'flex', flexWrap: 'wrap', gap: '6px', fontSize: '0.76rem', color: '#475569', fontWeight: 700 }}>
+ <div style={{ marginTop: '6px', display: 'flex', flexWrap: 'wrap', gap: '6px', fontSize: '0.76rem', color: '#6B4E36', fontWeight: 700 }}>
  {eq.s && (
- <span style={{ background: '#f8fafc', padding: '2px 8px', borderRadius: '6px', border: '1px solid #e2e8f0'}}>
+ <span style={{ background: '#FBF3E9', padding: '2px 8px', borderRadius: '6px', border: '1px solid #F9E4D8'}}>
  {eq.s}
  </span>
  )}
  {eq.f && (
- <span style={{ background: '#f8fafc', padding: '2px 8px', borderRadius: '6px', border: '1px solid #e2e8f0'}}>
+ <span style={{ background: '#FBF3E9', padding: '2px 8px', borderRadius: '6px', border: '1px solid #F9E4D8'}}>
  {eq.f}
  </span>
  )}
  {eq.c && (
- <span style={{ background: '#f8fafc', padding: '2px 8px', borderRadius: '6px', border: '1px solid #e2e8f0'}}>
+ <span style={{ background: '#FBF3E9', padding: '2px 8px', borderRadius: '6px', border: '1px solid #F9E4D8'}}>
  {eq.c}
  </span>
  )}
@@ -1720,14 +1720,14 @@ export default function MedicinePage() {
  </div>
  </div>
 
- <div style={{ display: 'flex', gap: '6px', paddingTop: '8px', borderTop: '1px dashed #e2e8f0'}}>
+ <div style={{ display: 'flex', gap: '6px', paddingTop: '8px', borderTop: '1px dashed #F9E4D8'}}>
  <Link
  to={`/medicine/${eq.i}`} onMouseEnter={() => prefetchFastDawayaMedicine(eq.i)} onTouchStart={() => prefetchFastDawayaMedicine(eq.i)}
  className="btn small"
  style={{
  flex: 1,
- background: '#0a6b4e',
- borderColor: '#0a6b4e',
+ background: '#5C3420',
+ borderColor: '#5C3420',
  color: '#ffffff',
  fontWeight: 800,
  textAlign: 'center',
@@ -1756,7 +1756,7 @@ export default function MedicinePage() {
  style={{
  background: '#ffffff',
  borderRadius: '16px',
- border: '1.5px solid #cbd5e1',
+ border: '1.5px solid #F3C6A5',
  padding: '14px 16px',
  display: 'flex',
  flexDirection: 'column',
@@ -1767,11 +1767,11 @@ export default function MedicinePage() {
  <div>
  <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '4px'}}>
  <span className="small muted">{pkg.manufacturer}</span>
- <span style={{ background: '#0D1F38', color: '#CFD29D', padding: '2px 9px', borderRadius: '999px', fontSize: '0.78rem', fontWeight: 900 }}>
+ <span style={{ background: '#3A2113', color: '#CFD29D', padding: '2px 9px', borderRadius: '999px', fontSize: '0.78rem', fontWeight: 900 }}>
  {pkg.priceEgp ? `${pkg.priceEgp.toFixed(2)} ${isAr ? 'ج.م': 'EGP'}`: '—'}
  </span>
  </div>
- <strong style={{ fontSize: '0.98rem', color: '#0D1F38', display: 'block'}}>
+ <strong style={{ fontSize: '0.98rem', color: '#3A2113', display: 'block'}}>
  {isAr ? pkg.tradeNameAr : pkg.tradeNameEn}
  </strong>
  <div className="small muted">
@@ -1784,7 +1784,7 @@ export default function MedicinePage() {
  )}
 
  {differentFormAlternatives.length > 0 && (
- <div style={{ marginTop: '18px', borderTop: '1px dashed #cbd5e1', paddingTop: '14px' }}>
+ <div style={{ marginTop: '18px', borderTop: '1px dashed #F3C6A5', paddingTop: '14px' }}>
  <h3 style={{ margin: '0 0 4px', fontSize: '1rem', color: '#92400e' }}>
  {isAr
  ? `نفس المادة الفعالة بتركيز أو شكل مختلف (${differentFormAlternatives.length}) — ليست بديلاً تلقائياً`
@@ -1800,12 +1800,12 @@ export default function MedicinePage() {
  <Link
  key={eq.i}
  to={`/medicine/${eq.i}`} onMouseEnter={() => prefetchFastDawayaMedicine(eq.i)} onTouchStart={() => prefetchFastDawayaMedicine(eq.i)}
- style={{ fontWeight: 700, textDecoration: 'none', display: 'flex', justifyContent: 'space-between', alignItems: 'center', padding: '13px 2px', borderBottom: '1px solid #eef1f5', color: '#142a4a' }}
+ style={{ fontWeight: 700, textDecoration: 'none', display: 'flex', justifyContent: 'space-between', alignItems: 'center', padding: '13px 2px', borderBottom: '1px solid #F9E4D8', color: '#3A2113' }}
  >
  {isAr ? eq.a || eq.n : eq.n}
  {eq.s ? ` — ${eq.s}` : ''}
  {eq.f ? ` (${eq.f})` : ''}
- <span style={{ color: '#0d2142', fontWeight: 900, whiteSpace: 'nowrap' }}>{eq.p ? `${eq.p.toFixed(2)} ${isAr ? 'ج.م' : 'EGP'}` : '—'}</span>
+ <span style={{ color: '#3A2113', fontWeight: 900, whiteSpace: 'nowrap' }}>{eq.p ? `${eq.p.toFixed(2)} ${isAr ? 'ج.م' : 'EGP'}` : '—'}</span>
  </Link>
  ))}
  </div>
@@ -1821,24 +1821,24 @@ export default function MedicinePage() {
  className="card stack"
  style={{
  borderRadius: '22px',
- border: '1.5px solid #cbd5e1',
+ border: '1.5px solid #F3C6A5',
  padding: '22px',
  gap: '16px',
  }}
  >
  <div>
- <span className="badge"style={{ background: '#0a6b4e', color: '#fff', fontWeight: 800, marginBottom: '6px'}}>
+ <span className="badge"style={{ background: '#5C3420', color: '#fff', fontWeight: 800, marginBottom: '6px'}}>
  {isAr ? 'الخلاصة الطبية المبسطة للمريض': 'Simplified Patient Guide'}
  </span>
- <h2 style={{ margin: 0, fontSize: '1.22rem', color: 'var(--ink, #0D1F38)'}}>
+ <h2 style={{ margin: 0, fontSize: '1.22rem', color: 'var(--ink, #3A2113)'}}>
  {isAr ? `كل ما يهمك عن (${name}) في 4 نقاط واضحة:`: `Essential Guide for (${name}) in 4 Simple Points:`}
  </h2>
  </div>
 
  {/* 4 Simple Answers Grid */}
  <div className="grid">
- <div style={{ padding: '14px', borderRadius: '14px', background: 'var(--tint, #f8fafc)', border: '1px solid var(--line, #e2e8f0)', borderInlineStart: '1px solid #e3e8ef'}}>
- <b style={{ color: 'var(--ink, #0D1F38)', fontSize: '0.94rem', display: 'block', marginBottom: '4px'}}>
+ <div style={{ padding: '14px', borderRadius: '14px', background: 'var(--tint, #FBF3E9)', border: '1px solid var(--line, #F9E4D8)', borderInlineStart: '1px solid #F9E4D8'}}>
+ <b style={{ color: 'var(--ink, #3A2113)', fontSize: '0.94rem', display: 'block', marginBottom: '4px'}}>
  1. {isAr ? 'الدواء ده بيعالج إيه بالظبط؟': '1. What is this medicine used for?'}
  </b>
  <p className="small"style={{ margin: 0, lineHeight: 1.6 }}>
@@ -1846,8 +1846,8 @@ export default function MedicinePage() {
  </p>
  </div>
 
- <div style={{ padding: '14px', borderRadius: '14px', background: 'var(--tint, #f8fafc)', border: '1px solid var(--line, #e2e8f0)', borderInlineStart: '4px solid #0284c7'}}>
- <b style={{ color: 'var(--ink, #0D1F38)', fontSize: '0.94rem', display: 'block', marginBottom: '4px'}}>
+ <div style={{ padding: '14px', borderRadius: '14px', background: 'var(--tint, #FBF3E9)', border: '1px solid var(--line, #F9E4D8)', borderInlineStart: '4px solid #84301A'}}>
+ <b style={{ color: 'var(--ink, #3A2113)', fontSize: '0.94rem', display: 'block', marginBottom: '4px'}}>
  2. {isAr ? 'آخده إمتى وإزاي؟ (قبل ولا بعد الأكل؟)': '2. When and how should I take it?'}
  </b>
  <p className="small"style={{ margin: 0, lineHeight: 1.6 }}>
@@ -1855,7 +1855,7 @@ export default function MedicinePage() {
  </p>
  </div>
 
- <div style={{ padding: '14px', borderRadius: '14px', background: 'var(--tint, #f8fafc)', border: '1px solid var(--line, #e2e8f0)', borderInlineStart: '4px solid #d97706'}}>
+ <div style={{ padding: '14px', borderRadius: '14px', background: 'var(--tint, #FBF3E9)', border: '1px solid var(--line, #F9E4D8)', borderInlineStart: '4px solid #d97706'}}>
  <b style={{ color: '#b45309', fontSize: '0.94rem', display: 'block', marginBottom: '4px'}}>
  3. {isAr ? 'لو نسيت الجرعة.. أتصرف إزاي؟': '3. What if I miss a dose?'}
  </b>
@@ -1866,7 +1866,7 @@ export default function MedicinePage() {
  </p>
  </div>
 
- <div style={{ padding: '14px', borderRadius: '14px', background: 'var(--tint, #f8fafc)', border: '1px solid var(--line, #e2e8f0)', borderInlineStart: '1px solid #e3e8ef'}}>
+ <div style={{ padding: '14px', borderRadius: '14px', background: 'var(--tint, #FBF3E9)', border: '1px solid var(--line, #F9E4D8)', borderInlineStart: '1px solid #F9E4D8'}}>
  <b style={{ color: '#991b1b', fontSize: '0.94rem', display: 'block', marginBottom: '4px'}}>
  4. {isAr ? 'موانع الاستخدام والتحذيرات الهامة:': '4. Who should avoid this medicine?'}
  </b>
@@ -1893,10 +1893,10 @@ export default function MedicinePage() {
  border: splitMeal.splittingStatus === 'forbidden_sr_ec'|| splitMeal.splittingStatus === 'capsule_no_open'? '1px solid #fca5a5': splitMeal.splittingStatus === 'unknown_check_leaflet'? '1px solid #fcd34d': '1px solid #86efac',
  }}
  >
- <div style={{ fontSize: '0.74rem', fontWeight: 900, color: '#0a6b4e', marginBottom: '2px'}}>
+ <div style={{ fontSize: '0.74rem', fontWeight: 900, color: '#5C3420', marginBottom: '2px'}}>
  {splitMeal.splittingBadgeAr}
  </div>
- <strong style={{ fontSize: '0.88rem', color: '#0D1F38', display: 'block'}}>
+ <strong style={{ fontSize: '0.88rem', color: '#3A2113', display: 'block'}}>
  {isAr ? splitMeal.splittingTitleAr : splitMeal.splittingTitleEn}
  </strong>
  <span className="small muted">{isAr ? splitMeal.splittingReasonAr : splitMeal.splittingReasonEn}</span>
@@ -1908,14 +1908,14 @@ export default function MedicinePage() {
  style={{
  padding: '12px 14px',
  borderRadius: '14px',
- background: '#f0f9ff',
- border: '1px solid #bae6fd',
+ background: '#FBF3E9',
+ border: '1px solid #F3C6A5',
  }}
  >
- <div style={{ fontSize: '0.74rem', fontWeight: 900, color: '#0369a1', marginBottom: '2px'}}>
+ <div style={{ fontSize: '0.74rem', fontWeight: 900, color: '#84301A', marginBottom: '2px'}}>
  {isAr ? 'إرشاد شرب الماء مع الجرعة': 'Hydration Rule'}
  </div>
- <strong style={{ fontSize: '0.88rem', color: '#0D1F38', display: 'block'}}>
+ <strong style={{ fontSize: '0.88rem', color: '#3A2113', display: 'block'}}>
  {isAr ? hydrationReq.titleAr : hydrationReq.titleEn}
  </strong>
  <span className="small muted">{isAr ? hydrationReq.reasonAr : hydrationReq.reasonEn}</span>
@@ -1967,7 +1967,7 @@ export default function MedicinePage() {
  ? { bg: 'rgba(217, 119, 6, 0.10)', border: '1.5px solid #d97706', text: '#b45309' }
  : st === 'safe'
  ? { bg: 'rgba(22, 163, 74, 0.08)', border: '1.5px solid #16a34a', text: '#15803d' }
- : { bg: 'var(--tint, #f8fafc)', border: '1px solid var(--line, #e2e8f0)', text: '#64748b' };
+ : { bg: 'var(--tint, #FBF3E9)', border: '1px solid var(--line, #F9E4D8)', text: '#7A5C44' };
  const residualOnly = Boolean((dawayaRecord as unknown as { safetyResidual?: boolean }).safetyResidual);
  const label = (st: SafetyState) =>
  st === 'not_safe'
@@ -1988,8 +1988,8 @@ export default function MedicinePage() {
  })
  .filter(Boolean) as { substance: string; state: SafetyState; text: string; source: string }[];
  return (
- <div style={{ paddingTop: '10px', borderTop: '1px solid var(--line, #e2e8f0)'}}>
- <strong style={{ fontSize: '0.92rem', color: 'var(--ink, #0D1F38)', display: 'block', marginBottom: '8px'}}>
+ <div style={{ paddingTop: '10px', borderTop: '1px solid var(--line, #F9E4D8)'}}>
+ <strong style={{ fontSize: '0.92rem', color: 'var(--ink, #3A2113)', display: 'block', marginBottom: '8px'}}>
  {isAr ? 'موقف الدواء مع الحالات الصحية الـ 7 الخاصة:': '7-Condition Clinical Status:'}
  </strong>
  <div
@@ -2039,14 +2039,14 @@ export default function MedicinePage() {
  type="button"
  onClick={() => setSafetyEvidenceOpen((v) => !v)}
  style={{
- border: '1px solid var(--line, #e2e8f0)',
- background: 'var(--tint, #f8fafc)',
+ border: '1px solid var(--line, #F9E4D8)',
+ background: 'var(--tint, #FBF3E9)',
  borderRadius: '10px',
  padding: '6px 12px',
  fontSize: '0.75rem',
  fontWeight: 800,
  cursor: 'pointer',
- color: 'var(--ink, #0D1F38)',
+ color: 'var(--ink, #3A2113)',
  }}
  >
  {safetyEvidenceOpen
@@ -2071,7 +2071,7 @@ export default function MedicinePage() {
  return (
  <div
  key={w.key}
- style={{ border: '1px solid var(--line, #e2e8f0)', borderRadius: '10px', padding: '8px 10px'}}
+ style={{ border: '1px solid var(--line, #F9E4D8)', borderRadius: '10px', padding: '8px 10px'}}
  >
  <div style={{ fontWeight: 800, fontSize: '0.76rem', marginBottom: '4px'}}>
  {(isAr ? w.ar : w.en) + ' — ' + label(w.state)}
@@ -2108,14 +2108,14 @@ export default function MedicinePage() {
  style={{
  scrollMarginTop: '80px',
  borderRadius: '20px',
- border: '1px solid #e3e8ef',
+ border: '1px solid #F9E4D8',
  background: '#ffffff',
  padding: '18px 20px',
  }}
  >
  <div className="row wrapRow"style={{ justifyContent: 'space-between', alignItems: 'center', gap: '10px', marginBottom: '6px'}}>
  <div>
- <strong style={{ color: '#0D1F38', fontSize: '1.05rem', display: 'block'}}>
+ <strong style={{ color: '#3A2113', fontSize: '1.05rem', display: 'block'}}>
  {isAr ? `معايرة مواعيد جرعات (${name}) وتفعيل المنبه اليومي`: `Calibrate Dose Schedule & Alarms for (${name})`}
  </strong>
  <span className="small muted">
@@ -2128,7 +2128,7 @@ export default function MedicinePage() {
  type="button"
  className="btn small"
  style={{
- background: '#0d1f38',
+ background: '#3A2113',
  color: '#ffffff',
  fontWeight: 900,
  borderRadius: '12px',
@@ -2177,7 +2177,7 @@ export default function MedicinePage() {
  display: 'grid',
  gridTemplateColumns: 'repeat(auto-fit, minmax(200px, 1fr))',
  gap: '8px',
- background: 'var(--tint, #f1f5f9)',
+ background: 'var(--tint, #FBF3E9)',
  padding: '6px',
  borderRadius: '16px',
  }}
@@ -2191,8 +2191,8 @@ export default function MedicinePage() {
  padding: '10px 14px',
  borderRadius: '12px',
  border: 'none',
- background: activeBottomTab === 'order_pharmacy'? '#0D1F38': 'transparent',
- color: activeBottomTab === 'order_pharmacy'? '#ffffff': 'var(--ink, #0D1F38)',
+ background: activeBottomTab === 'order_pharmacy'? '#3A2113': 'transparent',
+ color: activeBottomTab === 'order_pharmacy'? '#ffffff': 'var(--ink, #3A2113)',
  fontWeight: 900,
  fontSize: '0.88rem',
  cursor: 'pointer',
@@ -2210,8 +2210,8 @@ export default function MedicinePage() {
  padding: '10px 14px',
  borderRadius: '12px',
  border: 'none',
- background: activeBottomTab === 'scientific_monograph'? '#0D1F38': 'transparent',
- color: activeBottomTab === 'scientific_monograph'? '#ffffff': 'var(--ink, #0D1F38)',
+ background: activeBottomTab === 'scientific_monograph'? '#3A2113': 'transparent',
+ color: activeBottomTab === 'scientific_monograph'? '#ffffff': 'var(--ink, #3A2113)',
  fontWeight: 900,
  fontSize: '0.88rem',
  cursor: 'pointer',
@@ -2229,8 +2229,8 @@ export default function MedicinePage() {
  padding: '10px 14px',
  borderRadius: '12px',
  border: 'none',
- background: activeBottomTab === 'authenticity_qr'? '#0D1F38': 'transparent',
- color: activeBottomTab === 'authenticity_qr'? '#ffffff': 'var(--ink, #0D1F38)',
+ background: activeBottomTab === 'authenticity_qr'? '#3A2113': 'transparent',
+ color: activeBottomTab === 'authenticity_qr'? '#ffffff': 'var(--ink, #3A2113)',
  fontWeight: 900,
  fontSize: '0.88rem',
  cursor: 'pointer',
@@ -2251,7 +2251,7 @@ export default function MedicinePage() {
  {activeBottomTab === 'scientific_monograph'&& (
  <div className="stack"style={{ gap: '14px'}}>
  {clinicalPro && (
- <div className="clinical-pro-panel"style={{ padding: '16px', borderRadius: '16px', border: '1px solid #cbd5e1'}}>
+ <div className="clinical-pro-panel"style={{ padding: '16px', borderRadius: '16px', border: '1px solid #F3C6A5'}}>
  <div className="clinical-pro-header">
  <div>
  <span className="clinical-pro-kicker">
@@ -2308,11 +2308,11 @@ export default function MedicinePage() {
  style={{
  padding: '14px 16px',
  borderRadius: '14px',
- background: 'var(--tint, #f8fafc)',
- border: '1px solid var(--line, #e2e8f0)',
+ background: 'var(--tint, #FBF3E9)',
+ border: '1px solid var(--line, #F9E4D8)',
  }}
  >
- <h3 style={{ margin: '0 0 6px', fontSize: '1rem', color: 'var(--ink, #0D1F38)'}}>
+ <h3 style={{ margin: '0 0 6px', fontSize: '1rem', color: 'var(--ink, #3A2113)'}}>
  {pick(FIELD_LABELS[f], lang)}
  </h3>
  <p className="pre"style={{ margin: 0, fontSize: '0.9rem'}}>{v}</p>
@@ -2320,7 +2320,7 @@ export default function MedicinePage() {
  );
  })}
 
- <div style={{ padding: '14px 16px', borderRadius: '14px', background: 'var(--tint, #f8fafc)', border: '1px solid var(--line, #e2e8f0)'}}>
+ <div style={{ padding: '14px 16px', borderRadius: '14px', background: 'var(--tint, #FBF3E9)', border: '1px solid var(--line, #F9E4D8)'}}>
  <h3 style={{ margin: '0 0 8px', fontSize: '1rem'}}>{t('sources')}</h3>
  {m.sources.length === 0 ? (
  <p className="muted"style={{ margin: 0 }}>{t('notEntered')}</p>
@@ -2362,7 +2362,7 @@ export default function MedicinePage() {
  />
  </Suspense>
 
- <div className="qr-top-flex"style={{ padding: '16px', borderRadius: '16px', background: 'var(--tint, #f8fafc)', border: '1px solid var(--line, #e2e8f0)'}}>
+ <div className="qr-top-flex"style={{ padding: '16px', borderRadius: '16px', background: 'var(--tint, #FBF3E9)', border: '1px solid var(--line, #F9E4D8)'}}>
  <div>
  <h3 style={{ margin: '0 0 6px'}}> {isAr ? 'رمز QR للمشاركة وباركود العلبة المعتمد': 'Medicine QR & Official Barcode'}</h3>
  <p className="small muted"style={{ margin: 0 }}>

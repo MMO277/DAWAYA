@@ -146,7 +146,7 @@ export default function DawayaDialogHost() {
         position: 'fixed',
         inset: 0,
         zIndex: 100000,
-        background: 'rgba(7, 18, 34, 0.72)',
+        background: 'rgba(36, 22, 16, 0.72)',
         backdropFilter: 'blur(6px)',
         display: 'flex',
         alignItems: 'center',
@@ -161,17 +161,17 @@ export default function DawayaDialogHost() {
           maxWidth: '420px',
           background: '#FFFFFF',
           borderRadius: '20px',
-          border: '1px solid #E2E8F0',
-          boxShadow: '0 24px 60px rgba(7, 18, 34, 0.38)',
+          border: '1px solid #F9E4D8',
+          boxShadow: '0 24px 60px rgba(36, 22, 16, 0.38)',
           overflow: 'hidden',
         }}
       >
         {/* Top DAWAYA Unslop Header Bar */}
         <div
           style={{
-            background: '#0D1F38',
+            background: '#3A2113',
             padding: '14px 18px',
-            borderBottom: `3px solid ${dialog.danger ? '#E11D48': '#138866'}`,
+            borderBottom: `3px solid ${dialog.danger ? '#E11D48': '#84301A'}`,
             display: 'flex',
             alignItems: 'center',
             gap: '10px',
@@ -182,8 +182,8 @@ export default function DawayaDialogHost() {
               width: '32px',
               height: '32px',
               borderRadius: '10px',
-              background: dialog.danger ? 'rgba(225, 29, 72, 0.2)': 'rgba(19, 136, 102, 0.24)',
-              border: `1px solid ${dialog.danger ? 'rgba(251, 113, 133, 0.5)': 'rgba(36, 200, 184, 0.5)'}`,
+              background: dialog.danger ? 'rgba(225, 29, 72, 0.2)': 'rgba(132, 48, 26, 0.24)',
+              border: `1px solid ${dialog.danger ? 'rgba(251, 113, 133, 0.5)': 'rgba(166, 61, 33, 0.5)'}`,
               color: dialog.danger ? '#FDA4AF': '#CFD29D',
               display: 'flex',
               alignItems: 'center',
@@ -221,7 +221,7 @@ export default function DawayaDialogHost() {
             padding: '18px 20px',
             fontSize: '0.88rem',
             lineHeight: 1.7,
-            color: '#1E293B',
+            color: '#3A2113',
             fontWeight: 600,
             whiteSpace: 'pre-line',
           }}
@@ -233,8 +233,8 @@ export default function DawayaDialogHost() {
         <div
           style={{
             padding: '12px 18px 16px',
-            background: '#F8FAFC',
-            borderTop: '1px solid #E2E8F0',
+            background: '#FBF3E9',
+            borderTop: '1px solid #F9E4D8',
             display: 'flex',
             justifyContent: 'flex-end',
             gap: '10px',
@@ -245,9 +245,9 @@ export default function DawayaDialogHost() {
               type="button"
               onClick={() => closeCurrent(false)}
               style={{
-                border: '1px solid #CBD5E1',
+                border: '1px solid #F3C6A5',
                 background: '#FFFFFF',
-                color: '#334155',
+                color: '#5C3420',
                 borderRadius: '11px',
                 padding: '9px 18px',
                 fontSize: '0.84rem',
@@ -263,7 +263,7 @@ export default function DawayaDialogHost() {
             onClick={() => closeCurrent(true)}
             style={{
               border: 'none',
-              background: dialog.danger ? '#BE123C': '#138866',
+              background: dialog.danger ? '#BE123C': '#84301A',
               color: '#FFFFFF',
               borderRadius: '11px',
               padding: '9px 22px',
@@ -272,7 +272,7 @@ export default function DawayaDialogHost() {
               cursor: 'pointer',
               boxShadow: dialog.danger
                 ? '0 4px 12px rgba(190, 18, 60, 0.3)'
-                : '0 4px 12px rgba(19, 136, 102, 0.3)',
+                : '0 4px 12px rgba(132, 48, 26, 0.3)',
             }}
           >
             {dialog.confirmLabel}

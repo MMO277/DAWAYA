@@ -119,11 +119,11 @@ export default function AwarenessWeek() {
         className="card"
         style={{
           background: isCampaignLive
-            ? 'radial-gradient(circle at 85% 20%, rgba(56, 189, 248, 0.35), transparent 45%), linear-gradient(135deg, #0f172a 0%, #1d4ed8 55%, #0284c7 100%)'
-            : 'linear-gradient(135deg, #0b3c5d 0%, #1565a8 60%, #0e9aa7 100%)',
+            ? 'radial-gradient(circle at 85% 20%, rgba(184, 74, 38, 0.35), transparent 45%), linear-gradient(135deg, #241610 0%, #A63D21 55%, #84301A 100%)'
+            : 'linear-gradient(135deg, #3A2113 0%, #84301A 60%, #84301A 100%)',
           color: '#fff',
           padding: '28px 24px',
-          border: isCampaignLive ? '3px solid #38bdf8': 'none',
+          border: isCampaignLive ? '3px solid #B84A26': 'none',
         }}
       >
         <div className="row wrapRow"style={{ justifyContent: 'space-between', alignItems: 'flex-start', gap: '16px'}}>
@@ -150,9 +150,9 @@ export default function AwarenessWeek() {
               <span
                 className="badge"
                 style={{
-                  background: 'rgba(56, 189, 248, 0.25)',
-                  color: '#e0f2fe',
-                  border: '1px solid rgba(56, 189, 248, 0.5)',
+                  background: 'rgba(184, 74, 38, 0.25)',
+                  color: '#F9E4D8',
+                  border: '1px solid rgba(184, 74, 38, 0.5)',
                   padding: '4px 12px',
                 }}
               >
@@ -163,7 +163,7 @@ export default function AwarenessWeek() {
             <h1 style={{ color: '#fff', margin: '0 0 8px', fontSize: 'clamp(1.5rem, 4vw, 2.15rem)'}}>
               <Icon name="shieldCheck"size={18} style={{ verticalAlign: "-0.15em", marginInlineEnd: 6 }} /> {isAr ? 'الأسبوع العالمي للتوعية بالمضادات الحيوية (WAAW)': 'World AMR Awareness Week (WAAW) Hub'}
             </h1>
-            <p style={{ color: '#e0f2fe', margin: 0, lineHeight: 1.7 }}>
+            <p style={{ color: '#F9E4D8', margin: 0, lineHeight: 1.7 }}>
               {isAr
                 ? 'مركز الحملات التوعوية الجاهزة للنشر والتداول: فيديوهات توعوية مدمجة، عروض موشن جرافيك تفاعلية بالصوت، بوسترات إنفوجرافيك مصممة، ومنشورات جاهزة للنسخ والمشاركة عبر واتساب والسوشيال ميديا.'
                 : 'Ready-to-share awareness hub: embedded educational videos, interactive animated reels with voiceover, visual infographic posters, and social media campaign kits.'}
@@ -173,7 +173,7 @@ export default function AwarenessWeek() {
           {/* Countdown Box or Live Badge */}
           <div
             style={{
-              background: 'rgba(15, 23, 42, 0.45)',
+              background: 'rgba(36, 22, 16, 0.45)',
               border: '1px solid rgba(255, 255, 255, 0.25)',
               borderRadius: '14px',
               padding: '14px 18px',
@@ -185,32 +185,32 @@ export default function AwarenessWeek() {
             {isCampaignLive ? (
               <div>
                 <div style={{ fontSize: '2rem'}}><Icon name="heartPulse"size={30} style={{ verticalAlign: "-0.15em", marginInlineEnd: 6 }} /></div>
-                <b style={{ color: '#38bdf8', display: 'block', fontSize: '1.05rem'}}>
+                <b style={{ color: '#B84A26', display: 'block', fontSize: '1.05rem'}}>
                   {isAr ? 'حملة نوفمبر الزرقاء نشطة الآن!': 'November Blue Campaign Active!'}
                 </b>
-                <small style={{ color: '#cbd5e1'}}>
+                <small style={{ color: '#F3C6A5'}}>
                   {isAr ? 'شاهد الفيديوهات وشارك البوسترات اليوم': 'Watch videos & share posters today'}
                 </small>
               </div>
             ) : (
               <div>
-                <div className="small"style={{ color: '#bae6fd', marginBottom: '6px', fontWeight: 600 }}>
+                <div className="small"style={{ color: '#F3C6A5', marginBottom: '6px', fontWeight: 600 }}>
                   {isAr ? `العد التنازلي لانطلاق حملة 18 نوفمبر ${status.targetYear}:`: `Countdown to 18 Nov ${status.targetYear}:`}
                 </div>
                 <div className="row"style={{ justifyContent: 'center', gap: '12px'}}>
                   <div>
-                    <b style={{ fontSize: '1.5rem', color: '#38bdf8', display: 'block', lineHeight: 1.1 }}>{status.days}</b>
-                    <small style={{ fontSize: '0.75rem', color: '#cbd5e1'}}>{isAr ? 'يوم': 'Days'}</small>
+                    <b style={{ fontSize: '1.5rem', color: '#B84A26', display: 'block', lineHeight: 1.1 }}>{status.days}</b>
+                    <small style={{ fontSize: '0.75rem', color: '#F3C6A5'}}>{isAr ? 'يوم': 'Days'}</small>
                   </div>
                   <span>:</span>
                   <div>
-                    <b style={{ fontSize: '1.5rem', color: '#38bdf8', display: 'block', lineHeight: 1.1 }}>{status.hours}</b>
-                    <small style={{ fontSize: '0.75rem', color: '#cbd5e1'}}>{isAr ? 'ساعة': 'Hours'}</small>
+                    <b style={{ fontSize: '1.5rem', color: '#B84A26', display: 'block', lineHeight: 1.1 }}>{status.hours}</b>
+                    <small style={{ fontSize: '0.75rem', color: '#F3C6A5'}}>{isAr ? 'ساعة': 'Hours'}</small>
                   </div>
                   <span>:</span>
                   <div>
-                    <b style={{ fontSize: '1.5rem', color: '#38bdf8', display: 'block', lineHeight: 1.1 }}>{status.minutes}</b>
-                    <small style={{ fontSize: '0.75rem', color: '#cbd5e1'}}>{isAr ? 'دقيقة': 'Mins'}</small>
+                    <b style={{ fontSize: '1.5rem', color: '#B84A26', display: 'block', lineHeight: 1.1 }}>{status.minutes}</b>
+                    <small style={{ fontSize: '0.75rem', color: '#F3C6A5'}}>{isAr ? 'دقيقة': 'Mins'}</small>
                   </div>
                 </div>
               </div>
@@ -273,7 +273,7 @@ export default function AwarenessWeek() {
                   key={reel.id}
                   className="card stack"
                   style={{
-                    borderTop: '4px solid #0284c7',
+                    borderTop: '4px solid #84301A',
                     padding: '20px',
                   }}
                 >
@@ -285,7 +285,7 @@ export default function AwarenessWeek() {
                         <small className="muted">{pick(reel.summary, lang)}</small>
                       </div>
                     </div>
-                    <span className="badge"style={{ background: '#e0f2fe', color: '#0369a1', fontWeight: 700 }}>
+                    <span className="badge"style={{ background: '#F9E4D8', color: '#84301A', fontWeight: 700 }}>
                       <Icon name="clock"size={18} style={{ verticalAlign: "-0.15em", marginInlineEnd: 6 }} /> {reel.duration}
                     </span>
                   </div>
@@ -366,7 +366,7 @@ export default function AwarenessWeek() {
                                 borderRadius: '50%',
                                 background:
                                   (isPlaying ? sceneIndex : 0) === idx
-                                    ? '#38bdf8'
+                                    ? '#B84A26'
                                     : 'rgba(255,255,255,0.35)',
                               }}
                             />
@@ -416,7 +416,7 @@ export default function AwarenessWeek() {
                             style={{
                               width: `${isPlaying ? progressPct : 0}%`,
                               height: '100%',
-                              background: '#38bdf8',
+                              background: '#B84A26',
                               transition: 'width 0.15s linear',
                             }}
                           />
@@ -427,9 +427,9 @@ export default function AwarenessWeek() {
                           className="btn small"
                           style={{
                             width: '100%',
-                            background: isPlaying ? '#ef4444': '#38bdf8',
-                            borderColor: isPlaying ? '#ef4444': '#38bdf8',
-                            color: isPlaying ? '#fff': '#0f172a',
+                            background: isPlaying ? '#ef4444': '#B84A26',
+                            borderColor: isPlaying ? '#ef4444': '#B84A26',
+                            color: isPlaying ? '#fff': '#241610',
                             fontWeight: 800,
                           }}
                           onClick={() => toggleInteractiveReel(reel)}
@@ -450,7 +450,7 @@ export default function AwarenessWeek() {
                   <div
                     className="card"
                     style={{
-                      background: 'var(--bg-subtle, #f8fafc)',
+                      background: 'var(--bg-subtle, #FBF3E9)',
                       border: '1px solid var(--line)',
                       padding: '12px 16px',
                     }}
@@ -606,7 +606,7 @@ export default function AwarenessWeek() {
                       padding: '12px 18px',
                       borderTop: '1px solid var(--line)',
                       gap: '8px',
-                      background: 'var(--bg-subtle, #f8fafc)',
+                      background: 'var(--bg-subtle, #FBF3E9)',
                     }}
                   >
                     <button
@@ -661,7 +661,7 @@ export default function AwarenessWeek() {
                     <pre
                       className="pre small"
                       style={{
-                        background: 'var(--bg-subtle, #f8fafc)',
+                        background: 'var(--bg-subtle, #FBF3E9)',
                         padding: '12px',
                         borderRadius: '8px',
                         border: '1px solid var(--line)',
@@ -672,7 +672,7 @@ export default function AwarenessWeek() {
                     >
                       {pick(post.content, lang)}
                       {'\n\n'}
-                      <span style={{ color: '#0284c7', fontWeight: 600 }}>{post.hashtags}</span>
+                      <span style={{ color: '#84301A', fontWeight: 600 }}>{post.hashtags}</span>
                     </pre>
                   </div>
 
@@ -725,11 +725,11 @@ export default function AwarenessWeek() {
               maxWidth: '620px',
               marginInline: 'auto',
               textAlign: 'start',
-              border: '2px solid #0284c7',
+              border: '2px solid #84301A',
               background: 'var(--card-bg, #fff)',
             }}
           >
-            <h3 style={{ color: '#0284c7', margin: '0 0 10px'}}>
+            <h3 style={{ color: '#84301A', margin: '0 0 10px'}}>
               <Icon name="fileText"size={18} style={{ verticalAlign: "-0.15em", marginInlineEnd: 6 }} /> {isAr ? 'بنود التعهد الصحي الأربع:': 'The 4 Stewardship Commitments:'}
             </h3>
             <ul style={{ margin: 0, paddingInlineStart: '20px', lineHeight: 1.9 }}>
@@ -745,7 +745,7 @@ export default function AwarenessWeek() {
               <button
                 type="button"
                 className="btn"
-                style={{ fontSize: '1.1rem', padding: '12px 28px', background: '#0284c7', borderColor: '#0284c7'}}
+                style={{ fontSize: '1.1rem', padding: '12px 28px', background: '#84301A', borderColor: '#84301A'}}
                 onClick={() => {
                   setPledged(true);
                   setPledgeCount((c) => c + 1);

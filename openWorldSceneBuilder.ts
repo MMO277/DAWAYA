@@ -246,7 +246,7 @@ function createSignCanvasTexture(
   canvas.height = 160;
   const ctx = canvas.getContext('2d');
   if (ctx) {
-    ctx.fillStyle = '#0f172a';
+    ctx.fillStyle = '#241610';
     ctx.fillRect(0, 0, 512, 160);
     ctx.strokeStyle = accentHex;
     ctx.lineWidth = 8;
@@ -262,11 +262,11 @@ function createSignCanvasTexture(
     ctx.fillText(badgeIcon, 58, 80);
 
     ctx.textAlign = 'left';
-    ctx.fillStyle = '#f8fafc';
+    ctx.fillStyle = '#FBF3E9';
     ctx.font = 'bold 28px sans-serif';
     ctx.fillText(titleAr.slice(0, 34), 118, 56);
 
-    ctx.fillStyle = '#93c5fd';
+    ctx.fillStyle = '#F0A173';
     ctx.font = '600 22px sans-serif';
     ctx.fillText(titleEn.slice(0, 38), 118, 108);
   }

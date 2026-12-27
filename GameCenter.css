@@ -9,12 +9,12 @@
 }
 
 .gc-hero {
-  background: linear-gradient(135deg, #0b3c5d 0%, #092338 60%, #0d4b63 100%);
+  background: linear-gradient(135deg, #3A2113 0%, #241610 60%, #5C3420 100%);
   color: #ffffff;
   border-radius: 20px;
   padding: clamp(22px, 4vw, 38px);
-  border: 1px solid rgba(56, 189, 248, 0.25);
-  box-shadow: 0 14px 34px rgba(11, 60, 93, 0.22);
+  border: 1px solid rgba(184, 74, 38, 0.25);
+  box-shadow: 0 14px 34px rgba(58, 33, 19, 0.22);
   text-align: center;
 }
 
@@ -22,9 +22,9 @@
   display: inline-flex;
   align-items: center;
   gap: 8px;
-  background: rgba(14, 154, 167, 0.28);
-  border: 1px solid rgba(56, 189, 248, 0.45);
-  color: #e0f2fe;
+  background: rgba(132, 48, 26, 0.28);
+  border: 1px solid rgba(184, 74, 38, 0.45);
+  color: #F9E4D8;
   padding: 5px 14px;
   border-radius: 999px;
   font-size: 0.86rem;
@@ -40,7 +40,7 @@
 }
 
 .gc-hero-sub {
-  color: #cbd5e1;
+  color: #F3C6A5;
   font-size: clamp(0.94rem, 2vw, 1.05rem);
   max-width: 68ch;
   margin: 0 auto 20px;
@@ -52,7 +52,7 @@
   flex-wrap: wrap;
   gap: 8px;
   justify-content: center;
-  background: rgba(15, 23, 42, 0.45);
+  background: rgba(36, 22, 16, 0.45);
   padding: 6px;
   border-radius: 14px;
   border: 1px solid rgba(255, 255, 255, 0.12);
@@ -60,7 +60,7 @@
 
 .gc-filter-btn {
   background: transparent;
-  color: #cbd5e1;
+  color: #F3C6A5;
   border: none;
   padding: 8px 16px;
   border-radius: 10px;
@@ -77,9 +77,9 @@
 }
 
 .gc-filter-btn.active {
-  background: #0e9aa7;
+  background: #84301A;
   color: #ffffff;
-  box-shadow: 0 4px 12px rgba(14, 154, 167, 0.35);
+  box-shadow: 0 4px 12px rgba(132, 48, 26, 0.35);
 }
 
 /* Grid & Cards */
@@ -94,17 +94,17 @@
   display: flex;
   flex-direction: column;
   background: var(--card-bg, #ffffff);
-  border: 1px solid var(--line, #d3e4ea);
+  border: 1px solid var(--line, #F3C6A5);
   border-radius: 18px;
   overflow: hidden;
-  box-shadow: 0 8px 24px rgba(15, 23, 42, 0.06);
+  box-shadow: 0 8px 24px rgba(36, 22, 16, 0.06);
   transition: transform 0.22s ease, box-shadow 0.22s ease, border-color 0.22s ease;
 }
 
 .gc-card:hover {
   transform: translateY(-3px);
-  box-shadow: 0 14px 32px rgba(14, 154, 167, 0.14);
-  border-color: var(--gc-accent, #0e9aa7);
+  box-shadow: 0 14px 32px rgba(132, 48, 26, 0.14);
+  border-color: var(--gc-accent, #84301A);
 }
 
 .gc-card-visual {
@@ -118,23 +118,23 @@
 }
 
 .gc-card-visual.simulator3d {
-  background: radial-gradient(circle at 50% 35%, #133c55 0%, #071827 100%);
-  border-bottom: 2px solid rgba(56, 189, 248, 0.3);
+  background: radial-gradient(circle at 50% 35%, #3A2113 0%, #241610 100%);
+  border-bottom: 2px solid rgba(184, 74, 38, 0.3);
 }
 
 .gc-card-visual.nurse3d {
-  background: radial-gradient(circle at 50% 35%, #0c4a6e 0%, #061c2e 100%);
-  border-bottom: 2px solid rgba(56, 189, 248, 0.45);
+  background: radial-gradient(circle at 50% 35%, #5C3420 0%, #241610 100%);
+  border-bottom: 2px solid rgba(184, 74, 38, 0.45);
 }
 
 .gc-card-visual.mystery3d {
-  background: radial-gradient(circle at 50% 35%, #3b1764 0%, #140826 100%);
-  border-bottom: 2px solid rgba(192, 132, 252, 0.45);
+  background: radial-gradient(circle at 50% 35%, #5C3420 0%, #241610 100%);
+  border-bottom: 2px solid rgba(240, 161, 115, 0.45);
 }
 
 .gc-card-visual.lab3d {
-  background: radial-gradient(circle at 50% 35%, #1e295b 0%, #091326 100%);
-  border-bottom: 2px solid rgba(96, 165, 250, 0.35);
+  background: radial-gradient(circle at 50% 35%, #5C3420 0%, #241610 100%);
+  border-bottom: 2px solid rgba(217, 123, 79, 0.35);
 }
 
 .gc-card-visual.er3d {
@@ -143,13 +143,13 @@
 }
 
 .gc-card-visual.escape3d {
-  background: radial-gradient(circle at 50% 35%, #0d3b38 0%, #05191a 100%);
-  border-bottom: 2px solid rgba(52, 211, 153, 0.35);
+  background: radial-gradient(circle at 50% 35%, #3A2113 0%, #1D120C 100%);
+  border-bottom: 2px solid rgba(184, 74, 38, 0.35);
 }
 
 .gc-card-visual.arcade2d {
-  background: radial-gradient(circle at 50% 35%, #0f392b 0%, #061814 100%);
-  border-bottom: 2px solid rgba(16, 185, 129, 0.3);
+  background: radial-gradient(circle at 50% 35%, #3A2113 0%, #1D120C 100%);
+  border-bottom: 2px solid rgba(132, 48, 26, 0.3);
 }
 
 .gc-visual-top-row {
@@ -162,9 +162,9 @@
 }
 
 .gc-badge-pill {
-  background: rgba(14, 165, 233, 0.24);
-  border: 1px solid rgba(56, 189, 248, 0.55);
-  color: #7dd3fc;
+  background: rgba(166, 61, 33, 0.24);
+  border: 1px solid rgba(184, 74, 38, 0.55);
+  color: #F0A173;
   font-size: 0.78rem;
   font-weight: 700;
   padding: 3px 11px;
@@ -172,9 +172,9 @@
 }
 
 .gc-card-visual.mystery3d .gc-badge-pill {
-  background: rgba(168, 85, 247, 0.25);
-  border-color: rgba(192, 132, 252, 0.65);
-  color: #e9d5ff;
+  background: rgba(217, 123, 79, 0.25);
+  border-color: rgba(240, 161, 115, 0.65);
+  color: #F9E4D8;
 }
 
 .gc-card-visual.er3d .gc-badge-pill {
@@ -185,13 +185,13 @@
 
 .gc-card-visual.escape3d .gc-badge-pill,
 .gc-card-visual.arcade2d .gc-badge-pill {
-  background: rgba(16, 185, 129, 0.22);
-  border-color: rgba(52, 211, 153, 0.55);
-  color: #6ee7b7;
+  background: rgba(132, 48, 26, 0.22);
+  border-color: rgba(184, 74, 38, 0.55);
+  color: #D97B4F;
 }
 
 .gc-mode-tag {
-  color: #cbd5e1;
+  color: #F3C6A5;
   font-size: 0.8rem;
   font-weight: 600;
   background: rgba(255, 255, 255, 0.08);
@@ -215,9 +215,9 @@
 }
 
 .gc-visual-floating-chips span {
-  background: rgba(15, 23, 42, 0.72);
+  background: rgba(36, 22, 16, 0.72);
   border: 1px solid rgba(255, 255, 255, 0.15);
-  color: #f1f5f9;
+  color: #FBF3E9;
   font-size: 0.76rem;
   padding: 3px 9px;
   border-radius: 999px;
@@ -234,20 +234,20 @@
 .gc-card-title {
   margin: 0;
   font-size: 1.3rem;
-  color: var(--navy, #0b3c5d);
+  color: var(--navy, #3A2113);
 }
 
 .gc-card-subtitle {
   margin: 0;
   font-weight: 600;
   font-size: 0.95rem;
-  color: var(--gc-accent, #0e9aa7);
+  color: var(--gc-accent, #84301A);
 }
 
 .gc-card-desc {
   margin: 0;
   font-size: 0.92rem;
-  color: var(--muted, #587282);
+  color: var(--muted, #7A5C44);
   line-height: 1.65;
 }
 
@@ -265,7 +265,7 @@
   gap: 8px;
   font-size: 0.88rem;
   line-height: 1.5;
-  color: var(--ink, #12303f);
+  color: var(--ink, #3A2113);
 }
 
 .gc-check-icon {
@@ -275,8 +275,8 @@
   width: 18px;
   height: 18px;
   border-radius: 50%;
-  background: rgba(14, 154, 167, 0.15);
-  color: var(--gc-accent, #0e9aa7);
+  background: rgba(132, 48, 26, 0.15);
+  color: var(--gc-accent, #84301A);
   font-weight: 800;
   font-size: 0.75rem;
   flex-shrink: 0;
@@ -284,8 +284,8 @@
 }
 
 .gc-controls-box {
-  background: var(--tint, #eaf6f8);
-  border: 1px solid var(--line, #d3e4ea);
+  background: var(--tint, #F9E4D8);
+  border: 1px solid var(--line, #F3C6A5);
   border-radius: 10px;
   padding: 10px 12px;
   font-size: 0.83rem;
@@ -295,7 +295,7 @@
 }
 
 .gc-controls-box strong {
-  color: var(--navy, #0b3c5d);
+  color: var(--navy, #3A2113);
 }
 
 .gc-card-actions {
@@ -310,12 +310,12 @@
   width: 100%;
   padding: 13px 20px;
   border-radius: 12px;
-  background: linear-gradient(135deg, var(--gc-accent, #0e9aa7), var(--gc-secondary, #0284c7));
+  background: linear-gradient(135deg, var(--gc-accent, #84301A), var(--gc-secondary, #84301A));
   color: #ffffff;
   font-weight: 700;
   font-size: 1rem;
   text-decoration: none;
-  box-shadow: 0 6px 16px rgba(14, 154, 167, 0.28);
+  box-shadow: 0 6px 16px rgba(132, 48, 26, 0.28);
   transition: filter 0.18s ease, transform 0.18s ease;
 }
 
@@ -326,7 +326,7 @@
 }
 
 .gc-stewardship-banner {
-  border-inline-start: 5px solid var(--teal, #0e9aa7);
+  border-inline-start: 5px solid var(--teal, #84301A);
 }
 
 .gc-stewardship-grid {

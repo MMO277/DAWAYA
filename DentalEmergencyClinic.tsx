@@ -19,7 +19,7 @@ export default function DentalEmergencyClinic() {
  <section
  className="card"
  style={{
- background: 'linear-gradient(135deg, #0D1F38 0%, #0e7490 55%, #0891b2 100%)',
+ background: 'linear-gradient(135deg, #3A2113 0%, #84301A 55%, #84301A 100%)',
  color: '#ffffff',
  borderRadius: '20px',
  padding: '28px 24px',
@@ -27,10 +27,10 @@ export default function DentalEmergencyClinic() {
  }}
  >
  <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', flexWrap: 'wrap', gap: '10px', marginBottom: '10px'}}>
- <span style={{ background: 'rgba(255,255,255,0.2)', padding: '6px 14px', borderRadius: '30px', fontSize: '0.84rem', fontWeight: 700, color: '#cffafe'}}>
+ <span style={{ background: 'rgba(255,255,255,0.2)', padding: '6px 14px', borderRadius: '30px', fontSize: '0.84rem', fontWeight: 700, color: '#F9E4D8'}}>
  {tr(lang, 'عيادة واستشاري طب وجراحة الفم والأسنان (خبرة 40 عاماً)', 'Senior Dental & Oral Surgery Emergency Clinic')}
  </span>
- <Link to="/clinics"className="btn small"style={{ background: '#ffffff', color: '#0D1F38', fontWeight: 800, textDecoration: 'none', borderRadius: '20px'}}>
+ <Link to="/clinics"className="btn small"style={{ background: '#ffffff', color: '#3A2113', fontWeight: 800, textDecoration: 'none', borderRadius: '20px'}}>
  {tr(lang, 'العودة لمجمع العيادات', 'Back to Clinics Hub')}
  </Link>
  </div>
@@ -67,9 +67,9 @@ export default function DentalEmergencyClinic() {
  textAlign: isAr ? 'right': 'left',
  padding: '14px',
  borderRadius: '14px',
- border: sel ? '2px solid #0891b2': '1px solid var(--line)',
- background: sel ? 'linear-gradient(135deg, #0D1F38 0%, #0891b2 100%)': '#ffffff',
- color: sel ? '#ffffff': '#0f172a',
+ border: sel ? '2px solid #84301A': '1px solid var(--line)',
+ background: sel ? 'linear-gradient(135deg, #3A2113 0%, #84301A 100%)': '#ffffff',
+ color: sel ? '#ffffff': '#241610',
  cursor: 'pointer',
  }}
  >
@@ -83,7 +83,7 @@ export default function DentalEmergencyClinic() {
 
  {activeTab === 'night_pulpitis'&& (
  <section className="card"style={{ borderRadius: '16px', padding: '22px', marginBottom: '28px'}}>
- <h2 style={{ margin: '0 0 12px', fontSize: '1.35rem', fontWeight: 900, color: '#0D1F38'}}>
+ <h2 style={{ margin: '0 0 12px', fontSize: '1.35rem', fontWeight: 900, color: '#3A2113'}}>
  بروتوكول إنقاذ «ألم عصب الضرس الليلي» (لماذا يشتد الوجع عند النوم؟)
  </h2>
  <p className="small"style={{ fontWeight: 600, lineHeight: 1.6, marginBottom: '12px'}}>
@@ -128,11 +128,11 @@ export default function DentalEmergencyClinic() {
  )}
 
  {activeTab === 'avulsed_tooth'&& (
- <section className="card"style={{ borderRadius: '16px', padding: '22px', marginBottom: '28px', border: '2px solid #0891b2'}}>
- <h2 style={{ margin: '0 0 12px', fontSize: '1.35rem', fontWeight: 900, color: '#0D1F38'}}>
+ <section className="card"style={{ borderRadius: '16px', padding: '22px', marginBottom: '28px', border: '2px solid #84301A'}}>
+ <h2 style={{ margin: '0 0 12px', fontSize: '1.35rem', fontWeight: 900, color: '#3A2113'}}>
  معجزة طبية لا يعرفها 99% من الناس: إنقاذ السنة الدائمة الساقطة بالكامل في الحوادث!
  </h2>
- <p className="small"style={{ fontWeight: 700, color: '#0e7490', marginBottom: '12px'}}>
+ <p className="small"style={{ fontWeight: 700, color: '#84301A', marginBottom: '12px'}}>
  إذا وقع طفل (بعد سن 7 سنوات) أو بالغ وانخلعت سنته الأمامية الدائمة بالكامل من جذورها، يمكنك إعادة زرعها لتعيش مدى الحياة إذا اتبعت الـ 4 خطوات الذهبية خلال 60 دقيقة:
  </p>
  <div style={{ display: 'grid', gap: '10px'}}>
@@ -151,7 +151,7 @@ export default function DentalEmergencyClinic() {
 
  {activeTab === 'post_extraction'&& (
  <section className="card"style={{ borderRadius: '16px', padding: '22px', marginBottom: '28px'}}>
- <h2 style={{ margin: '0 0 12px', fontSize: '1.35rem', fontWeight: 900, color: '#0D1F38'}}>
+ <h2 style={{ margin: '0 0 12px', fontSize: '1.35rem', fontWeight: 900, color: '#3A2113'}}>
  دستور الـ 24 ساعة الذهبية بعد خلع الضرس أو جراحة ضرس العقل
  </h2>
  <p className="small"style={{ fontWeight: 600, lineHeight: 1.7 }}>
@@ -165,7 +165,7 @@ export default function DentalEmergencyClinic() {
 
  {activeTab === 'ulcers_gums'&& (
  <section className="card"style={{ borderRadius: '16px', padding: '22px', marginBottom: '28px'}}>
- <h2 style={{ margin: '0 0 12px', fontSize: '1.35rem', fontWeight: 900, color: '#0D1F38'}}>
+ <h2 style={{ margin: '0 0 12px', fontSize: '1.35rem', fontWeight: 900, color: '#3A2113'}}>
  علاج قرح الفم المؤلمة (Aphthous Ulcers) وفطريات اللسان ونزيف اللثة
  </h2>
  <p className="small"style={{ fontWeight: 600, lineHeight: 1.7 }}>
@@ -178,7 +178,7 @@ export default function DentalEmergencyClinic() {
 
  {activeTab === 'anesthesia_safety'&& (
  <section className="card"style={{ borderRadius: '16px', padding: '22px', marginBottom: '28px'}}>
- <h2 style={{ margin: '0 0 12px', fontSize: '1.35rem', fontWeight: 900, color: '#0D1F38'}}>
+ <h2 style={{ margin: '0 0 12px', fontSize: '1.35rem', fontWeight: 900, color: '#3A2113'}}>
  أمان بنج الأسنان والخلع للحوامل ومرضى القلب والسكر والسيولة
  </h2>
  <p className="small"style={{ fontWeight: 600, lineHeight: 1.7 }}>

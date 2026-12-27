@@ -104,7 +104,7 @@ export default function AccountPage() {
  role="status"
  aria-live="polite"
  style={{
- background: errorMsg ? '#991B1B': '#065F46',
+ background: errorMsg ? '#991B1B': '#3A2113',
  color: '#FFFFFF',
  padding: '10px 14px',
  borderRadius: '12px',
@@ -340,7 +340,7 @@ export default function AccountPage() {
  {/* Top Profile Header Card */}
  <section
  style={{
- background: 'linear-gradient(135deg, #071E2E 0%, #0E3746 60%, #0F5E56 100%)',
+ background: 'linear-gradient(135deg, #241610 0%, #3A2113 60%, #5C3420 100%)',
  color: '#FFFFFF',
  borderRadius: '20px',
  padding: '22px 18px',
@@ -356,7 +356,7 @@ export default function AccountPage() {
  <img
  src={user.photoURL}
  alt={user.displayName || 'User'}
- style={{ width: '74px', height: '74px', borderRadius: '50%', objectFit: 'cover', border: '3px solid #34D399'}}
+ style={{ width: '74px', height: '74px', borderRadius: '50%', objectFit: 'cover', border: '3px solid #B84A26'}}
  />
  ) : (
  <div
@@ -364,7 +364,7 @@ export default function AccountPage() {
  width: '74px',
  height: '74px',
  borderRadius: '50%',
- background: '#10B981',
+ background: '#84301A',
  color: '#052E16',
  display: 'grid',
  placeItems: 'center',
@@ -378,14 +378,14 @@ export default function AccountPage() {
  <h1 style={{ margin: '2px 0 0', fontSize: '1.25rem', fontWeight: 900, color: '#FFFFFF'}}>
  {user.displayName || (isAr ? 'مستخدم دوايا': 'DAWAYA User')}
  </h1>
- <div style={{ fontSize: '0.82rem', color: '#CBD5E1'}} dir="ltr">
+ <div style={{ fontSize: '0.82rem', color: '#F3C6A5'}} dir="ltr">
  {user.email}
  </div>
  <span
  style={{
- background: 'rgba(16, 185, 129, 0.22)',
- border: '1px solid #34D399',
- color: '#6EE7B7',
+ background: 'rgba(132, 48, 26, 0.22)',
+ border: '1px solid #B84A26',
+ color: '#D97B4F',
  borderRadius: '999px',
  padding: '4px 12px',
  fontSize: '0.76rem',
@@ -397,27 +397,27 @@ export default function AccountPage() {
  </>
  ) : authLoading ? (
  <>
- <UnslopIcon name="lock"size={32} color="#6EE7B7"/>
+ <UnslopIcon name="lock"size={32} color="#D97B4F"/>
  <h1 style={{ margin: '4px 0 0', fontSize: '1.2rem', color: '#FFFFFF'}}>
  {isAr ? 'بنجهّز حسابك': 'Preparing your account'}
  </h1>
- <p style={{ margin: 0, fontSize: '0.82rem', color: '#CBD5E1'}} role="status" aria-live="polite">
+ <p style={{ margin: 0, fontSize: '0.82rem', color: '#F3C6A5'}} role="status" aria-live="polite">
  {isAr ? 'لحظة واحدة وبنرجع جلستك المحفوظة.': 'One moment while we restore your saved session.'}
  </p>
  </>
  ) : (
  <>
- <UnslopIcon name="lock"size={32} color="#6EE7B7"/>
+ <UnslopIcon name="lock"size={32} color="#D97B4F"/>
  <h1 style={{ margin: '4px 0 0', fontSize: '1.2rem', color: '#FFFFFF'}}>
  {isAr ? 'حسابي وإعدادات دوايا': 'My Account & Settings'}
  </h1>
- <p style={{ margin: 0, fontSize: '0.82rem', color: '#CBD5E1'}}>
+ <p style={{ margin: 0, fontSize: '0.82rem', color: '#F3C6A5'}}>
  {isAr ? 'سجّل دخولك لحفظ عنوانك ومتابعة طلباتك وتغيير كلمة المرور.': 'Sign in to manage your profile, delivery address, and password.'}
  </p>
  <button
  type="button"
  onClick={() => openAuthModal()}
- style={{ background: '#10B981', color: '#052E16', border: 'none', borderRadius: '10px', padding: '10px 22px', fontWeight: 900, fontSize: '0.86rem', cursor: 'pointer', marginTop: '4px'}}
+ style={{ background: '#84301A', color: '#052E16', border: 'none', borderRadius: '10px', padding: '10px 22px', fontWeight: 900, fontSize: '0.86rem', cursor: 'pointer', marginTop: '4px'}}
  >
  {isAr ? 'تسجيل الدخول / إنشاء حساب': 'Sign In / Create Account'}
  </button>
@@ -429,22 +429,22 @@ export default function AccountPage() {
  {/* Card: Dawaya short account code (staging until design approval) */}
  {SHORT_ID_ROLES_ENABLED && user && (
  <section className="card" style={{ padding: '18px', borderRadius: '18px', display: 'grid', gap: '12px' }}>
- <strong style={{ fontSize: '0.96rem', color: '#0D1F38' }}>
+ <strong style={{ fontSize: '0.96rem', color: '#3A2113' }}>
  {isAr ? 'كود حسابك في دوايا' : 'Your Dawaya account code'}
  </strong>
- <p style={{ margin: 0, fontSize: '0.82rem', color: '#334155', lineHeight: 1.7 }}>
+ <p style={{ margin: 0, fontSize: '0.82rem', color: '#5C3420', lineHeight: 1.7 }}>
  {isAr
  ? 'ابعت الكود ده للإدارة أو صاحب الصيدلية لو هتشتغل معاهم، وهم يربطوا حسابك بالدور والمكان. الكود للبحث بس ومش كلمة سر ومش بيدي صلاحية لوحده.'
  : 'Send this code to Dawaya admin or the pharmacy owner so they can link your account to a role and place. It is a lookup code only, not a password or permission.'}
  </p>
  {accountCodeLoading ? (
- <p style={{ margin: 0, color: '#5b6b80', fontWeight: 800 }}>
+ <p style={{ margin: 0, color: '#7A5C44', fontWeight: 800 }}>
  {isAr ? 'بنجهز كود حسابك...' : 'Preparing your account code...'}
  </p>
  ) : accountCode ? (
  <>
  <div style={{ display: 'flex', flexWrap: 'wrap', alignItems: 'center', gap: '10px' }}>
- <code dir="ltr" style={{ fontSize: '1.35rem', fontWeight: 900, letterSpacing: '1px', color: '#0a6b4e', background: '#ECFDF5', border: '1.5px solid #6EE7B7', borderRadius: '12px', padding: '9px 16px' }}>
+ <code dir="ltr" style={{ fontSize: '1.35rem', fontWeight: 900, letterSpacing: '1px', color: '#5C3420', background: '#FBF3E9', border: '1.5px solid #D97B4F', borderRadius: '12px', padding: '9px 16px' }}>
  {accountCode.code}
  </code>
  <button
@@ -455,12 +455,12 @@ export default function AccountPage() {
  window.setTimeout(() => setAccountCodeCopied(false), 2500);
  }).catch(() => setAccountCodeError(isAr ? 'تعذر النسخ، اكتب الكود يدويًا.' : 'Copy failed; type the code manually.'));
  }}
- style={{ background: '#0a6b4e', color: '#FFFFFF', border: 'none', borderRadius: '10px', padding: '10px 16px', fontWeight: 900, cursor: 'pointer' }}
+ style={{ background: '#5C3420', color: '#FFFFFF', border: 'none', borderRadius: '10px', padding: '10px 16px', fontWeight: 900, cursor: 'pointer' }}
  >
  {accountCodeCopied ? (isAr ? 'اتنسخ' : 'Copied') : (isAr ? 'نسخ الكود' : 'Copy code')}
  </button>
  </div>
- <p style={{ margin: 0, fontSize: '0.82rem', color: '#334155' }}>
+ <p style={{ margin: 0, fontSize: '0.82rem', color: '#5C3420' }}>
  {isAr ? 'دورك الحالي: ' : 'Current role: '}
  <strong>{isAr ? (ROLE_LABELS_AR[accountCode.role] || accountCode.role) : accountCode.role}</strong>
  {accountCode.pharmacyName ? ` — ${accountCode.pharmacyName}` : ''}
@@ -479,20 +479,20 @@ export default function AccountPage() {
  {/* Card 1: Personal Info & Delivery Address */}
  {user && (
  <section className="card"style={{ padding: '18px', borderRadius: '18px', display: 'grid', gap: '12px'}}>
- <strong style={{ fontSize: '0.96rem', color: '#0D1F38'}}>
+ <strong style={{ fontSize: '0.96rem', color: '#3A2113'}}>
  {isAr ? 'البيانات الشخصية وعنوان التوصيل': 'Personal Info & Delivery Address'}
  </strong>
- <label style={{ display: 'grid', gap: '4px', fontSize: '0.78rem', fontWeight: 800, color: '#334155'}}>
+ <label style={{ display: 'grid', gap: '4px', fontSize: '0.78rem', fontWeight: 800, color: '#5C3420'}}>
  <span>{isAr ? 'الاسم الكامل': 'Full Name'}</span>
  <input
  type="text"
  value={displayName}
  onChange={(e) => setDisplayName(e.target.value)}
  placeholder={isAr ? 'اكتب اسمك الكامل': 'Your full name'}
- style={{ border: '1.5px solid #CBD5E1', borderRadius: '10px', padding: '9px 12px', fontSize: '0.84rem', width: '100%'}}
+ style={{ border: '1.5px solid #F3C6A5', borderRadius: '10px', padding: '9px 12px', fontSize: '0.84rem', width: '100%'}}
  />
  </label>
- <label style={{ display: 'grid', gap: '4px', fontSize: '0.78rem', fontWeight: 800, color: '#334155'}}>
+ <label style={{ display: 'grid', gap: '4px', fontSize: '0.78rem', fontWeight: 800, color: '#5C3420'}}>
  <span>{isAr ? 'رقم الموبايل': 'Mobile Number'}</span>
  <input
  type="tel"
@@ -500,20 +500,20 @@ export default function AccountPage() {
  value={phone}
  onChange={(e) => setPhone(e.target.value)}
  placeholder="أدخل رقم الموبايل"
- style={{ border: '1.5px solid #CBD5E1', borderRadius: '10px', padding: '9px 12px', fontSize: '0.84rem', width: '100%'}}
+ style={{ border: '1.5px solid #F3C6A5', borderRadius: '10px', padding: '9px 12px', fontSize: '0.84rem', width: '100%'}}
  />
  </label>
- <label style={{ display: 'grid', gap: '4px', fontSize: '0.78rem', fontWeight: 800, color: '#334155'}}>
+ <label style={{ display: 'grid', gap: '4px', fontSize: '0.78rem', fontWeight: 800, color: '#5C3420'}}>
  <span>{isAr ? 'العنوان المحفوظ للتوصيل': 'Saved Delivery Address'}</span>
  <input
  type="text"
  value={address}
  onChange={(e) => setAddress(e.target.value)}
  placeholder={isAr ? 'أدخل عنوان التوصيل': 'Enter delivery address'}
- style={{ border: '1.5px solid #CBD5E1', borderRadius: '10px', padding: '9px 12px', fontSize: '0.84rem', width: '100%'}}
+ style={{ border: '1.5px solid #F3C6A5', borderRadius: '10px', padding: '9px 12px', fontSize: '0.84rem', width: '100%'}}
  />
  </label>
- <p style={{ margin: 0, fontSize: '0.74rem', color: '#5b6b80', lineHeight: 1.6 }}>
+ <p style={{ margin: 0, fontSize: '0.74rem', color: '#7A5C44', lineHeight: 1.6 }}>
  {isAr
  ? 'رقم الموبايل والعنوان محفوظين على حسابك، فبيرجعوا معاك على أي جهاز تدخل منه، وبيتبعتوا للصيدلية بس لما تعمل طلب. تقدر تمسحهم في أي وقت بتفضية الخانة وحفظ التعديلات.'
  : 'Your phone number and address are saved on your account, so they come back on any device you sign in from, and they are only sent to the pharmacy when you place an order. You can clear them any time by emptying the field and saving.'}
@@ -523,7 +523,7 @@ export default function AccountPage() {
   type="button"
  disabled={savingProfile}
  onClick={() => void handleSaveProfile()}
- style={{ background: '#0a6b4e', color: '#FFFFFF', border: 'none', borderRadius: '10px', padding: '10px 16px', fontWeight: 900, fontSize: '0.86rem', cursor: 'pointer'}}
+ style={{ background: '#5C3420', color: '#FFFFFF', border: 'none', borderRadius: '10px', padding: '10px 16px', fontWeight: 900, fontSize: '0.86rem', cursor: 'pointer'}}
  >
  {savingProfile ? (isAr ? 'جاري الحفظ...': 'Saving...') : isAr ? 'حفظ التعديلات ': 'Save Changes '}
  </button>
@@ -533,13 +533,13 @@ export default function AccountPage() {
  {/* Card 2: Security & Password */}
  {user && (
  <section className="card"style={{ padding: '18px', borderRadius: '18px', display: 'grid', gap: '12px'}}>
- <strong style={{ fontSize: '0.96rem', color: '#0D1F38'}}>
+ <strong style={{ fontSize: '0.96rem', color: '#3A2113'}}>
  {isAr ? 'الأمان وكلمة المرور': 'Security & Password'}
  </strong>
  {biometricAvailable && (
- <div style={{ display: 'grid', gap: '8px', background: '#F8FAFC', padding: '12px', borderRadius: '12px', border: '1px solid #E2E8F0'}}>
+ <div style={{ display: 'grid', gap: '8px', background: '#FBF3E9', padding: '12px', borderRadius: '12px', border: '1px solid #F9E4D8'}}>
  <div style={{ display: 'flex', flexWrap: 'wrap', justifyContent: 'space-between', alignItems: 'center', gap: '8px'}}>
- <strong style={{ fontSize: '0.86rem', color: '#0D1F38'}}>
+ <strong style={{ fontSize: '0.86rem', color: '#3A2113'}}>
  {isAr ? 'قفل التطبيق بالبصمة': 'Biometric app lock'}
  </strong>
  <button
@@ -549,7 +549,7 @@ export default function AccountPage() {
  aria-label={isAr ? 'قفل التطبيق بالبصمة' : 'Biometric app lock'}
  disabled={biometricBusy}
  onClick={() => void handleToggleBiometricLock()}
- style={{ background: biometricEnabled ? '#0a6b4e' : '#FFFFFF', color: biometricEnabled ? '#FFFFFF' : '#0D1F38', border: '1.5px solid #0a6b4e', borderRadius: '999px', padding: '7px 16px', fontWeight: 900, fontSize: '0.8rem', cursor: 'pointer'}}
+ style={{ background: biometricEnabled ? '#5C3420' : '#FFFFFF', color: biometricEnabled ? '#FFFFFF' : '#3A2113', border: '1.5px solid #5C3420', borderRadius: '999px', padding: '7px 16px', fontWeight: 900, fontSize: '0.8rem', cursor: 'pointer'}}
  >
  {biometricBusy
  ? (isAr ? 'استنى لحظة...' : 'One moment...')
@@ -558,13 +558,13 @@ export default function AccountPage() {
  : (isAr ? 'تفعيل' : 'Turn on')}
  </button>
  </div>
- <p style={{ margin: 0, fontSize: '0.78rem', color: '#334155', lineHeight: 1.7}}>
+ <p style={{ margin: 0, fontSize: '0.78rem', color: '#5C3420', lineHeight: 1.7}}>
  {isAr
  ? 'لما تفعّله، التطبيق هيطلب بصمتك أو قفل الموبايل كل مرة تفتحه أو ترجعله بعد ما تبعد عنه شوية. جلستك بتفضل محفوظة، ولو البصمة ما اشتغلتش تقدر دايمًا تدخل بحساب جوجل.'
  : 'When on, the app asks for your fingerprint or phone lock whenever you open it or return after a while. Your session stays saved, and Google sign-in always remains available.'}
  </p>
  {biometricMessage && (
- <p role="status" aria-live="polite" style={{ margin: 0, fontSize: '0.8rem', fontWeight: 800, color: '#334155', lineHeight: 1.7}}>
+ <p role="status" aria-live="polite" style={{ margin: 0, fontSize: '0.8rem', fontWeight: 800, color: '#5C3420', lineHeight: 1.7}}>
  {biometricMessage}
  </p>
  )}
@@ -572,27 +572,27 @@ export default function AccountPage() {
  )}
  {isPasswordProvider ? (
  <>
- <label style={{ display: 'grid', gap: '4px', fontSize: '0.78rem', fontWeight: 800, color: '#334155'}}>
+ <label style={{ display: 'grid', gap: '4px', fontSize: '0.78rem', fontWeight: 800, color: '#5C3420'}}>
  <span>{isAr ? 'كلمة المرور الحالية': 'Current Password'}</span>
  <input
  type={showPass ? 'text': 'password'}
  value={currentPassword}
  onChange={(e) => setCurrentPassword(e.target.value)}
  placeholder="••••••••"
- style={{ border: '1.5px solid #CBD5E1', borderRadius: '10px', padding: '9px 12px', fontSize: '0.84rem', width: '100%'}}
+ style={{ border: '1.5px solid #F3C6A5', borderRadius: '10px', padding: '9px 12px', fontSize: '0.84rem', width: '100%'}}
  />
  </label>
- <label style={{ display: 'grid', gap: '4px', fontSize: '0.78rem', fontWeight: 800, color: '#334155'}}>
+ <label style={{ display: 'grid', gap: '4px', fontSize: '0.78rem', fontWeight: 800, color: '#5C3420'}}>
  <span>{isAr ? 'كلمة المرور الجديدة (6 أحرف على الأقل)': 'New Password (min 6 chars)'}</span>
  <input
  type={showPass ? 'text': 'password'}
  value={newPassword}
  onChange={(e) => setNewPassword(e.target.value)}
  placeholder="••••••••"
- style={{ border: '1.5px solid #CBD5E1', borderRadius: '10px', padding: '9px 12px', fontSize: '0.84rem', width: '100%'}}
+ style={{ border: '1.5px solid #F3C6A5', borderRadius: '10px', padding: '9px 12px', fontSize: '0.84rem', width: '100%'}}
  />
  </label>
- <label style={{ display: 'inline-flex', alignItems: 'center', gap: '6px', fontSize: '0.76rem', color: '#475569', cursor: 'pointer'}}>
+ <label style={{ display: 'inline-flex', alignItems: 'center', gap: '6px', fontSize: '0.76rem', color: '#6B4E36', cursor: 'pointer'}}>
  <input type="checkbox"checked={showPass} onChange={(e) => setShowPass(e.target.checked)} />
  <span>{isAr ? 'إظهار كلمات المرور': 'Show passwords'}</span>
  </label>
@@ -602,14 +602,14 @@ export default function AccountPage() {
  type="button"
  disabled={savingPass}
  onClick={() => void handleUpdatePassword()}
- style={{ flex: 1, minWidth: '160px', background: '#0a6b4e', color: '#FFFFFF', border: 'none', borderRadius: '10px', padding: '10px 14px', fontWeight: 800, fontSize: '0.82rem', cursor: 'pointer'}}
+ style={{ flex: 1, minWidth: '160px', background: '#5C3420', color: '#FFFFFF', border: 'none', borderRadius: '10px', padding: '10px 14px', fontWeight: 800, fontSize: '0.82rem', cursor: 'pointer'}}
  >
  {savingPass ? (isAr ? 'جاري التحديث...': 'Updating...') : isAr ? 'تحديث كلمة المرور': 'Update Password'}
  </button>
  <button
  type="button"
  onClick={() => void handleSendResetEmail()}
- style={{ flex: 1, minWidth: '160px', background: '#F8FAFC', color: '#0D1F38', border: '1.5px solid #CBD5E1', borderRadius: '10px', padding: '10px 14px', fontWeight: 800, fontSize: '0.8rem', cursor: 'pointer'}}
+ style={{ flex: 1, minWidth: '160px', background: '#FBF3E9', color: '#3A2113', border: '1.5px solid #F3C6A5', borderRadius: '10px', padding: '10px 14px', fontWeight: 800, fontSize: '0.8rem', cursor: 'pointer'}}
  >
  {isAr ? 'إرسال رابط تعيين للإيميل': 'Send Reset Email'}
  </button>
@@ -617,7 +617,7 @@ export default function AccountPage() {
  </>
  ) : (
  <div style={{ display: 'grid', gap: '10px'}}>
- <div style={{ fontSize: '0.82rem', color: '#334155', background: '#F8FAFC', padding: '10px 12px', borderRadius: '10px', border: '1px solid #E2E8F0'}}>
+ <div style={{ fontSize: '0.82rem', color: '#5C3420', background: '#FBF3E9', padding: '10px 12px', borderRadius: '10px', border: '1px solid #F9E4D8'}}>
  {isAr
  ? 'حسابك مسجّل عبر Google — كلمة المرور تُدار بأمان من إعدادات حساب Google الخاص بك، ويمكنك أيضاً طلب رابط لتعيين كلمة مرور مباشرة على بريدك الإلكتروني.'
  : 'Signed in via Google — your password is managed by Google, or you can request a password setup email below.'}
@@ -626,7 +626,7 @@ export default function AccountPage() {
  <button
   type="button"
  onClick={() => void handleSendResetEmail()}
- style={{ background: '#0D1F38', color: '#FFFFFF', border: 'none', borderRadius: '10px', padding: '9px 14px', fontWeight: 800, fontSize: '0.8rem', cursor: 'pointer', width: 'fit-content'}}
+ style={{ background: '#3A2113', color: '#FFFFFF', border: 'none', borderRadius: '10px', padding: '9px 14px', fontWeight: 800, fontSize: '0.8rem', cursor: 'pointer', width: 'fit-content'}}
  >
  {isAr ? 'إرسال رابط تعيين كلمة مرور للإيميل': 'Send Password Setup Email'}
  </button>
@@ -638,10 +638,10 @@ export default function AccountPage() {
  {/* Card: Your data — export and account deletion */}
  {user && (
  <section className="card"style={{ padding: '18px', borderRadius: '18px', display: 'grid', gap: '12px'}}>
- <strong style={{ fontSize: '0.96rem', color: '#0D1F38'}}>
+ <strong style={{ fontSize: '0.96rem', color: '#3A2113'}}>
  {isAr ? 'بياناتك: تنزيل وحذف الحساب' : 'Your data: download and delete account'}
  </strong>
- <p style={{ margin: 0, fontSize: '0.8rem', color: '#334155', lineHeight: 1.7 }}>
+ <p style={{ margin: 0, fontSize: '0.8rem', color: '#5C3420', lineHeight: 1.7 }}>
  {isAr
  ? 'نزّل نسخة JSON من بيانات حسابك وملفك الصحي وتذكيراتك وبلاغاتك وطلباتك وروشتاتك على جهازك. الحذف يمسح بياناتك وحساب الدخول نهائيًا بعد إعادة تأكيد هويتك، ولا يمكن التراجع عنه.'
  : 'Download a JSON copy of your account, health profile, reminders, reports, orders and prescriptions to this device. Deletion permanently removes your data and sign-in account after you re-confirm your identity, and cannot be undone.'}
@@ -650,32 +650,32 @@ export default function AccountPage() {
  type="button"
  disabled={exporting}
  onClick={() => void handleExportData()}
- style={{ background: '#0D1F38', color: '#FFFFFF', border: 'none', borderRadius: '10px', padding: '10px 16px', fontWeight: 800, fontSize: '0.84rem', cursor: 'pointer', width: 'fit-content'}}
+ style={{ background: '#3A2113', color: '#FFFFFF', border: 'none', borderRadius: '10px', padding: '10px 16px', fontWeight: 800, fontSize: '0.84rem', cursor: 'pointer', width: 'fit-content'}}
  >
  {exporting ? (isAr ? 'جارٍ التجهيز...' : 'Preparing...') : (isAr ? 'تنزيل بياناتي' : 'Download my data')}
  </button>
- <label style={{ display: 'grid', gap: '4px', fontSize: '0.78rem', fontWeight: 800, color: '#334155'}}>
+ <label style={{ display: 'grid', gap: '4px', fontSize: '0.78rem', fontWeight: 800, color: '#5C3420'}}>
  <span>{isAr ? 'للحذف النهائي اكتب: حذف' : 'To delete permanently, type: DELETE'}</span>
  <input
  type="text"
  value={deleteConfirm}
  onChange={(e) => setDeleteConfirm(e.target.value)}
- style={{ border: '1.5px solid #CBD5E1', borderRadius: '10px', padding: '9px 12px', fontSize: '0.84rem', width: '100%'}}
+ style={{ border: '1.5px solid #F3C6A5', borderRadius: '10px', padding: '9px 12px', fontSize: '0.84rem', width: '100%'}}
  />
  </label>
  {isPasswordProvider && (
- <label style={{ display: 'grid', gap: '4px', fontSize: '0.78rem', fontWeight: 800, color: '#334155'}}>
+ <label style={{ display: 'grid', gap: '4px', fontSize: '0.78rem', fontWeight: 800, color: '#5C3420'}}>
  <span>{isAr ? 'كلمة المرور الحالية' : 'Current password'}</span>
  <input
  type="password"
  value={deletePassword}
  onChange={(e) => setDeletePassword(e.target.value)}
- style={{ border: '1.5px solid #CBD5E1', borderRadius: '10px', padding: '9px 12px', fontSize: '0.84rem', width: '100%'}}
+ style={{ border: '1.5px solid #F3C6A5', borderRadius: '10px', padding: '9px 12px', fontSize: '0.84rem', width: '100%'}}
  />
  </label>
  )}
  {dataMessage && (
- <p role="status" aria-live="polite" style={{ margin: 0, fontSize: '0.82rem', lineHeight: 1.7, color: '#334155', background: '#F8FAFC', border: '1px solid #E2E8F0', borderRadius: '10px', padding: '10px 12px' }}>
+ <p role="status" aria-live="polite" style={{ margin: 0, fontSize: '0.82rem', lineHeight: 1.7, color: '#5C3420', background: '#FBF3E9', border: '1px solid #F9E4D8', borderRadius: '10px', padding: '10px 12px' }}>
  {dataMessage}
  </p>
  )}
@@ -692,12 +692,12 @@ export default function AccountPage() {
 
  {/* Card 3: Quick Settings (Language, Theme, Logout) */}
  <section className="card"style={{ padding: '18px', borderRadius: '18px', display: 'grid', gap: '14px'}}>
- <strong style={{ fontSize: '0.96rem', color: '#0D1F38'}}>
+ <strong style={{ fontSize: '0.96rem', color: '#3A2113'}}>
  {isAr ? 'الإعدادات السريعة': 'Quick Settings'}
  </strong>
 
  <div style={{ display: 'flex', flexWrap: 'wrap', justifyContent: 'space-between', alignItems: 'center', gap: '8px'}}>
- <span style={{ fontSize: '0.84rem', fontWeight: 800, color: '#334155'}}>
+ <span style={{ fontSize: '0.84rem', fontWeight: 800, color: '#5C3420'}}>
  {isAr ? 'اللغة': 'Language'}
  </span>
  <div style={{ display: 'flex', flexWrap: 'wrap', gap: '6px'}}>
@@ -709,9 +709,9 @@ export default function AccountPage() {
  style={{
  padding: '6px 12px',
  borderRadius: '10px',
- border: lang === item.code ? 'none': '1px solid #CBD5E1',
- background: lang === item.code ? '#0a6b4e': '#F8FAFC',
- color: lang === item.code ? '#FFFFFF': '#334155',
+ border: lang === item.code ? 'none': '1px solid #F3C6A5',
+ background: lang === item.code ? '#5C3420': '#FBF3E9',
+ color: lang === item.code ? '#FFFFFF': '#5C3420',
  fontSize: '0.78rem',
  fontWeight: 800,
  cursor: 'pointer',
@@ -724,7 +724,7 @@ export default function AccountPage() {
  </div>
 
  <div style={{ display: 'flex', flexWrap: 'wrap', justifyContent: 'space-between', alignItems: 'center', gap: '8px'}}>
- <span style={{ fontSize: '0.84rem', fontWeight: 800, color: '#334155'}}>
+ <span style={{ fontSize: '0.84rem', fontWeight: 800, color: '#5C3420'}}>
  {isAr ? 'المظهر': 'Appearance'}
  </span>
  <div style={{ display: 'flex', gap: '6px'}}>
@@ -736,9 +736,9 @@ export default function AccountPage() {
  style={{
  padding: '6px 14px',
  borderRadius: '10px',
- border: dark ? 'none': '1px solid #CBD5E1',
- background: dark ? '#0a6b4e': '#F8FAFC',
- color: dark ? '#FFFFFF': '#334155',
+ border: dark ? 'none': '1px solid #F3C6A5',
+ background: dark ? '#5C3420': '#FBF3E9',
+ color: dark ? '#FFFFFF': '#5C3420',
  fontSize: '0.78rem',
  fontWeight: 800,
  cursor: 'pointer',
@@ -754,9 +754,9 @@ export default function AccountPage() {
  style={{
  padding: '6px 14px',
  borderRadius: '10px',
- border: !dark ? 'none': '1px solid #CBD5E1',
- background: !dark ? '#0a6b4e': '#F8FAFC',
- color: !dark ? '#FFFFFF': '#334155',
+ border: !dark ? 'none': '1px solid #F3C6A5',
+ background: !dark ? '#5C3420': '#FBF3E9',
+ color: !dark ? '#FFFFFF': '#5C3420',
  fontSize: '0.78rem',
  fontWeight: 800,
  cursor: 'pointer',
@@ -787,7 +787,7 @@ export default function AccountPage() {
  </button>
  )}
  </section>
- <div style={{ textAlign: 'center', fontSize: '0.62rem', color: '#5b6b80', padding: '14px 0'}}>{BUILD_MARKER}</div>
+ <div style={{ textAlign: 'center', fontSize: '0.62rem', color: '#7A5C44', padding: '14px 0'}}>{BUILD_MARKER}</div>
  </main>
  );
 }

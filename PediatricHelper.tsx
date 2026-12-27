@@ -26,18 +26,18 @@ function VisualDosingSyringe({ doseMl, isAr }: { doseMl: number; isAr: boolean }
       style={{
         padding: '14px',
         borderRadius: '16px',
-        background: 'linear-gradient(135deg, rgba(13, 31, 56, 0.05) 0%, rgba(19, 136, 102, 0.08) 100%)',
-        border: '1.5px solid rgba(19, 136, 102, 0.25)',
+        background: 'linear-gradient(135deg, rgba(58, 33, 19, 0.05) 0%, rgba(132, 48, 26, 0.08) 100%)',
+        border: '1.5px solid rgba(132, 48, 26, 0.25)',
         marginTop: '12px',
       }}
     >
       <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '8px'}}>
-        <b style={{ fontSize: '0.9rem', color: '#0D1F38', display: 'flex', alignItems: 'center', gap: '6px'}}>
+        <b style={{ fontSize: '0.9rem', color: '#3A2113', display: 'flex', alignItems: 'center', gap: '6px'}}>
  {isAr ? 'معيار السرنجة الفموية بالملليلتر (سنتي):': 'Oral Syringe Volume Level (mL):'}
         </b>
         <span
           className="badge"
-          style={{ background: '#138866', color: '#fff', fontWeight: 800, fontSize: '0.86rem'}}
+          style={{ background: '#84301A', color: '#fff', fontWeight: 800, fontSize: '0.86rem'}}
         >
           {doseMl.toFixed(1)} {isAr ? 'مل (سم³)': 'mL'}
         </span>
@@ -50,7 +50,7 @@ function VisualDosingSyringe({ doseMl, isAr }: { doseMl: number; isAr: boolean }
           height: '32px',
           background: '#FFFFFF',
           borderRadius: '8px',
-          border: '2px solid #0D1F38',
+          border: '2px solid #3A2113',
           overflow: 'hidden',
           boxShadow: 'inset 0 2px 4px rgba(0,0,0,0.1)',
         }}
@@ -60,7 +60,7 @@ function VisualDosingSyringe({ doseMl, isAr }: { doseMl: number; isAr: boolean }
           style={{
             height: '100%',
             width: `${pct}%`,
-            background: 'linear-gradient(90deg, #138866 0%, #22c55e 100%)',
+            background: 'linear-gradient(90deg, #84301A 0%, #22c55e 100%)',
             transition: 'width 0.3s ease',
             borderRadius: '4px',
           }}
@@ -90,8 +90,8 @@ function VisualDosingSyringe({ doseMl, isAr }: { doseMl: number; isAr: boolean }
                 paddingBlock: '2px',
               }}
             >
-              <span style={{ width: '1.5px', height: t % 5 === 0 ? '12px': '6px', background: '#0D1F38', opacity: 0.7 }} />
-              <span style={{ fontSize: '0.62rem', fontWeight: 800, color: '#0D1F38'}}>{t}</span>
+              <span style={{ width: '1.5px', height: t % 5 === 0 ? '12px': '6px', background: '#3A2113', opacity: 0.7 }} />
+              <span style={{ fontSize: '0.62rem', fontWeight: 800, color: '#3A2113'}}>{t}</span>
             </div>
           ))}
         </div>
@@ -423,7 +423,7 @@ export default function PediatricHelper() {
               target="_blank"
               rel="noopener noreferrer"
               className="btn"
-              style={{ background: '#138866', color: '#fff', fontWeight: 800, flex: '1 1 220px', textAlign: 'center'}}
+              style={{ background: '#84301A', color: '#fff', fontWeight: 800, flex: '1 1 220px', textAlign: 'center'}}
             >
  {isAr ? 'إرسال الجرعة للأم على واتساب': 'Send Dose to Mother on WhatsApp'}
             </a>
@@ -439,7 +439,7 @@ export default function PediatricHelper() {
 
 
       {/* Egyptian Antipyretic Safety Guide Card */}
-      <section className="card stack"style={{ borderInlineStart: '4px solid #138866'}}>
+      <section className="card stack"style={{ borderInlineStart: '4px solid #84301A'}}>
  <h2> {isAr ? 'دليل الأمان الطبي لخوافض الحرارة للأطفال في مصر:': 'Egyptian Pediatric Antipyretic Safety Matrix:'}</h2>
         <div className="grid">
           <div style={{ padding: '12px', borderRadius: '12px', background: 'rgba(22, 163, 74, 0.08)', border: '1px solid rgba(22, 163, 74, 0.25)'}}>

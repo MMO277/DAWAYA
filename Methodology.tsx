@@ -37,7 +37,7 @@ const ALL_WEBSITE_SOURCES: ScientificSourceItem[] = [
  category: 'nursing',
  categoryLabelAr: 'المراجع التمريضية والروشتة الخضراء',
  categoryLabelEn: 'Nursing Procedures & Green Rx',
- color: '#059669',
+ color: '#84301A',
  usedInPagesAr: 'الروشتة الخضراء (/green-prescription)',
  usedInPagesEn: 'Green Prescription (/green-prescription)',
  pageRoute: '/green-prescription',
@@ -55,7 +55,7 @@ const ALL_WEBSITE_SOURCES: ScientificSourceItem[] = [
  category: 'nursing',
  categoryLabelAr: 'المراجع التمريضية والروشتة الخضراء',
  categoryLabelEn: 'Nursing Procedures & Green Rx',
- color: '#059669',
+ color: '#84301A',
  usedInPagesAr: 'الروشتة الخضراء (/green-prescription) • مناوبة الطوارئ (/emergency-shift)',
  usedInPagesEn: 'Green Prescription (/green-prescription) • Emergency Shift (/emergency-shift)',
  pageRoute: '/green-prescription',
@@ -73,7 +73,7 @@ const ALL_WEBSITE_SOURCES: ScientificSourceItem[] = [
  category: 'nursing',
  categoryLabelAr: 'المراجع التمريضية والروشتة الخضراء',
  categoryLabelEn: 'Nursing Procedures & Green Rx',
- color: '#059669',
+ color: '#84301A',
  usedInPagesAr: 'الروشتة الخضراء (/green-prescription) • التثقيف الصوتي (/listen)',
  usedInPagesEn: 'Green Prescription (/green-prescription) • Audio Guides (/listen)',
  pageRoute: '/green-prescription',
@@ -91,7 +91,7 @@ const ALL_WEBSITE_SOURCES: ScientificSourceItem[] = [
  category: 'nursing',
  categoryLabelAr: 'المراجع التمريضية والروشتة الخضراء',
  categoryLabelEn: 'Nursing Procedures & Green Rx',
- color: '#059669',
+ color: '#84301A',
  usedInPagesAr: 'الروشتة الخضراء (/green-prescription)',
  usedInPagesEn: 'Green Prescription (/green-prescription)',
  pageRoute: '/green-prescription',
@@ -111,7 +111,7 @@ const ALL_WEBSITE_SOURCES: ScientificSourceItem[] = [
  category: 'egypt_who',
  categoryLabelAr: 'منظمة الصحة العالمية وهيئة الدواء المصرية',
  categoryLabelEn: 'WHO AWaRe & Egyptian Drug Authority',
- color: '#0d9488',
+ color: '#84301A',
  usedInPagesAr: 'دليل الأدوية (/medicines) • الصفحة الرئيسية (/)',
  usedInPagesEn: 'Drug Registry (/medicines) • Homepage (/)',
  pageRoute: '/medicines',
@@ -129,7 +129,7 @@ const ALL_WEBSITE_SOURCES: ScientificSourceItem[] = [
  category: 'egypt_who',
  categoryLabelAr: 'منظمة الصحة العالمية وهيئة الدواء المصرية',
  categoryLabelEn: 'WHO AWaRe & Egyptian Drug Authority',
- color: '#0d9488',
+ color: '#84301A',
  usedInPagesAr: 'السجل الدوائي (/medicines) • تحذير حقنة البرد (/cold-shot-warning)',
  usedInPagesEn: 'Drug Registry (/medicines) • Cold Shot Warning',
  pageRoute: '/cost-saver',
@@ -147,7 +147,7 @@ const ALL_WEBSITE_SOURCES: ScientificSourceItem[] = [
  category: 'egypt_who',
  categoryLabelAr: 'منظمة الصحة العالمية وهيئة الدواء المصرية',
  categoryLabelEn: 'WHO AWaRe & Egyptian Drug Authority',
- color: '#0d9488',
+ color: '#84301A',
  usedInPagesAr: 'خريطة مقاومة البكتيريا في مصر (Egypt AMR Map) • عداد المقاومة',
  usedInPagesEn: 'Egypt AMR Surveillance Map • Resistance Counter',
  pageRoute: '/',
@@ -165,7 +165,7 @@ const ALL_WEBSITE_SOURCES: ScientificSourceItem[] = [
  category: 'egypt_who',
  categoryLabelAr: 'منظمة الصحة العالمية وهيئة الدواء المصرية',
  categoryLabelEn: 'WHO AWaRe & Egyptian Drug Authority',
- color: '#0d9488',
+ color: '#84301A',
  usedInPagesAr: 'ماسح الباركود بالكاميرا (/scan) • السجل الدوائي (/medicines)',
  usedInPagesEn: 'Camera Barcode Scanner (/scan) • Drug Registry (/medicines)',
  pageRoute: '/scan',
@@ -185,7 +185,7 @@ const ALL_WEBSITE_SOURCES: ScientificSourceItem[] = [
  category: 'pharmacology',
  categoryLabelAr: 'الفارماكولوجي الإكلينيكي وتعديل جرعات الكلى والتداخلات',
  categoryLabelEn: 'Clinical Pharmacology, PK/PD & Renal Dosing',
- color: '#2563eb',
+ color: '#B84A26',
  usedInPagesAr: 'وضع الممارس الصحي (Clinical Pro Mode) • البطاقات الإكلينيكية (/medicine/:id)',
  usedInPagesEn: 'Clinical Pro Mode • Drug Monographs (/medicine/:id)',
  pageRoute: '/medicines',
@@ -203,7 +203,7 @@ const ALL_WEBSITE_SOURCES: ScientificSourceItem[] = [
  category: 'pharmacology',
  categoryLabelAr: 'الفارماكولوجي الإكلينيكي وتعديل جرعات الكلى والتداخلات',
  categoryLabelEn: 'Clinical Pharmacology, PK/PD & Renal Dosing',
- color: '#2563eb',
+ color: '#B84A26',
  usedInPagesAr: 'المحاكي البصري ثلاثي الأبعاد لآلية عمل الدواء (3D MOA Viewer) • مقارنة دواءين (/compare)',
  usedInPagesEn: '3D Mechanism of Action Viewer • Compare Drugs (/compare)',
  pageRoute: '/complete-checkup',
@@ -221,7 +221,7 @@ const ALL_WEBSITE_SOURCES: ScientificSourceItem[] = [
  category: 'pharmacology',
  categoryLabelAr: 'الفارماكولوجي الإكلينيكي وتعديل جرعات الكلى والتداخلات',
  categoryLabelEn: 'Clinical Pharmacology, PK/PD & Renal Dosing',
- color: '#2563eb',
+ color: '#B84A26',
  usedInPagesAr: 'رادار الروشتة 24 ساعة (/prescription-radar) • فاحص التداخلات (/interactions)',
  usedInPagesEn: 'Prescription Radar 24h (/prescription-radar) • Interactions (/interactions)',
  pageRoute: '/prescription-radar',
@@ -239,7 +239,7 @@ const ALL_WEBSITE_SOURCES: ScientificSourceItem[] = [
  category: 'pharmacology',
  categoryLabelAr: 'الفارماكولوجي الإكلينيكي وتعديل جرعات الكلى والتداخلات',
  categoryLabelEn: 'Clinical Pharmacology, PK/PD & Renal Dosing',
- color: '#2563eb',
+ color: '#B84A26',
  usedInPagesAr: 'تحذيرات الخلط الوريدي • دليل الأعراض الجانبية (/side-effects)',
  usedInPagesEn: 'IV Incompatibility Alerts • Side Effects Triage (/side-effects)',
  pageRoute: '/side-effects',
@@ -259,7 +259,7 @@ const ALL_WEBSITE_SOURCES: ScientificSourceItem[] = [
  category: 'peds_allergy',
  categoryLabelAr: 'جرعات الأطفال، مصفوفة الحساسية، والتخلص الآمن',
  categoryLabelEn: 'Pediatrics, Allergy R1 Matrix & Safe Disposal',
- color: '#7c3aed',
+ color: '#B84A26',
  usedInPagesAr: 'حاسبة شراب الأطفال ومحاكي السرنجة (/pediatric-helper)',
  usedInPagesEn: 'Pediatric Dosage & Syringe Simulator (/pediatric-helper)',
  pageRoute: '/pediatric-helper',
@@ -277,7 +277,7 @@ const ALL_WEBSITE_SOURCES: ScientificSourceItem[] = [
  category: 'peds_allergy',
  categoryLabelAr: 'جرعات الأطفال، مصفوفة الحساسية، والتخلص الآمن',
  categoryLabelEn: 'Pediatrics, Allergy R1 Matrix & Safe Disposal',
- color: '#7c3aed',
+ color: '#B84A26',
  usedInPagesAr: 'فاحص الحساسية والتفاعلات المتصالبة (/allergy-checker)',
  usedInPagesEn: 'Drug Allergy & Cross-Reactivity Checker (/allergy-checker)',
  pageRoute: '/allergy-checker',
@@ -295,7 +295,7 @@ const ALL_WEBSITE_SOURCES: ScientificSourceItem[] = [
  category: 'peds_allergy',
  categoryLabelAr: 'جرعات الأطفال، مصفوفة الحساسية، والتخلص الآمن',
  categoryLabelEn: 'Pediatrics, Allergy R1 Matrix & Safe Disposal',
- color: '#7c3aed',
+ color: '#B84A26',
  usedInPagesAr: 'دليل التخلص الآمن وحماية البيئة (/safe-disposal)',
  usedInPagesEn: 'Safe Antibiotic Disposal Guide (/safe-disposal)',
  pageRoute: '/safe-disposal',
@@ -388,19 +388,19 @@ export default function Methodology() {
  <section
  className="card"
  style={{
- background: 'linear-gradient(135deg, #0f172a 0%, #134e4a 100%)',
+ background: 'linear-gradient(135deg, #241610 0%, #3A2113 100%)',
  color: '#fff',
  borderRadius: '22px',
  padding: '26px',
- borderBottom: '4px solid #14b8a6',
+ borderBottom: '4px solid #A63D21',
  }}
  >
  <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-start', flexWrap: 'wrap', gap: '14px'}}>
  <div style={{ maxWidth: '780px'}}>
  <span
  style={{
- background: '#14b8a6',
- color: '#0f172a',
+ background: '#A63D21',
+ color: '#241610',
  padding: '4px 12px',
  borderRadius: '99px',
  fontSize: '0.8rem',
@@ -416,7 +416,7 @@ export default function Methodology() {
  'Scientific and Nursing References for Platform Modules'
  )}
  </h1>
- <p className="small"style={{ margin: 0, color: '#cbd5e1', lineHeight: 1.65 }}>
+ <p className="small"style={{ margin: 0, color: '#F3C6A5', lineHeight: 1.65 }}>
  {tr(
  lang,
  'قائمة بالمراجع التي استند إليها محتوى أقسام الموقع، ومنها كتب تمريضية ومنظمة الصحة العالمية (WHO AWaRe) وهيئة الدواء المصرية (EDA). ذكر أي مرجع أو جهة هنا لا يعني أنها اعتمدت دوايا أو راجعت محتواها. بيانات الأدوية الأساسية والأسعار الاسترشادية مصدرها قاعدة eg-drugs برخصة CC BY 4.0، والتفاصيل في صفحة المصادر وحقوق البيانات.',
@@ -424,7 +424,7 @@ export default function Methodology() {
  )}
  </p>
  <p className="small"style={{ margin: '8px 0 0' }}>
- <Link to="/sources"style={{ color: '#5eead4', fontWeight: 800 }}>{tr(lang, 'المصادر وحقوق البيانات', 'Sources and data licences')}</Link>
+ <Link to="/sources"style={{ color: '#D97B4F', fontWeight: 800 }}>{tr(lang, 'المصادر وحقوق البيانات', 'Sources and data licences')}</Link>
  </p>
  </div>
 
@@ -432,8 +432,8 @@ export default function Methodology() {
  type="button"
  onClick={handleCopyAllApa}
  style={{
- background: copiedApa ? '#10b981': '#ffffff',
- color: '#0f172a',
+ background: copiedApa ? '#84301A': '#ffffff',
+ color: '#241610',
  border: 'none',
  borderRadius: '12px',
  padding: '11px 16px',
@@ -458,21 +458,21 @@ export default function Methodology() {
  marginTop: '18px',
  }}
  >
- <div style={{ background: 'rgba(15,23,42,0.65)', padding: '12px 14px', borderRadius: '14px', border: '1px solid rgba(255,255,255,0.12)'}}>
- <div style={{ fontSize: '1.5rem', fontWeight: 900, color: '#5eead4'}}>{ALL_WEBSITE_SOURCES.length}</div>
- <div className="small"style={{ color: '#cbd5e1', fontWeight: 700 }}>{tr(lang, 'مرجعاً مذكوراً في هذه الصفحة', 'References Listed on This Page')}</div>
+ <div style={{ background: 'rgba(36, 22, 16, 0.65)', padding: '12px 14px', borderRadius: '14px', border: '1px solid rgba(255,255,255,0.12)'}}>
+ <div style={{ fontSize: '1.5rem', fontWeight: 900, color: '#D97B4F'}}>{ALL_WEBSITE_SOURCES.length}</div>
+ <div className="small"style={{ color: '#F3C6A5', fontWeight: 700 }}>{tr(lang, 'مرجعاً مذكوراً في هذه الصفحة', 'References Listed on This Page')}</div>
  </div>
- <div style={{ background: 'rgba(15,23,42,0.65)', padding: '12px 14px', borderRadius: '14px', border: '1px solid rgba(255,255,255,0.12)'}}>
- <div style={{ fontSize: '1.5rem', fontWeight: 900, color: '#38bdf8'}}>100%</div>
- <div className="small"style={{ color: '#cbd5e1', fontWeight: 700 }}>{tr(lang, 'توثيق بصيغة APA 7th القياسية', 'Standardized APA 7th Citations')}</div>
+ <div style={{ background: 'rgba(36, 22, 16, 0.65)', padding: '12px 14px', borderRadius: '14px', border: '1px solid rgba(255,255,255,0.12)'}}>
+ <div style={{ fontSize: '1.5rem', fontWeight: 900, color: '#B84A26'}}>100%</div>
+ <div className="small"style={{ color: '#F3C6A5', fontWeight: 700 }}>{tr(lang, 'توثيق بصيغة APA 7th القياسية', 'Standardized APA 7th Citations')}</div>
  </div>
- <div style={{ background: 'rgba(15,23,42,0.65)', padding: '12px 14px', borderRadius: '14px', border: '1px solid rgba(255,255,255,0.12)'}}>
+ <div style={{ background: 'rgba(36, 22, 16, 0.65)', padding: '12px 14px', borderRadius: '14px', border: '1px solid rgba(255,255,255,0.12)'}}>
  <div style={{ fontSize: '1.5rem', fontWeight: 900, color: '#fbbf24'}}>CC BY 4.0</div>
- <div className="small"style={{ color: '#cbd5e1', fontWeight: 700 }}>{tr(lang, 'رخصة قاعدة eg-drugs لبيانات الأدوية والأسعار', 'eg-drugs Licence for Medicine & Price Data')}</div>
+ <div className="small"style={{ color: '#F3C6A5', fontWeight: 700 }}>{tr(lang, 'رخصة قاعدة eg-drugs لبيانات الأدوية والأسعار', 'eg-drugs Licence for Medicine & Price Data')}</div>
  </div>
- <div style={{ background: 'rgba(15,23,42,0.65)', padding: '12px 14px', borderRadius: '14px', border: '1px solid rgba(255,255,255,0.12)'}}>
- <div style={{ fontSize: '1.5rem', fontWeight: 900, color: '#a78bfa'}}>18+</div>
- <div className="small"style={{ color: '#cbd5e1', fontWeight: 700 }}>{tr(lang, 'أداة إكلينيكية وتمريضية مغطاة', 'Clinical & Nursing Tools Covered')}</div>
+ <div style={{ background: 'rgba(36, 22, 16, 0.65)', padding: '12px 14px', borderRadius: '14px', border: '1px solid rgba(255,255,255,0.12)'}}>
+ <div style={{ fontSize: '1.5rem', fontWeight: 900, color: '#F0A173'}}>18+</div>
+ <div className="small"style={{ color: '#F3C6A5', fontWeight: 700 }}>{tr(lang, 'أداة إكلينيكية وتمريضية مغطاة', 'Clinical & Nursing Tools Covered')}</div>
  </div>
  </div>
  </section>
@@ -488,9 +488,9 @@ export default function Methodology() {
  type="button"
  onClick={() => setSelectedCat(cat.id)}
  style={{
- background: active ? '#0d9488': '#f1f5f9',
- color: active ? '#ffffff': '#0f172a',
- border: active ? '1.5px solid #0d9488': '1px solid #cbd5e1',
+ background: active ? '#84301A': '#FBF3E9',
+ color: active ? '#ffffff': '#241610',
+ border: active ? '1.5px solid #84301A': '1px solid #F3C6A5',
  borderRadius: '99px',
  padding: '8px 14px',
  fontSize: '0.84rem',
@@ -517,7 +517,7 @@ export default function Methodology() {
  width: '100%',
  padding: '11px 14px',
  borderRadius: '12px',
- border: '1.5px solid #cbd5e1',
+ border: '1.5px solid #F3C6A5',
  fontSize: '0.92rem',
  fontWeight: 600,
  }}
@@ -534,7 +534,7 @@ export default function Methodology() {
  borderRadius: '18px',
  borderTop: `5px solid ${src.color}`,
  padding: '20px',
- boxShadow: '0 6px 18px rgba(15, 23, 42, 0.04)',
+ boxShadow: '0 6px 18px rgba(36, 22, 16, 0.04)',
  }}
  >
  <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-start', flexWrap: 'wrap', gap: '10px', marginBottom: '10px'}}>
@@ -555,20 +555,20 @@ export default function Methodology() {
  <Link
  to={src.pageRoute}
  style={{
- background: '#f1f5f9',
- color: '#0f172a',
+ background: '#FBF3E9',
+ color: '#241610',
  padding: '4px 10px',
  borderRadius: '8px',
  fontSize: '0.76rem',
  fontWeight: 700,
  textDecoration: 'none',
- border: '1px solid #cbd5e1',
+ border: '1px solid #F3C6A5',
  }}
  >
  {tr(lang, 'مستخدم في:', 'Used in:')} {isAr ? src.usedInPagesAr : src.usedInPagesEn}
  </Link>
  </div>
- <h3 style={{ margin: '8px 0 4px', fontSize: '1.18rem', color: '#0f172a', direction: 'ltr', textAlign: isAr ? 'right': 'left'}}>
+ <h3 style={{ margin: '8px 0 4px', fontSize: '1.18rem', color: '#241610', direction: 'ltr', textAlign: isAr ? 'right': 'left'}}>
  {src.title}
  </h3>
  </div>
@@ -584,7 +584,7 @@ export default function Methodology() {
  </a>
  </div>
 
- <p className="small"style={{ margin: '0 0 10px', color: '#1e293b', lineHeight: 1.65, fontSize: '0.92rem'}}>
+ <p className="small"style={{ margin: '0 0 10px', color: '#3A2113', lineHeight: 1.65, fontSize: '0.92rem'}}>
  {isAr ? src.summaryAr : src.summaryEn}
  </p>
 
@@ -592,25 +592,25 @@ export default function Methodology() {
  <div
  dir="ltr"
  style={{
- background: '#f8fafc',
- border: '1px dashed #94a3b8',
+ background: '#FBF3E9',
+ border: '1px dashed #A98A6D',
  borderRadius: '10px',
  padding: '10px 12px',
  fontSize: '0.82rem',
- color: '#334155',
+ color: '#5C3420',
  fontFamily: 'monospace',
  textAlign: 'left',
  }}
  >
- <b style={{ color: '#0f766e'}}>APA 7th Citation:</b> {src.apaCitation}
+ <b style={{ color: '#5C3420'}}>APA 7th Citation:</b> {src.apaCitation}
  </div>
  </article>
  ))}
  </section>
 
  {/* Quick Mapping Table: Website Page -> Scientific Source */}
- <section className="card"style={{ borderRadius: '20px', padding: '22px', borderTop: '4px solid #0f172a'}}>
- <h2 style={{ margin: '0 0 12px', fontSize: '1.28rem', color: '#0f172a'}}>
+ <section className="card"style={{ borderRadius: '20px', padding: '22px', borderTop: '4px solid #241610'}}>
+ <h2 style={{ margin: '0 0 12px', fontSize: '1.28rem', color: '#241610'}}>
  {tr(lang, 'خريطة ربط أقسام الموقع بمصادرها العلمية (Quick Page-to-Reference Map)', 'Website Module-to-Reference Mapping Table')}
  </h2>
  <div className="table-wrap">

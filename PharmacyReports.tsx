@@ -219,9 +219,9 @@ export default function PharmacyReports({
     []
   );
   const box = (label: string, value: string, tone: 'good'| 'warn'| 'plain'= 'plain') => (
-    <div style={{ background: tone === 'good'? '#ECFDF5': tone === 'warn'? '#FFFBEB': '#F8FAFC', border: '1px solid #E2E8F0', borderRadius: '12px', padding: '12px', display: 'grid', gap: '4px'}}>
-      <span style={{ fontSize: '0.74rem', color: '#475569', fontWeight: 800 }}>{label}</span>
-      <strong style={{ fontSize: '1.05rem', color: tone === 'good'? '#065F46': tone === 'warn'? '#92400E': '#0D1F38'}}>{value}</strong>
+    <div style={{ background: tone === 'good'? '#FBF3E9': tone === 'warn'? '#FFFBEB': '#FBF3E9', border: '1px solid #F9E4D8', borderRadius: '12px', padding: '12px', display: 'grid', gap: '4px'}}>
+      <span style={{ fontSize: '0.74rem', color: '#6B4E36', fontWeight: 800 }}>{label}</span>
+      <strong style={{ fontSize: '1.05rem', color: tone === 'good'? '#3A2113': tone === 'warn'? '#92400E': '#3A2113'}}>{value}</strong>
     </div>
   );
 
@@ -229,8 +229,8 @@ export default function PharmacyReports({
     <div style={{ display: 'grid', gap: '12px'}}>
       <div style={{ display: 'flex', flexWrap: 'wrap', justifyContent: 'space-between', alignItems: 'center', gap: '8px'}}>
         <div>
-          <strong style={{ fontSize: '0.92rem', color: '#0D1F38'}}>تقرير البيع والمرتجعات والنواقص</strong>
-          <div style={{ fontSize: '0.76rem', color: '#64748B', fontWeight: 700 }}>
+          <strong style={{ fontSize: '0.92rem', color: '#3A2113'}}>تقرير البيع والمرتجعات والنواقص</strong>
+          <div style={{ fontSize: '0.76rem', color: '#7A5C44', fontWeight: 700 }}>
             من طلبات الصيدلية الحقيقية — الفلوس بتتحسب وقت التسليم، والمرتجع متخصوم منه.
           </div>
         </div>
@@ -240,7 +240,7 @@ export default function PharmacyReports({
               key={r.id}
               type="button"
               onClick={() => onRange(r.id)}
-              style={{ border: 'none', borderRadius: '9px', padding: '7px 12px', fontSize: '0.76rem', fontWeight: 800, cursor: 'pointer', background: range === r.id ? '#138866': '#F1F5F9', color: range === r.id ? '#FFFFFF': '#334155'}}
+              style={{ border: 'none', borderRadius: '9px', padding: '7px 12px', fontSize: '0.76rem', fontWeight: 800, cursor: 'pointer', background: range === r.id ? '#84301A': '#FBF3E9', color: range === r.id ? '#FFFFFF': '#5C3420'}}
             >
               {r.label}
             </button>
@@ -248,7 +248,7 @@ export default function PharmacyReports({
           <button
             type="button"
             onClick={onExport}
-            style={{ border: '1px solid #138866', borderRadius: '9px', padding: '7px 12px', fontSize: '0.76rem', fontWeight: 900, cursor: 'pointer', background: '#FFFFFF', color: '#0F6E52'}}
+            style={{ border: '1px solid #84301A', borderRadius: '9px', padding: '7px 12px', fontSize: '0.76rem', fontWeight: 900, cursor: 'pointer', background: '#FFFFFF', color: '#5C3420'}}
           >
             تصدير CSV
           </button>
@@ -272,25 +272,25 @@ export default function PharmacyReports({
       </div>
 
       <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(280px, 1fr))', gap: '10px'}}>
-        <div style={{ background: '#FFFFFF', border: '1px solid #E2E8F0', borderRadius: '12px', padding: '12px'}}>
-          <strong style={{ fontSize: '0.84rem', color: '#0D1F38'}}>الأكثر بيعًا ({report.rangeLabel})</strong>
+        <div style={{ background: '#FFFFFF', border: '1px solid #F9E4D8', borderRadius: '12px', padding: '12px'}}>
+          <strong style={{ fontSize: '0.84rem', color: '#3A2113'}}>الأكثر بيعًا ({report.rangeLabel})</strong>
           {report.topMedicines.length === 0 ? (
-            <div style={{ fontSize: '0.78rem', color: '#64748B', fontWeight: 700, marginTop: '6px'}}>مفيش مبيعات في الفترة دي.</div>
+            <div style={{ fontSize: '0.78rem', color: '#7A5C44', fontWeight: 700, marginTop: '6px'}}>مفيش مبيعات في الفترة دي.</div>
           ) : (
             <div style={{ display: 'grid', gap: '5px', marginTop: '8px'}}>
               {report.topMedicines.map((m) => (
-                <div key={m.medName} style={{ display: 'flex', justifyContent: 'space-between', gap: '8px', fontSize: '0.78rem', background: '#F8FAFC', borderRadius: '8px', padding: '6px 9px'}}>
-                  <span style={{ fontWeight: 800, color: '#0D1F38'}}>{m.medName}</span>
-                  <span style={{ color: '#475569', fontWeight: 700 }}>{m.qty} × = {Math.round(m.value * 100) / 100} ج.م</span>
+                <div key={m.medName} style={{ display: 'flex', justifyContent: 'space-between', gap: '8px', fontSize: '0.78rem', background: '#FBF3E9', borderRadius: '8px', padding: '6px 9px'}}>
+                  <span style={{ fontWeight: 800, color: '#3A2113'}}>{m.medName}</span>
+                  <span style={{ color: '#6B4E36', fontWeight: 700 }}>{m.qty} × = {Math.round(m.value * 100) / 100} ج.م</span>
                 </div>
               ))}
             </div>
           )}
         </div>
-        <div style={{ background: '#FFFFFF', border: '1px solid #E2E8F0', borderRadius: '12px', padding: '12px'}}>
-          <strong style={{ fontSize: '0.84rem', color: '#0D1F38'}}>أكتر حاجة ناقصة (طلبات اتخصم منها)</strong>
+        <div style={{ background: '#FFFFFF', border: '1px solid #F9E4D8', borderRadius: '12px', padding: '12px'}}>
+          <strong style={{ fontSize: '0.84rem', color: '#3A2113'}}>أكتر حاجة ناقصة (طلبات اتخصم منها)</strong>
           {report.shortages.length === 0 ? (
-            <div style={{ fontSize: '0.78rem', color: '#64748B', fontWeight: 700, marginTop: '6px'}}>مفيش نواقص مسجّلة في الفترة دي.</div>
+            <div style={{ fontSize: '0.78rem', color: '#7A5C44', fontWeight: 700, marginTop: '6px'}}>مفيش نواقص مسجّلة في الفترة دي.</div>
           ) : (
             <div style={{ display: 'grid', gap: '5px', marginTop: '8px'}}>
               {report.shortages.map((s) => (
@@ -304,7 +304,7 @@ export default function PharmacyReports({
         </div>
       </div>
 
-      <div style={{ fontSize: '0.74rem', color: '#64748B', fontWeight: 700 }}>
+      <div style={{ fontSize: '0.74rem', color: '#7A5C44', fontWeight: 700 }}>
         بيحتسب: الطلبات اللي اتسلمت (تم التوصيل / مرتجع جزئي / مرتجع) والمرتجعات متخصومة. مش بيحتسب: طلبات لسه بانتظار موافقة العميل أو مرفوضة، ولا مصاريف التوصيل منفصلة.
       </div>
     </div>

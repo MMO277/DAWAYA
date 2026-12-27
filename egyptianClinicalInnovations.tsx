@@ -317,7 +317,7 @@ export function DriverDrugTestShieldCard({ isAr }: { isAr: boolean }) {
       className="card stack no-print"
       style={{
         borderInlineStart: '5px solid #d97706',
-        background: 'linear-gradient(135deg, rgba(245,158,11,0.07), rgba(16,185,129,0.04))',
+        background: 'linear-gradient(135deg, rgba(245,158,11,0.07), rgba(132, 48, 26, 0.04))',
       }}
     >
       <div className="row wrapRow"style={{ justifyContent: 'space-between', alignItems: 'center', gap: '8px'}}>
@@ -364,9 +364,9 @@ export function DriverDrugTestShieldCard({ isAr }: { isAr: boolean }) {
         className="card stack"
         style={{
           padding: '14px 16px',
-          background: activeItem.drugTestStatus === 'false_positive_risk'? '#fffbeb': '#ecfdf5',
-          border: `1.5px solid ${activeItem.drugTestStatus === 'false_positive_risk'? '#f59e0b': '#10b981'}`,
-          color: activeItem.drugTestStatus === 'false_positive_risk'? '#78350f': '#065f46',
+          background: activeItem.drugTestStatus === 'false_positive_risk'? '#fffbeb': '#FBF3E9',
+          border: `1.5px solid ${activeItem.drugTestStatus === 'false_positive_risk'? '#f59e0b': '#84301A'}`,
+          color: activeItem.drugTestStatus === 'false_positive_risk'? '#78350f': '#3A2113',
           gap: '8px',
         }}
       >
@@ -480,8 +480,8 @@ export function SmartPharmacyBillOptimizerCard({ isAr }: { isAr: boolean }) {
     <section
       className="card stack no-print"
       style={{
-        borderInlineStart: '5px solid #059669',
-        background: 'linear-gradient(135deg, rgba(16,185,129,0.08), rgba(2,132,199,0.05))',
+        borderInlineStart: '5px solid #84301A',
+        background: 'linear-gradient(135deg, rgba(132, 48, 26, 0.08), rgba(132, 48, 26, 0.05))',
       }}
     >
       <div className="row wrapRow"style={{ justifyContent: 'space-between', alignItems: 'center', gap: '10px'}}>
@@ -505,13 +505,13 @@ export function SmartPharmacyBillOptimizerCard({ isAr }: { isAr: boolean }) {
           <div className="small muted">{isAr ? 'إجمالي الروشتة الأصلي': 'Original Bill Total'}</div>
           <strong style={{ fontSize: '1.3rem', color: '#be123c'}}>{totals.originalTotal} EGP</strong>
         </div>
-        <div className="card"style={{ padding: '12px', textAlign: 'center', background: '#ecfdf5', borderColor: '#a7f3d0'}}>
+        <div className="card"style={{ padding: '12px', textAlign: 'center', background: '#FBF3E9', borderColor: '#F3C6A5'}}>
           <div className="small muted">{isAr ? 'الإجمالي بالمثائل المصرية': 'With Local Equivalents'}</div>
-          <strong style={{ fontSize: '1.3rem', color: '#047857'}}>{totals.optimizedTotal} EGP</strong>
+          <strong style={{ fontSize: '1.3rem', color: '#5C3420'}}>{totals.optimizedTotal} EGP</strong>
         </div>
-        <div className="card"style={{ padding: '12px', textAlign: 'center', background: '#eff6ff', borderColor: '#bfdbfe'}}>
+        <div className="card"style={{ padding: '12px', textAlign: 'center', background: '#FBF3E9', borderColor: '#F3C6A5'}}>
           <div className="small muted">{isAr ? 'العلاج الأساسي فقط (للميزانية المحدودة)': 'Essential Core Therapy Only'}</div>
-          <strong style={{ fontSize: '1.3rem', color: '#1d4ed8'}}>{totals.essentialOnlyTotal} EGP</strong>
+          <strong style={{ fontSize: '1.3rem', color: '#A63D21'}}>{totals.essentialOnlyTotal} EGP</strong>
         </div>
       </div>
 
@@ -556,7 +556,7 @@ export function SmartPharmacyBillOptimizerCard({ isAr }: { isAr: boolean }) {
               </div>
             </div>
             <div className="row"style={{ gap: '10px', alignItems: 'center'}}>
-              <span style={{ textDecoration: 'line-through', color: '#94a3b8', fontSize: '0.9rem'}}>
+              <span style={{ textDecoration: 'line-through', color: '#A98A6D', fontSize: '0.9rem'}}>
                 {r.prescribedPrice} EGP
               </span>
               <span className="badge"style={{ background: '#dcfce7', color: '#166534', fontWeight: 800 }}>
@@ -741,8 +741,8 @@ export function PostOpeningExpiryTrackerCard({ isAr }: { isAr: boolean }) {
     <section
       className="card stack no-print"
       style={{
-        borderInlineStart: '5px solid #0284c7',
-        background: 'linear-gradient(135deg, rgba(2,132,199,0.08), rgba(245,158,11,0.05))',
+        borderInlineStart: '5px solid #84301A',
+        background: 'linear-gradient(135deg, rgba(132, 48, 26, 0.08), rgba(245,158,11,0.05))',
       }}
     >
       <div className="row wrapRow"style={{ justifyContent: 'space-between', alignItems: 'center', gap: '8px'}}>
@@ -756,7 +756,7 @@ export function PostOpeningExpiryTrackerCard({ isAr }: { isAr: boolean }) {
               : 'Printed box expiry stops applying once you open eye drops, reconstitute antibiotic syrups, or unseal insulin pens!'}
           </p>
         </div>
-        <span className="badge"style={{ background: '#e0f2fe', color: '#0369a1', fontWeight: 800 }}>
+        <span className="badge"style={{ background: '#F9E4D8', color: '#84301A', fontWeight: 800 }}>
           {isAr ? 'حاسبة الصلاحية الفعلية': 'Real Discard Date'}
         </span>
       </div>
@@ -807,9 +807,9 @@ export function PostOpeningExpiryTrackerCard({ isAr }: { isAr: boolean }) {
           className="card stack"
           style={{
             padding: '12px 14px',
-            background: previewCalc.isExpired ? '#fef2f2': '#f0f9ff',
-            border: `1.5px solid ${previewCalc.isExpired ? '#ef4444': '#38bdf8'}`,
-            color: previewCalc.isExpired ? '#991b1b': '#0c4a6e',
+            background: previewCalc.isExpired ? '#fef2f2': '#FBF3E9',
+            border: `1.5px solid ${previewCalc.isExpired ? '#ef4444': '#B84A26'}`,
+            color: previewCalc.isExpired ? '#991b1b': '#5C3420',
             gap: '6px',
           }}
         >
@@ -823,7 +823,7 @@ export function PostOpeningExpiryTrackerCard({ isAr }: { isAr: boolean }) {
                   ? `صالحة لمدة ${previewCalc.daysLeft} يوم متبقي — تاريخ الرمي الفعلي: ${previewCalc.discardDateStr}`
                   : `Valid for ${previewCalc.daysLeft} more days — Discard on: ${previewCalc.discardDateStr}`}
             </strong>
-            <span className="badge"style={{ background: '#ffffff', color: '#0369a1', fontWeight: 800 }}>
+            <span className="badge"style={{ background: '#ffffff', color: '#84301A', fontWeight: 800 }}>
               {currentRule.validDaysAfterOpen} {isAr ? 'يوم فقط بعد الفتح': 'days after opening'}
             </span>
           </div>
@@ -911,7 +911,7 @@ export function TeaCoffeeTimingMatrixCard({ isAr }: { isAr: boolean }) {
         titleEn: 'Thyroid Pill (Eltroxin / Euthyrox) on Empty Stomach',
         noteAr: 'بكوب ماء عادي فقط فور الاستيقاظ — ممنوع الفطار أو القهوة أو الشاي بلبن لمدة 60 دقيقة كاملة.',
         noteEn: 'With plain water immediately upon waking — wait 60 full minutes before breakfast or coffee.',
-        color: '#0284c7',
+        color: '#84301A',
       });
     }
 
@@ -944,7 +944,7 @@ export function TeaCoffeeTimingMatrixCard({ isAr }: { isAr: boolean }) {
       titleEn: 'Lunch + Afternoon Tea (2+ hours after Iron)',
       noteAr: 'تجنب شرب الشاي مع الحديد في نفس الساعة لأن التانين يرسب 70% من الحديد في المعدة.',
       noteEn: 'Keep afternoon tea at least 2 hours away from your iron supplement.',
-      color: '#059669',
+      color: '#84301A',
     });
 
     if (hasCalciumOrDairy) {
@@ -955,7 +955,7 @@ export function TeaCoffeeTimingMatrixCard({ isAr }: { isAr: boolean }) {
         titleEn: 'Calcium / Vitamin D3 or Evening Milk',
         noteAr: 'مفصول تماماً عن قرص الحديد بـ 6 ساعات وعن قرص الغدة الصباحي بـ 11 ساعة لعدم تعارض المعادن.',
         noteEn: 'Completely separated from Iron (6h) and morning Thyroid pill (11h).',
-        color: '#4f46e5',
+        color: '#B84A26',
       });
     }
 
@@ -979,7 +979,7 @@ export function TeaCoffeeTimingMatrixCard({ isAr }: { isAr: boolean }) {
       className="card stack no-print"
       style={{
         borderInlineStart: '5px solid #d97706',
-        background: 'linear-gradient(135deg, rgba(217,119,6,0.08), rgba(16,185,129,0.05))',
+        background: 'linear-gradient(135deg, rgba(217,119,6,0.08), rgba(132, 48, 26, 0.05))',
       }}
     >
       <div className="row wrapRow"style={{ justifyContent: 'space-between', alignItems: 'center', gap: '8px'}}>
@@ -1043,7 +1043,7 @@ export function TeaCoffeeTimingMatrixCard({ isAr }: { isAr: boolean }) {
               </strong>
               <div className="small muted">{isAr ? slot.noteAr : slot.noteEn}</div>
             </div>
-            <span className="badge"style={{ background: `${slot.color}14`, color: '#0f2b3d', border: `1px solid ${slot.color}33`, fontWeight: 800, fontSize: '0.9rem'}}>
+            <span className="badge"style={{ background: `${slot.color}14`, color: '#3A2113', border: `1px solid ${slot.color}33`, fontWeight: 800, fontSize: '0.9rem'}}>
               {slot.time}
             </span>
           </div>

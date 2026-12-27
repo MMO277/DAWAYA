@@ -9,8 +9,8 @@ export interface VectorIconProps {
 
 /**
  * Custom Medical & Navigation Vector SVG Icon Suite for DAWAYA | دوايا
- * Designed specifically for the Deep Navy (#0D1F38), Warm Sage-Gold (#CFD29D),
- * and Emerald Green (#138866) brand identity.
+ * Designed specifically for the Deep Navy (#3A2113), Warm Sage-Gold (#CFD29D),
+ * and Emerald Green (#84301A) brand identity.
  */
 export function NavHomeVectorIcon({ size = 24, color = 'currentColor'}: VectorIconProps) {
   return (
@@ -27,9 +27,9 @@ export function NavDashboardVectorIcon({ size = 24, color = 'currentColor'}: Vec
   return (
     <svg width={size} height={size} viewBox="0 0 24 24"fill="none"aria-hidden="true">
       <rect x="3"y="3"width="18"height="18"rx="3.5"fill={color} fillOpacity="0.92"/>
-      <rect x="6.5"y="10"width="2.4"height="7.5"rx="1"fill="#0D1F38"/>
-      <rect x="10.8"y="12.5"width="2.4"height="5"rx="1"fill="#0D1F38"/>
-      <rect x="15.1"y="7"width="2.4"height="10.5"rx="1"fill="#0D1F38"/>
+      <rect x="6.5"y="10"width="2.4"height="7.5"rx="1"fill="#3A2113"/>
+      <rect x="10.8"y="12.5"width="2.4"height="5"rx="1"fill="#3A2113"/>
+      <rect x="15.1"y="7"width="2.4"height="10.5"rx="1"fill="#3A2113"/>
     </svg>
   );
 }
@@ -45,7 +45,7 @@ export function NavCapsuleVectorIcon({ size = 24, color = 'currentColor'}: Vecto
   );
 }
 
-export function NavRadarVectorIcon({ size = 24, color = 'currentColor', accentColor = '#138866'}: VectorIconProps) {
+export function NavRadarVectorIcon({ size = 24, color = 'currentColor', accentColor = '#84301A'}: VectorIconProps) {
   return (
     <svg width={size} height={size} viewBox="0 0 24 24"fill="none"aria-hidden="true">
       <circle cx="12"cy="12"r="9"stroke={color} strokeWidth="1.9"/>
@@ -120,15 +120,15 @@ export function NavBookSourcesVectorIcon({ size = 24, color = 'currentColor'}: V
 export function CapsuleGlobeLangIcon({ code = 'AR', size = 28 }: { code?: string; size?: number }) {
   return (
     <svg width={size} height={size} viewBox="0 0 28 28"fill="none"aria-hidden="true">
-      <circle cx="14"cy="14"r="11.5"stroke="#E2E8F0"strokeWidth="1.75"/>
-      <path d="M3 10.2H25M3 17.8H25"stroke="#E2E8F0"strokeWidth="1.4"strokeOpacity="0.85"/>
+      <circle cx="14"cy="14"r="11.5"stroke="#F9E4D8"strokeWidth="1.75"/>
+      <path d="M3 10.2H25M3 17.8H25"stroke="#F9E4D8"strokeWidth="1.4"strokeOpacity="0.85"/>
       <path
         d="M14 2.5C16.9 5.6 18.4 9.6 18.4 14C18.4 18.4 16.9 22.4 14 25.5C11.1 22.4 9.6 18.4 9.6 14C9.6 9.6 11.1 5.6 14 2.5Z"
-        stroke="#E2E8F0"
+        stroke="#F9E4D8"
         strokeWidth="1.4"
         strokeOpacity="0.85"
       />
-      <rect x="4.2"y="9.4"width="19.6"height="9.2"rx="4.6"fill="#0D1F38"stroke="#CFD29D"strokeWidth="1.2"/>
+      <rect x="4.2"y="9.4"width="19.6"height="9.2"rx="4.6"fill="#3A2113"stroke="#CFD29D"strokeWidth="1.2"/>
       <text
         x="14"
         y="15.8"
@@ -162,7 +162,7 @@ export function CapsuleMoonIcon({ isDark = true, size = 22 }: { isDark?: boolean
     <svg width={size} height={size} viewBox="0 0 24 24"fill="none"aria-hidden="true">
       <path
         d="M20.2 14.6C19.1 15.1 17.8 15.4 16.5 15.4C11.5 15.4 7.5 11.4 7.5 6.4C7.5 5.1 7.8 3.8 8.3 2.7C4.8 4.1 2.4 7.5 2.4 11.5C2.4 16.8 6.7 21.1 12 21.1C16 21.1 19.4 18.7 20.2 14.6Z"
-        fill="#E2E8F0"
+        fill="#F9E4D8"
       />
     </svg>
   );
@@ -173,7 +173,7 @@ export function CapsuleSignOutIcon({ size = 22 }: { size?: number }) {
     <svg width={size} height={size} viewBox="0 0 24 24"fill="none"aria-hidden="true">
       <path
         d="M14 4H7.2C5.98 4 5 4.98 5 6.2V17.8C5 19.02 5.98 20 7.2 20H14"
-        stroke="#E2E8F0"
+        stroke="#F9E4D8"
         strokeWidth="2"
         strokeLinecap="round"
       />
@@ -208,49 +208,49 @@ export function CapsuleUserGuestIcon({ size = 22 }: { size?: number }) {
 export function DosageFormVectorBadge({ form, size = 20 }: { form?: string; size?: number }) {
   const f = (form || 'tablet').toLowerCase();
   if (f.includes('capsule')) {
-    return <NavCapsuleVectorIcon size={size} color="#138866"/>;
+    return <NavCapsuleVectorIcon size={size} color="#84301A"/>;
   }
   if (f.includes('syrup') || f.includes('suspension') || f.includes('solution') || f.includes('drops')) {
     return (
       <svg width={size} height={size} viewBox="0 0 24 24"fill="none"aria-hidden="true">
-        <rect x="8.5"y="3"width="7"height="3.2"rx="1"stroke="#138866"strokeWidth="1.8"/>
+        <rect x="8.5"y="3"width="7"height="3.2"rx="1"stroke="#84301A"strokeWidth="1.8"/>
         <path
           d="M7 9.5C7 7.8 8.3 6.2 10 6.2H14C15.7 6.2 17 7.8 17 9.5V18.8C17 20 16 21 14.8 21H9.2C8 21 7 20 7 18.8V9.5Z"
-          stroke="#138866"
+          stroke="#84301A"
           strokeWidth="1.8"
-          fill="#138866"
+          fill="#84301A"
           fillOpacity="0.12"
         />
-        <path d="M9.5 13.5H14.5M12 11V16"stroke="#0D1F38"strokeWidth="1.8"strokeLinecap="round"/>
+        <path d="M9.5 13.5H14.5M12 11V16"stroke="#3A2113"strokeWidth="1.8"strokeLinecap="round"/>
       </svg>
     );
   }
   if (f.includes('ampoule') || f.includes('vial') || f.includes('infusion') || f.includes('injection')) {
     return (
       <svg width={size} height={size} viewBox="0 0 24 24"fill="none"aria-hidden="true">
-        <path d="M18 3L21 6M14.5 6.5L17.5 9.5M6 15L14.5 6.5L17.5 9.5L9 18H6V15Z"stroke="#138866"strokeWidth="1.8"fill="#138866"fillOpacity="0.14"/>
-        <path d="M3 21L6 18"stroke="#0D1F38"strokeWidth="1.8"strokeLinecap="round"/>
+        <path d="M18 3L21 6M14.5 6.5L17.5 9.5M6 15L14.5 6.5L17.5 9.5L9 18H6V15Z"stroke="#84301A"strokeWidth="1.8"fill="#84301A"fillOpacity="0.14"/>
+        <path d="M3 21L6 18"stroke="#3A2113"strokeWidth="1.8"strokeLinecap="round"/>
       </svg>
     );
   }
   if (f.includes('cream') || f.includes('ointment') || f.includes('topical')) {
     return (
       <svg width={size} height={size} viewBox="0 0 24 24"fill="none"aria-hidden="true">
-        <path d="M7 5H17L15.5 17.5C15.4 18.4 14.6 19 13.7 19H10.3C9.4 19 8.6 18.4 8.5 17.5L7 5Z"stroke="#138866"strokeWidth="1.8"fill="#138866"fillOpacity="0.12"/>
-        <rect x="9.5"y="19"width="5"height="2.5"rx="0.8"fill="#0D1F38"/>
+        <path d="M7 5H17L15.5 17.5C15.4 18.4 14.6 19 13.7 19H10.3C9.4 19 8.6 18.4 8.5 17.5L7 5Z"stroke="#84301A"strokeWidth="1.8"fill="#84301A"fillOpacity="0.12"/>
+        <rect x="9.5"y="19"width="5"height="2.5"rx="0.8"fill="#3A2113"/>
       </svg>
     );
   }
   return (
     <svg width={size} height={size} viewBox="0 0 24 24"fill="none"aria-hidden="true">
-      <circle cx="12"cy="12"r="8"stroke="#138866"strokeWidth="1.8"fill="#138866"fillOpacity="0.12"/>
-      <path d="M7.5 16.5L16.5 7.5"stroke="#0D1F38"strokeWidth="1.7"strokeLinecap="round"/>
+      <circle cx="12"cy="12"r="8"stroke="#84301A"strokeWidth="1.8"fill="#84301A"fillOpacity="0.12"/>
+      <path d="M7.5 16.5L16.5 7.5"stroke="#3A2113"strokeWidth="1.7"strokeLinecap="round"/>
     </svg>
   );
 }
 
 
-export function HeroSearchVectorIcon({ size = 20, color = '#138866'}: VectorIconProps) {
+export function HeroSearchVectorIcon({ size = 20, color = '#84301A'}: VectorIconProps) {
   return (
     <svg width={size} height={size} viewBox="0 0 24 24"fill="none"aria-hidden="true">
       <circle cx="11"cy="11"r="7"stroke={color} strokeWidth="2.2"fill={color} fillOpacity="0.1"/>
@@ -301,7 +301,7 @@ export function DawayaRouteVectorIcon({
     return <NavCapsuleVectorIcon size={size} color={color} />;
   }
   if (r.includes('prescription-radar')) {
-    return <NavRadarVectorIcon size={size} color={color} accentColor="#138866"/>;
+    return <NavRadarVectorIcon size={size} color={color} accentColor="#84301A"/>;
   }
   if (r.includes('passport') || r.includes('health-profile')) {
     return (

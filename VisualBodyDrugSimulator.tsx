@@ -188,7 +188,7 @@ export const ORGAN_SIM_SCENARIOS: OrganSimScenario[] = [
  titleAr: 'المرحلة ٢: استنشاق البخاخ ووصول الرذاذ لمستقبلات Beta-2',
  organAffectedAr: 'مستقبلات عضلات الشعب الهوائية',
  descriptionAr: 'يرتبط رذاذ البخاخ بمستقبلات (Beta-2) في عضلات الشعب الهوائية خلال ثوانٍ فيأمر العضلات المنقبضة بالارتخاء الفوري.',
- organColor: '#0284c7',
+ organColor: '#84301A',
  vitalMetricLabelAr: 'استجابة عضلات الشعب',
  vitalMetricValueAr: 'ارتخاء وتوسع سريع ',
  },
@@ -220,7 +220,7 @@ export const ORGAN_SIM_SCENARIOS: OrganSimScenario[] = [
  titleAr: 'المرحلة ١: مضخات الحمض نائمة قبل الفطار',
  organAffectedAr: 'الخلايا الجدارية بالمعدة',
  descriptionAr: 'في الصباح قبل الأكل، تكون مضخات الحمض (Proton Pumps) جاهزة للعمل عند أول لقمة فطار، وتحتاج الكبسولة 30 دقيقة لتصل للدم.',
- organColor: '#0284c7',
+ organColor: '#84301A',
  vitalMetricLabelAr: 'تركيز الدواء في الدم',
  vitalMetricValueAr: 'جاهز عند المضخات ',
  },
@@ -259,23 +259,23 @@ export default function VisualBodyDrugSimulator() {
  <section
  className="card"
  style={{
- background: 'linear-gradient(135deg, #0D1F38 0%, #312e81 55%, #4f46e5 100%)',
+ background: 'linear-gradient(135deg, #3A2113 0%, #84301A 55%, #B84A26 100%)',
  color: '#ffffff',
  borderRadius: '22px',
  padding: '28px 24px',
  marginBottom: '20px',
- boxShadow: '0 14px 32px rgba(13, 31, 56, 0.2)',
+ boxShadow: '0 14px 32px rgba(58, 33, 19, 0.2)',
  }}
  >
  <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', flexWrap: 'wrap', gap: '10px', marginBottom: '10px'}}>
- <span style={{ background: 'rgba(255,255,255,0.2)', padding: '6px 14px', borderRadius: '30px', fontSize: '0.84rem', fontWeight: 800, color: '#e0e7ff'}}>
+ <span style={{ background: 'rgba(255,255,255,0.2)', padding: '6px 14px', borderRadius: '30px', fontSize: '0.84rem', fontWeight: 800, color: '#F9E4D8'}}>
  {tr(lang, 'محاكي الأثر البصري للدواء والتفاعلات داخل أعضاء الجسم', 'Interactive Visual Organ & Drug Reaction Simulator')}
  </span>
  <div style={{ display: 'flex', gap: '8px', flexWrap: 'wrap'}}>
  <Link to="/interactions"className="btn small"style={{ background: 'rgba(255,255,255,0.18)', color: '#ffffff', fontWeight: 800, textDecoration: 'none', borderRadius: '20px'}}>
  {tr(lang, 'فاحص التداخلات الدوائية', 'Drug Interactions')}
  </Link>
- <Link to="/food-drug-checker"className="btn small"style={{ background: '#CFD29D', color: '#0D1F38', fontWeight: 900, textDecoration: 'none', borderRadius: '20px'}}>
+ <Link to="/food-drug-checker"className="btn small"style={{ background: '#CFD29D', color: '#3A2113', fontWeight: 900, textDecoration: 'none', borderRadius: '20px'}}>
  {tr(lang, 'فاحص الأكل والشرب مع الدواء', 'Food-Drug Checker')}
  </Link>
  </div>
@@ -311,13 +311,13 @@ export default function VisualBodyDrugSimulator() {
  ? isDanger
  ? '2.5px solid #dc2626'
  : '2.5px solid #16a34a'
- : '1.5px solid #cbd5e1',
+ : '1.5px solid #F3C6A5',
  background: sel
  ? isDanger
  ? 'linear-gradient(135deg, #7f1d1d 0%, #dc2626 100%)'
- : 'linear-gradient(135deg, #0D1F38 0%, #138866 100%)'
+ : 'linear-gradient(135deg, #3A2113 0%, #84301A 100%)'
  : '#ffffff',
- color: sel ? '#ffffff': '#0D1F38',
+ color: sel ? '#ffffff': '#3A2113',
  cursor: 'pointer',
  boxShadow: sel ? '0 8px 20px rgba(0,0,0,0.14)': 'none',
  }}
@@ -336,7 +336,7 @@ export default function VisualBodyDrugSimulator() {
  className="card"
  style={{
  borderRadius: '22px',
- border: '2px solid #cbd5e1',
+ border: '2px solid #F3C6A5',
  padding: '24px',
  marginBottom: '22px',
  background: '#ffffff',
@@ -346,7 +346,7 @@ export default function VisualBodyDrugSimulator() {
  {/* Visual SVG Organ Chamber */}
  <div
  style={{
- background: 'linear-gradient(180deg, #0f172a 0%, #1e293b 100%)',
+ background: 'linear-gradient(180deg, #241610 0%, #3A2113 100%)',
  borderRadius: '20px',
  padding: '22px',
  textAlign: 'center',
@@ -354,7 +354,7 @@ export default function VisualBodyDrugSimulator() {
  border: `3px solid ${currentStage.organColor}`,
  }}
  >
- <div style={{ fontSize: '0.82rem', fontWeight: 800, color: '#cbd5e1', marginBottom: '6px'}}>
+ <div style={{ fontSize: '0.82rem', fontWeight: 800, color: '#F3C6A5', marginBottom: '6px'}}>
  المنظور الفسيولوجي الداخلي للعضو:
  </div>
  <div style={{ fontSize: '1.1rem', fontWeight: 900, color: '#ffffff', marginBottom: '12px'}}>
@@ -374,7 +374,7 @@ export default function VisualBodyDrugSimulator() {
 
  {/* Bloodstream / Vessels */}
  <path d="M 20 100 Q 75 100 100 100"stroke="#ef4444"strokeWidth="8"fill="none"strokeLinecap="round"/>
- <path d="M 160 100 Q 195 100 240 100"stroke="#3b82f6"strokeWidth="8"fill="none"strokeLinecap="round"/>
+ <path d="M 160 100 Q 195 100 240 100"stroke="#B84A26"strokeWidth="8"fill="none"strokeLinecap="round"/>
 
  {/* Central Organ Shape based on primaryOrgan */}
  {scenario.primaryOrgan === 'kidney'&& (
@@ -418,7 +418,7 @@ export default function VisualBodyDrugSimulator() {
  border: '1px solid rgba(255,255,255,0.2)',
  }}
  >
- <div style={{ fontSize: '0.78rem', color: '#cbd5e1'}}>{currentStage.vitalMetricLabelAr}:</div>
+ <div style={{ fontSize: '0.78rem', color: '#F3C6A5'}}>{currentStage.vitalMetricLabelAr}:</div>
  <div style={{ fontSize: '1.05rem', fontWeight: 900, color: '#CFD29D', marginTop: '2px'}}>
  {currentStage.vitalMetricValueAr}
  </div>
@@ -442,11 +442,11 @@ export default function VisualBodyDrugSimulator() {
  {scenario.badgeAr}
  </span>
 
- <h2 style={{ margin: '0 0 8px', color: '#0D1F38', fontSize: '1.35rem', fontWeight: 900 }}>
+ <h2 style={{ margin: '0 0 8px', color: '#3A2113', fontSize: '1.35rem', fontWeight: 900 }}>
  {scenario.titleAr}
  </h2>
- <div style={{ fontSize: '0.88rem', color: '#475569', fontWeight: 700, marginBottom: '14px'}}>
- الأدوية في المحاكاة: <span style={{ color: '#0f766e'}}>{scenario.drugsInvolvedAr}</span>
+ <div style={{ fontSize: '0.88rem', color: '#6B4E36', fontWeight: 700, marginBottom: '14px'}}>
+ الأدوية في المحاكاة: <span style={{ color: '#5C3420'}}>{scenario.drugsInvolvedAr}</span>
  </div>
 
  {/* Stage Selector Buttons */}
@@ -462,9 +462,9 @@ export default function VisualBodyDrugSimulator() {
  flex: '1 1 140px',
  padding: '10px 12px',
  borderRadius: '12px',
- border: active ? `2px solid ${st.organColor}`: '1px solid #cbd5e1',
- background: active ? '#0D1F38': '#f8fafc',
- color: active ? '#ffffff': '#0D1F38',
+ border: active ? `2px solid ${st.organColor}`: '1px solid #F3C6A5',
+ background: active ? '#3A2113': '#FBF3E9',
+ color: active ? '#ffffff': '#3A2113',
  fontWeight: 900,
  fontSize: '0.84rem',
  cursor: 'pointer',
@@ -481,13 +481,13 @@ export default function VisualBodyDrugSimulator() {
  style={{
  padding: '16px 18px',
  borderRadius: '16px',
- background: '#f8fafc',
+ background: '#FBF3E9',
  borderRight: `5px solid ${currentStage.organColor}`,
  marginBottom: '14px',
  }}
  >
  <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '6px'}}>
- <strong style={{ color: '#0D1F38', fontSize: '1.05rem'}}>{currentStage.titleAr}</strong>
+ <strong style={{ color: '#3A2113', fontSize: '1.05rem'}}>{currentStage.titleAr}</strong>
  <button
  type="button"
  className="chip"
@@ -496,7 +496,7 @@ export default function VisualBodyDrugSimulator() {
  <Icon name="volume2"size={15} style={{ verticalAlign: "-0.15em"}} /> اسمع الشرح
  </button>
  </div>
- <p style={{ margin: 0, color: '#1e293b', lineHeight: 1.7, fontSize: '0.94rem'}}>
+ <p style={{ margin: 0, color: '#3A2113', lineHeight: 1.7, fontSize: '0.94rem'}}>
  {currentStage.descriptionAr}
  </p>
  </div>
@@ -514,7 +514,7 @@ export default function VisualBodyDrugSimulator() {
  <strong style={{ color: '#166534', display: 'block', marginBottom: '4px', fontSize: '0.9rem'}}>
  <Icon name="circleCheck"size={15} style={{ verticalAlign: "-0.15em"}} /> البديل والقرار الطبي الآمن لحماية أعضائك:
  </strong>
- <span style={{ color: '#1e293b', fontSize: '0.9rem', lineHeight: 1.6 }}>
+ <span style={{ color: '#3A2113', fontSize: '0.9rem', lineHeight: 1.6 }}>
  {scenario.safeAlternativeAr}
  </span>
  </div>
@@ -524,7 +524,7 @@ export default function VisualBodyDrugSimulator() {
  to={scenario.relatedClinicRoute}
  className="btn"
  style={{
- background: 'linear-gradient(135deg, #0D1F38 0%, #138866 100%)',
+ background: 'linear-gradient(135deg, #3A2113 0%, #84301A 100%)',
  color: '#ffffff',
  fontWeight: 900,
  textDecoration: 'none',
@@ -538,8 +538,8 @@ export default function VisualBodyDrugSimulator() {
  className="btn"
  style={{
  background: '#ffffff',
- color: '#0D1F38',
- border: '1.5px solid #0D1F38',
+ color: '#3A2113',
+ border: '1.5px solid #3A2113',
  fontWeight: 800,
  textDecoration: 'none',
  borderRadius: '14px',

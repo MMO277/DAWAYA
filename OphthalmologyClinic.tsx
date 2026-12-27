@@ -19,7 +19,7 @@ export default function OphthalmologyClinic() {
  <section
  className="card"
  style={{
- background: 'linear-gradient(135deg, #0D1F38 0%, #0369a1 55%, #0284c7 100%)',
+ background: 'linear-gradient(135deg, #3A2113 0%, #84301A 55%, #84301A 100%)',
  color: '#ffffff',
  borderRadius: '20px',
  padding: '28px 24px',
@@ -27,10 +27,10 @@ export default function OphthalmologyClinic() {
  }}
  >
  <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', flexWrap: 'wrap', gap: '10px', marginBottom: '10px'}}>
- <span style={{ background: 'rgba(255,255,255,0.2)', padding: '6px 14px', borderRadius: '30px', fontSize: '0.84rem', fontWeight: 700, color: '#e0f2fe'}}>
+ <span style={{ background: 'rgba(255,255,255,0.2)', padding: '6px 14px', borderRadius: '30px', fontSize: '0.84rem', fontWeight: 700, color: '#F9E4D8'}}>
  {tr(lang, 'عيادة واستشاري طب وجراحة العيون والقرنية (خبرة 40 عاماً)', 'Senior Ophthalmology & Cornea Clinic')}
  </span>
- <Link to="/clinics"className="btn small"style={{ background: '#ffffff', color: '#0D1F38', fontWeight: 800, textDecoration: 'none', borderRadius: '20px'}}>
+ <Link to="/clinics"className="btn small"style={{ background: '#ffffff', color: '#3A2113', fontWeight: 800, textDecoration: 'none', borderRadius: '20px'}}>
  {tr(lang, 'العودة لمجمع العيادات (14 عيادة)', 'Back to Clinics Hub')}
  </Link>
  </div>
@@ -67,9 +67,9 @@ export default function OphthalmologyClinic() {
  textAlign: isAr ? 'right': 'left',
  padding: '14px',
  borderRadius: '14px',
- border: sel ? '2px solid #0284c7': '1px solid var(--line)',
- background: sel ? 'linear-gradient(135deg, #0D1F38 0%, #0284c7 100%)': '#ffffff',
- color: sel ? '#ffffff': '#0f172a',
+ border: sel ? '2px solid #84301A': '1px solid var(--line)',
+ background: sel ? 'linear-gradient(135deg, #3A2113 0%, #84301A 100%)': '#ffffff',
+ color: sel ? '#ffffff': '#241610',
  cursor: 'pointer',
  }}
  >
@@ -110,8 +110,8 @@ export default function OphthalmologyClinic() {
  )}
 
  {activeTab === 'chemical_burn'&& (
- <section className="card"style={{ borderRadius: '16px', padding: '22px', marginBottom: '28px', border: '2px solid #0284c7'}}>
- <h2 style={{ margin: '0 0 12px', fontSize: '1.35rem', fontWeight: 900, color: '#0D1F38'}}>
+ <section className="card"style={{ borderRadius: '16px', padding: '22px', marginBottom: '28px', border: '2px solid #84301A'}}>
+ <h2 style={{ margin: '0 0 12px', fontSize: '1.35rem', fontWeight: 900, color: '#3A2113'}}>
  طوارئ دخول كلور، فلاش، عطور، زيت حار، أو رايش حديد في العين
  </h2>
  <div style={{ background: '#f0fdf4', padding: '14px', borderRadius: '12px', border: '1px solid #bbf7d0', marginBottom: '12px'}}>
@@ -131,10 +131,10 @@ export default function OphthalmologyClinic() {
 
  {activeTab === 'contact_lenses'&& (
  <section className="card"style={{ borderRadius: '16px', padding: '22px', marginBottom: '28px'}}>
- <h2 style={{ margin: '0 0 12px', fontSize: '1.35rem', fontWeight: 900, color: '#0D1F38'}}>
+ <h2 style={{ margin: '0 0 12px', fontSize: '1.35rem', fontWeight: 900, color: '#3A2113'}}>
  الوصايا الذهبية لمستخدمي العدسات اللاصقة لمنع قرحة القرنية
  </h2>
- <ul className="small"style={{ margin: 0, paddingRight: '20px', lineHeight: 1.8, fontWeight: 700, color: '#1e293b'}}>
+ <ul className="small"style={{ margin: 0, paddingRight: '20px', lineHeight: 1.8, fontWeight: 700, color: '#3A2113'}}>
  <li>ممنوع منعاً باتاً غسل العدسة أو حفظها في مياه الحنفية أو الاستحمام أو السباحة بها: مياه الحنفية وحمامات السباحة تحتوي على طفيل الأكانثاميبا (Acanthamoeba) الذي يلتصق بالعدسة ويخترق القرنية مسبباً أخطر قرحة عين مؤلمة في الطب!</li>
  <li>ممنوع النوم بالعدسات اللاصقة: النوم بها يمنع وصول الأكسجين للقرنية 8 أضعاف ويهيئ للبكتيريا الصديدية (Pseudomonas).</li>
  <li>إذا شعرتِ بألم، دموع، خوف من الضوء، أو احمرار: انزعي العدسة فوراً ولا تلبسيها مجدداً واستخدمي قطرة مضاد حيوي (مثل فيجاموكس / موكسيفلوكس) وراجعي طبيب العيون.</li>
@@ -144,7 +144,7 @@ export default function OphthalmologyClinic() {
 
  {activeTab === 'dry_eye_20'&& (
  <section className="card"style={{ borderRadius: '16px', padding: '22px', marginBottom: '28px'}}>
- <h2 style={{ margin: '0 0 12px', fontSize: '1.35rem', fontWeight: 900, color: '#0D1F38'}}>
+ <h2 style={{ margin: '0 0 12px', fontSize: '1.35rem', fontWeight: 900, color: '#3A2113'}}>
  علاج جفاف العين وإجهاد الموبايل والكمبيوتر (قاعدة 20-20-20)
  </h2>
  <p className="small"style={{ fontWeight: 600, lineHeight: 1.7 }}>
@@ -157,7 +157,7 @@ export default function OphthalmologyClinic() {
 
  {activeTab === 'red_eye_diff'&& (
  <section className="card"style={{ borderRadius: '16px', padding: '22px', marginBottom: '28px'}}>
- <h2 style={{ margin: '0 0 12px', fontSize: '1.35rem', fontWeight: 900, color: '#0D1F38'}}>
+ <h2 style={{ margin: '0 0 12px', fontSize: '1.35rem', fontWeight: 900, color: '#3A2113'}}>
  التفرقة بين الرمد الصديدي، الحساسية، والكيس الدهني (الدمّل)
  </h2>
  <p className="small"style={{ fontWeight: 600, lineHeight: 1.7 }}>
@@ -170,7 +170,7 @@ export default function OphthalmologyClinic() {
 
  {activeTab === 'expiry_28d'&& (
  <section className="card"style={{ borderRadius: '16px', padding: '22px', marginBottom: '28px'}}>
- <h2 style={{ margin: '0 0 12px', fontSize: '1.35rem', fontWeight: 900, color: '#0D1F38'}}>
+ <h2 style={{ margin: '0 0 12px', fontSize: '1.35rem', fontWeight: 900, color: '#3A2113'}}>
  قانون الـ 28 يوماً لقطرات ومراهم العين والطريقة الصحيحة للتقطير
  </h2>
  <p className="small"style={{ fontWeight: 600, lineHeight: 1.7 }}>

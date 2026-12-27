@@ -224,7 +224,7 @@ export const EGYPT_VACCINE_SCHEDULE = [
  {
  ageAr: 'عمر شهرين (60 يوماً)',
  ageEn: '2 Months Old',
- color: '#0284c7',
+ color: '#84301A',
  vaccines: [
  {
  nameAr: 'التطعيم الخماسي الجرعة الأولى (Pentavalent 1: دفتيريا، تيتانوس، سعال ديكي، كبدي ب، إنفلونزا بكتيرية)',
@@ -245,7 +245,7 @@ export const EGYPT_VACCINE_SCHEDULE = [
  {
  ageAr: 'عمر 4 أشهر',
  ageEn: '4 Months Old',
- color: '#138866',
+ color: '#84301A',
  vaccines: [
  {
  nameAr: 'التطعيم الخماسي الجرعة الثانية + شلل الأطفال الفموي والعضلي (IPV)',
@@ -287,7 +287,7 @@ export const EGYPT_VACCINE_SCHEDULE = [
  {
  ageAr: 'عمر 9 أشهر',
  ageEn: '9 Months Old',
- color: '#7c3aed',
+ color: '#B84A26',
  vaccines: [
  {
  nameAr: 'تطعيم شلل الأطفال الفموي (الجرعة الرابعة) + كبسولة فيتامين أ',
@@ -302,7 +302,7 @@ export const EGYPT_VACCINE_SCHEDULE = [
  {
  ageAr: 'عمر 12 شهراً (سنة كاملة)',
  ageEn: '12 Months (1 Year Old)',
- color: '#4f46e5',
+ color: '#B84A26',
  vaccines: [
  {
  nameAr: 'تطعيم الثلاثي الفيروسي الجرعة الأولى (MMR 1: الحصبة، النكاف، الحصبة الألماني) + شلل الأطفال',
@@ -323,7 +323,7 @@ export const EGYPT_VACCINE_SCHEDULE = [
  {
  ageAr: 'عمر 18 شهراً (سنة ونصف)',
  ageEn: '18 Months Old',
- color: '#059669',
+ color: '#84301A',
  vaccines: [
  {
  nameAr: 'الجرعة المنشطة للثلاثي البكتيري (DTP) + الثلاثي الفيروسي (MMR 2) + شلل الأطفال + كبسولتي فيتامين أ',
@@ -412,8 +412,8 @@ export const STOOL_COLORS_DECODER = [
  },
  {
  id: 'chalky-white-clay',
- colorHex: '#94a3b8',
- bgHex: '#f8fafc',
+ colorHex: '#A98A6D',
+ bgHex: '#FBF3E9',
  titleAr: 'أبيض طباشيري أو رمادي باهت جداً (شبه الطحينة الفاتحة)',
  titleEn: 'Chalky White or Pale Clay-Colored Stool',
  statusBadgeAr: 'طوارئ كبد وقنوات مرارية فوراً!',
@@ -425,8 +425,8 @@ export const STOOL_COLORS_DECODER = [
  },
  {
  id: 'black-meconium-melena',
- colorHex: '#1e293b',
- bgHex: '#f1f5f9',
+ colorHex: '#3A2113',
+ bgHex: '#FBF3E9',
  titleAr: 'أسود قاتم (كالقطران)',
  titleEn: 'Black Tarry Stool',
  statusBadgeAr: 'طبيعي أول 3 أيام فقط / بعدها يحتاج فحص',
@@ -631,11 +631,11 @@ export default function NewbornFirstYearGuide() {
  <section
  className="card"
  style={{
- background: 'linear-gradient(135deg, #0D1F38 0%, #0369a1 50%, #138866 100%)',
+ background: 'linear-gradient(135deg, #3A2113 0%, #84301A 50%, #84301A 100%)',
  color: '#ffffff',
  borderRadius: '20px',
  padding: '28px 24px',
- boxShadow: '0 12px 36px rgba(13, 31, 56, 0.25)',
+ boxShadow: '0 12px 36px rgba(58, 33, 19, 0.25)',
  marginBottom: '20px',
  }}
  >
@@ -655,7 +655,7 @@ export default function NewbornFirstYearGuide() {
  </span>
  <span
  style={{
- background: 'rgba(19, 136, 102, 0.45)',
+ background: 'rgba(132, 48, 26, 0.45)',
  padding: '6px 14px',
  borderRadius: '30px',
  fontSize: '0.82rem',
@@ -694,7 +694,7 @@ export default function NewbornFirstYearGuide() {
  >
  <div style={{ display: 'flex', flexWrap: 'wrap', alignItems: 'center', gap: '10px', flex: '1 1 380px'}}>
  <div>
- <label style={{ display: 'block', fontSize: '0.82rem', fontWeight: 700, marginBottom: '4px', color: '#f8fafc'}}>
+ <label style={{ display: 'block', fontSize: '0.82rem', fontWeight: 700, marginBottom: '4px', color: '#FBF3E9'}}>
  {tr(lang, 'تاريخ ميلاد طفلكِ لحساب عمره وتوصياته:', 'Baby Birth Date:')}
  </label>
  <input
@@ -706,7 +706,7 @@ export default function NewbornFirstYearGuide() {
  borderRadius: '8px',
  border: 'none',
  background: '#ffffff',
- color: '#0f172a',
+ color: '#241610',
  fontWeight: 700,
  }}
  />
@@ -717,7 +717,7 @@ export default function NewbornFirstYearGuide() {
  className="btn"
  style={{
  background: '#CFD29D',
- color: '#0D1F38',
+ color: '#3A2113',
  fontWeight: 800,
  padding: '9px 16px',
  border: 'none',
@@ -734,14 +734,14 @@ export default function NewbornFirstYearGuide() {
  <Link
  to="/pediatric-helper"
  className="btn small"
- style={{ background: '#ffffff', color: '#0D1F38', fontWeight: 800, textDecoration: 'none', borderRadius: '10px'}}
+ style={{ background: '#ffffff', color: '#3A2113', fontWeight: 800, textDecoration: 'none', borderRadius: '10px'}}
  >
  {tr(lang, 'حاسبة جرعات أشربة الأطفال بالوزن', 'Pediatric Dose Calculator')}
  </Link>
  <Link
  to="/baby-milk"
  className="btn small"
- style={{ background: '#138866', color: '#ffffff', fontWeight: 800, textDecoration: 'none', borderRadius: '10px', border: '1px solid rgba(255,255,255,0.4)'}}
+ style={{ background: '#84301A', color: '#ffffff', fontWeight: 800, textDecoration: 'none', borderRadius: '10px', border: '1px solid rgba(255,255,255,0.4)'}}
  >
  {tr(lang, 'دليل وبدائل حليب الأطفال', 'Baby Formula Guide')}
  </Link>
@@ -751,7 +751,7 @@ export default function NewbornFirstYearGuide() {
  <div
  style={{
  width: '100%',
- background: 'rgba(13, 31, 56, 0.75)',
+ background: 'rgba(58, 33, 19, 0.75)',
  padding: '10px 14px',
  borderRadius: '10px',
  marginTop: '6px',
@@ -796,11 +796,11 @@ export default function NewbornFirstYearGuide() {
  textAlign: isAr ? 'right': 'left',
  padding: '14px',
  borderRadius: '14px',
- border: isSelected ? '2px solid #0284c7': '1px solid var(--line)',
- background: isSelected ? 'linear-gradient(135deg, #0D1F38 0%, #0284c7 100%)': '#ffffff',
- color: isSelected ? '#ffffff': '#0f172a',
+ border: isSelected ? '2px solid #84301A': '1px solid var(--line)',
+ background: isSelected ? 'linear-gradient(135deg, #3A2113 0%, #84301A 100%)': '#ffffff',
+ color: isSelected ? '#ffffff': '#241610',
  cursor: 'pointer',
- boxShadow: isSelected ? '0 8px 20px rgba(2, 132, 199, 0.22)': '0 2px 6px rgba(0,0,0,0.03)',
+ boxShadow: isSelected ? '0 8px 20px rgba(132, 48, 26, 0.22)': '0 2px 6px rgba(0,0,0,0.03)',
  }}
  >
  <div style={{ marginBottom: '6px'}}><Icon name={tab.icon as any} size={24} /></div>
@@ -832,7 +832,7 @@ export default function NewbornFirstYearGuide() {
  width: '100%',
  padding: '12px 16px',
  borderRadius: '12px',
- border: '2px solid rgba(2, 132, 199, 0.3)',
+ border: '2px solid rgba(132, 48, 26, 0.3)',
  fontSize: '0.98rem',
  fontWeight: 600,
  marginBottom: '12px',
@@ -853,8 +853,8 @@ export default function NewbornFirstYearGuide() {
  onClick={() => setSelectedCat(c.id as any)}
  className="btn small"
  style={{
- background: selectedCat === c.id ? '#0D1F38': '#ffffff',
- color: selectedCat === c.id ? '#ffffff': '#334155',
+ background: selectedCat === c.id ? '#3A2113': '#ffffff',
+ color: selectedCat === c.id ? '#ffffff': '#5C3420',
  borderRadius: '20px',
  fontWeight: 700,
  }}
@@ -895,10 +895,10 @@ export default function NewbornFirstYearGuide() {
  >
  {isForbidden ? tr(lang, 'ممنوع وخطير قبل عمر سنة', 'Forbidden Under 1 Year') : tr(lang, 'إلزامي وآمن للرضيع', 'Safe & Essential')}
  </span>
- <h3 style={{ margin: '2px 0', fontSize: '1.25rem', fontWeight: 900, color: '#0D1F38'}}>
+ <h3 style={{ margin: '2px 0', fontSize: '1.25rem', fontWeight: 900, color: '#3A2113'}}>
  {isAr ? it.nameAr : it.nameEn}
  </h3>
- <div className="small"style={{ color: '#0284c7', fontWeight: 800 }}>
+ <div className="small"style={{ color: '#84301A', fontWeight: 800 }}>
  {tr(lang, 'السن المسموح طبياً: ', 'Allowed Age: ')}{isAr ? it.allowedAgeAr : it.allowedAgeEn}
  </div>
  </div>
@@ -907,7 +907,7 @@ export default function NewbornFirstYearGuide() {
  type="button"
  onClick={() => handleSpeakItem(it)}
  className="btn small ghost"
- style={{ fontWeight: 700, color: '#138866'}}
+ style={{ fontWeight: 700, color: '#84301A'}}
  >
  {speakingId === it.id ? 'إيقاف': 'نطق الشرح'}
  </button>
@@ -925,33 +925,33 @@ export default function NewbornFirstYearGuide() {
  <b style={{ color: isForbidden ? '#991b1b': '#14532d', fontSize: '0.88rem'}}>
  {tr(lang, 'التفسير العلمي وتأثيره على أعضاء الرضيع:', 'Clinical Mechanism in Infants:')}
  </b>
- <p className="small"style={{ margin: '4px 0 0', color: '#1e293b', lineHeight: 1.55, fontSize: '0.9rem'}}>
+ <p className="small"style={{ margin: '4px 0 0', color: '#3A2113', lineHeight: 1.55, fontSize: '0.9rem'}}>
  {isAr ? it.dangerMechanismAr : it.dangerMechanismEn}
  </p>
  </div>
 
  <div style={{ marginBottom: '10px'}}>
- <b className="small"style={{ color: '#138866'}}>
+ <b className="small"style={{ color: '#84301A'}}>
  {tr(lang, 'البديل الآمن والتصرف السليم: ', 'Safe Alternative: ')}
  </b>
- <span className="small"style={{ fontWeight: 700, color: '#0f172a'}}>
+ <span className="small"style={{ fontWeight: 700, color: '#241610'}}>
  {isAr ? it.safeAlternativeAr : it.safeAlternativeEn}
  </span>
  </div>
 
  <div
  style={{
- background: '#f8fafc',
+ background: '#FBF3E9',
  padding: '10px 14px',
  borderRadius: '10px',
- borderRight: isAr ? '4px solid #0D1F38': 'none',
- borderLeft: !isAr ? '4px solid #0D1F38': 'none',
+ borderRight: isAr ? '4px solid #3A2113': 'none',
+ borderLeft: !isAr ? '4px solid #3A2113': 'none',
  }}
  >
- <b style={{ fontSize: '0.84rem', color: '#0D1F38', display: 'block'}}>
+ <b style={{ fontSize: '0.84rem', color: '#3A2113', display: 'block'}}>
  {tr(lang, 'نصيحة استشاري طب الأطفال:', 'Pediatric Consultant Pearl:')}
  </b>
- <span className="small"style={{ fontStyle: 'italic', color: '#334155'}}>
+ <span className="small"style={{ fontStyle: 'italic', color: '#5C3420'}}>
  «{isAr ? it.consultantPearlAr : it.consultantPearlEn}»
  </span>
  </div>
@@ -967,8 +967,8 @@ export default function NewbornFirstYearGuide() {
  {/* ===================================================================== */}
  {activeTab === 'vaccines'&& (
  <section style={{ marginBottom: '28px'}}>
- <div className="card"style={{ marginBottom: '18px', background: '#f8fafc'}}>
- <h2 style={{ margin: '0 0 6px', fontSize: '1.35rem', fontWeight: 900, color: '#0D1F38'}}>
+ <div className="card"style={{ marginBottom: '18px', background: '#FBF3E9'}}>
+ <h2 style={{ margin: '0 0 6px', fontSize: '1.35rem', fontWeight: 900, color: '#3A2113'}}>
  {tr(lang, 'جدول تطعيمات الطفل في مصر (الإجبارية بمكتب الصحة + الإضافية بالمصل واللقاح)', 'Egypt Pediatric Immunization Schedule (Mandatory MOH + Extra Vaccines)')}
  </h2>
  <p className="small muted"style={{ margin: 0 }}>
@@ -996,15 +996,15 @@ export default function NewbornFirstYearGuide() {
  }}
  >
  <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', flexWrap: 'wrap', gap: '10px', marginBottom: '12px'}}>
- <h3 style={{ margin: 0, fontSize: '1.22rem', fontWeight: 900, color: '#0D1F38'}}>
+ <h3 style={{ margin: 0, fontSize: '1.22rem', fontWeight: 900, color: '#3A2113'}}>
  {isAr ? st.ageAr : st.ageEn}
  </h3>
- <label style={{ display: 'flex', alignItems: 'center', gap: '8px', cursor: 'pointer', fontWeight: 800, color: '#138866'}}>
+ <label style={{ display: 'flex', alignItems: 'center', gap: '8px', cursor: 'pointer', fontWeight: 800, color: '#84301A'}}>
  <input
  type="checkbox"
  checked={isDone}
  onChange={() => toggleVaccineDone(vKey)}
- style={{ width: '18px', height: '18px', accentColor: '#138866'}}
+ style={{ width: '18px', height: '18px', accentColor: '#84301A'}}
  />
  <span>{isDone ? tr(lang, 'تم التطعيم', 'Completed') : tr(lang, 'تحديد كمكتمل', 'Mark Done')}</span>
  </label>
@@ -1013,10 +1013,10 @@ export default function NewbornFirstYearGuide() {
  <div style={{ display: 'grid', gap: '10px', marginBottom: '12px'}}>
  {st.vaccines.map((v, vIdx) => (
  <div key={vIdx} style={{ background: 'var(--tint)', padding: '12px', borderRadius: '10px', border: '1px solid var(--line)'}}>
- <b style={{ color: '#0D1F38', fontSize: '0.92rem', display: 'block', marginBottom: '4px'}}>
+ <b style={{ color: '#3A2113', fontSize: '0.92rem', display: 'block', marginBottom: '4px'}}>
  {isAr ? v.nameAr : v.nameEn}
  </b>
- <span className="small"style={{ color: '#475569'}}>
+ <span className="small"style={{ color: '#6B4E36'}}>
  {isAr ? v.siteAr : v.siteEn}
  </span>
  </div>
@@ -1043,8 +1043,8 @@ export default function NewbornFirstYearGuide() {
  {/* ===================================================================== */}
  {activeTab === 'weaning'&& (
  <section style={{ marginBottom: '28px'}}>
- <div className="card"style={{ marginBottom: '18px', background: '#f8fafc'}}>
- <h2 style={{ margin: '0 0 6px', fontSize: '1.35rem', fontWeight: 900, color: '#0D1F38'}}>
+ <div className="card"style={{ marginBottom: '18px', background: '#FBF3E9'}}>
+ <h2 style={{ margin: '0 0 6px', fontSize: '1.35rem', fontWeight: 900, color: '#3A2113'}}>
  {tr(lang, 'خريطة إدخال الطعام الصلب للرضيع خطوة بخطوة (من الشهر الرابع حتى السنة)', 'Step-by-Step Solid Food Introduction & Weaning Protocol')}
  </h2>
  <p className="small muted"style={{ margin: 0 }}>
@@ -1058,16 +1058,16 @@ export default function NewbornFirstYearGuide() {
 
  <div style={{ display: 'grid', gap: '16px'}}>
  {WEANING_GUIDE_STAGES.map((wg, idx) => (
- <div key={idx} className="card"style={{ borderRadius: '16px', padding: '20px', borderLeft: !isAr ? '5px solid #138866': undefined, borderRight: isAr ? '5px solid #138866': undefined }}>
- <h3 style={{ margin: '0 0 10px', fontSize: '1.2rem', fontWeight: 900, color: '#0D1F38'}}>
+ <div key={idx} className="card"style={{ borderRadius: '16px', padding: '20px', borderLeft: !isAr ? '5px solid #84301A': undefined, borderRight: isAr ? '5px solid #84301A': undefined }}>
+ <h3 style={{ margin: '0 0 10px', fontSize: '1.2rem', fontWeight: 900, color: '#3A2113'}}>
  {isAr ? wg.stageAr : wg.stageEn}
  </h3>
 
  <div style={{ background: 'var(--tint)', padding: '12px', borderRadius: '10px', marginBottom: '10px'}}>
- <b style={{ color: '#0284c7', fontSize: '0.88rem', display: 'block', marginBottom: '3px'}}>
+ <b style={{ color: '#84301A', fontSize: '0.88rem', display: 'block', marginBottom: '3px'}}>
  {tr(lang, 'علامات استعداد الطفل في هذه المرحلة:', 'Developmental Readiness Signs:')}
  </b>
- <span className="small"style={{ color: '#334155', fontWeight: 600 }}>
+ <span className="small"style={{ color: '#5C3420', fontWeight: 600 }}>
  {isAr ? wg.signsAr : wg.signsEn}
  </span>
  </div>
@@ -1100,8 +1100,8 @@ export default function NewbornFirstYearGuide() {
  {/* ===================================================================== */}
  {activeTab === 'stool_decoder'&& (
  <section style={{ marginBottom: '28px'}}>
- <div className="card"style={{ marginBottom: '18px', background: '#f8fafc'}}>
- <h2 style={{ margin: '0 0 6px', fontSize: '1.35rem', fontWeight: 900, color: '#0D1F38'}}>
+ <div className="card"style={{ marginBottom: '18px', background: '#FBF3E9'}}>
+ <h2 style={{ margin: '0 0 6px', fontSize: '1.35rem', fontWeight: 900, color: '#3A2113'}}>
  {tr(lang, 'كاشف ومترجم ألوان وقوام براز الرضيع (دليل الحفاضة الطبي)', 'Baby Stool Color & Consistency Clinical Decoder')}
  </h2>
  <p className="small muted"style={{ margin: 0 }}>
@@ -1138,7 +1138,7 @@ export default function NewbornFirstYearGuide() {
  flexShrink: 0,
  }}
  />
- <h3 style={{ margin: 0, fontSize: '1.08rem', fontWeight: 900, color: '#0D1F38'}}>
+ <h3 style={{ margin: 0, fontSize: '1.08rem', fontWeight: 900, color: '#3A2113'}}>
  {isAr ? sc.titleAr : sc.titleEn}
  </h3>
  </div>
@@ -1147,7 +1147,7 @@ export default function NewbornFirstYearGuide() {
  style={{
  display: 'inline-block',
  background: '#ffffff',
- color: '#0f172a',
+ color: '#241610',
  fontWeight: 800,
  fontSize: '0.78rem',
  padding: '3px 10px',
@@ -1159,16 +1159,16 @@ export default function NewbornFirstYearGuide() {
  {isAr ? sc.statusBadgeAr : sc.statusBadgeEn}
  </span>
 
- <p className="small"style={{ margin: '0 0 10px', color: '#1e293b', lineHeight: 1.5, fontWeight: 600 }}>
+ <p className="small"style={{ margin: '0 0 10px', color: '#3A2113', lineHeight: 1.5, fontWeight: 600 }}>
  <b> {isAr ? 'التفسير الطبي: ': 'Meaning: '}</b>
  {isAr ? sc.meaningAr : sc.meaningEn}
  </p>
 
  <div style={{ background: '#ffffff', padding: '10px', borderRadius: '10px', border: '1px solid rgba(0,0,0,0.08)'}}>
- <b style={{ color: '#0D1F38', fontSize: '0.82rem', display: 'block', marginBottom: '2px'}}>
+ <b style={{ color: '#3A2113', fontSize: '0.82rem', display: 'block', marginBottom: '2px'}}>
  {isAr ? 'ماذا تفعلين؟': 'Recommended Action:'}
  </b>
- <span className="small"style={{ color: '#334155', lineHeight: 1.45 }}>
+ <span className="small"style={{ color: '#5C3420', lineHeight: 1.45 }}>
  {isAr ? sc.actionAr : sc.actionEn}
  </span>
  </div>
@@ -1183,8 +1183,8 @@ export default function NewbornFirstYearGuide() {
  {/* ===================================================================== */}
  {activeTab === 'growth_milestones'&& (
  <section style={{ marginBottom: '28px'}}>
- <div className="card"style={{ marginBottom: '18px', background: '#f8fafc'}}>
- <h2 style={{ margin: '0 0 6px', fontSize: '1.35rem', fontWeight: 900, color: '#0D1F38'}}>
+ <div className="card"style={{ marginBottom: '18px', background: '#FBF3E9'}}>
+ <h2 style={{ margin: '0 0 6px', fontSize: '1.35rem', fontWeight: 900, color: '#3A2113'}}>
  {tr(lang, 'معدلات زيادة الوزن والتطور الحركي والذهني في السنة الأولى', 'First-Year Weight Gain & Neurodevelopmental Milestones')}
  </h2>
  <p className="small muted"style={{ margin: 0 }}>
@@ -1199,7 +1199,7 @@ export default function NewbornFirstYearGuide() {
  <div style={{ display: 'grid', gap: '16px'}}>
  {GROWTH_MILESTONES_YEAR1.map((gm, idx) => (
  <div key={idx} className="card"style={{ borderRadius: '16px', padding: '20px', border: '1px solid var(--line)'}}>
- <h3 style={{ margin: '0 0 10px', fontSize: '1.22rem', fontWeight: 900, color: '#0284c7'}}>
+ <h3 style={{ margin: '0 0 10px', fontSize: '1.22rem', fontWeight: 900, color: '#84301A'}}>
  {isAr ? gm.monthAr : gm.monthEn}
  </h3>
 
@@ -1214,10 +1214,10 @@ export default function NewbornFirstYearGuide() {
  </div>
 
  <div style={{ background: 'var(--tint)', padding: '12px', borderRadius: '10px', border: '1px solid var(--line)'}}>
- <b style={{ color: '#0D1F38', fontSize: '0.86rem', display: 'block', marginBottom: '4px'}}>
+ <b style={{ color: '#3A2113', fontSize: '0.86rem', display: 'block', marginBottom: '4px'}}>
  {isAr ? 'المهارات الحركية والحسية:': 'Motor & Social Skills:'}
  </b>
- <span className="small"style={{ color: '#334155', fontWeight: 600 }}>
+ <span className="small"style={{ color: '#5C3420', fontWeight: 600 }}>
  {isAr ? gm.motorSocialAr : gm.motorSocialEn}
  </span>
  </div>
@@ -1257,10 +1257,10 @@ export default function NewbornFirstYearGuide() {
 
  <div style={{ display: 'grid', gap: '18px'}}>
  {NEWBORN_EMERGENCIES_PROTOCOLS.map((em) => (
- <div key={em.id} className="card"style={{ borderRadius: '16px', padding: '20px', border: '2px solid #0D1F38'}}>
+ <div key={em.id} className="card"style={{ borderRadius: '16px', padding: '20px', border: '2px solid #3A2113'}}>
  <div style={{ display: 'flex', alignItems: 'center', gap: '10px', marginBottom: '12px'}}>
  <span><Icon name={em.icon as any} size={26} /></span>
- <h3 style={{ margin: 0, fontSize: '1.25rem', fontWeight: 900, color: '#0D1F38'}}>
+ <h3 style={{ margin: 0, fontSize: '1.25rem', fontWeight: 900, color: '#3A2113'}}>
  {isAr ? em.titleAr : em.titleEn}
  </h3>
  </div>

@@ -296,23 +296,23 @@ export default function SmartLabAndRxPhotoScanner() {
  <section
  className="card"
  style={{
- background: 'linear-gradient(135deg, #0D1F38 0%, #1e40af 55%, #2563eb 100%)',
+ background: 'linear-gradient(135deg, #3A2113 0%, #A63D21 55%, #B84A26 100%)',
  color: '#ffffff',
  borderRadius: '22px',
  padding: '28px 24px',
  marginBottom: '20px',
- boxShadow: '0 14px 32px rgba(13, 31, 56, 0.2)',
+ boxShadow: '0 14px 32px rgba(58, 33, 19, 0.2)',
  }}
  >
  <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', flexWrap: 'wrap', gap: '10px', marginBottom: '10px'}}>
- <span style={{ background: 'rgba(255,255,255,0.2)', padding: '6px 14px', borderRadius: '30px', fontSize: '0.84rem', fontWeight: 800, color: '#dbeafe'}}>
+ <span style={{ background: 'rgba(255,255,255,0.2)', padding: '6px 14px', borderRadius: '30px', fontSize: '0.84rem', fontWeight: 800, color: '#F9E4D8'}}>
  {tr(lang, 'الماسح الذكي لورق التحاليل والروشتات بالمؤشرات الملونة', 'Smart AI Lab Report & Prescription Photo Scanner')}
  </span>
  <div style={{ display: 'flex', gap: '8px', flexWrap: 'wrap'}}>
  <Link to="/lab-clinic"className="btn small"style={{ background: 'rgba(255,255,255,0.18)', color: '#ffffff', fontWeight: 800, textDecoration: 'none', borderRadius: '20px'}}>
  {tr(lang, 'عيادة التحاليل الكاملة', 'Full Lab Clinic')}
  </Link>
- <Link to="/prescription-radar"className="btn small"style={{ background: '#CFD29D', color: '#0D1F38', fontWeight: 900, textDecoration: 'none', borderRadius: '20px'}}>
+ <Link to="/prescription-radar"className="btn small"style={{ background: '#CFD29D', color: '#3A2113', fontWeight: 900, textDecoration: 'none', borderRadius: '20px'}}>
  {tr(lang, 'رادار الروشتات', 'Prescription Radar')}
  </Link>
  </div>
@@ -335,8 +335,8 @@ export default function SmartLabAndRxPhotoScanner() {
  className="card"
  style={{
  borderRadius: '20px',
- border: '2px dashed #3b82f6',
- background: 'linear-gradient(135deg, #eff6ff 0%, #f0fdf4 100%)',
+ border: '2px dashed #B84A26',
+ background: 'linear-gradient(135deg, #FBF3E9 0%, #f0fdf4 100%)',
  padding: '22px',
  marginBottom: '22px',
  textAlign: 'center',
@@ -352,7 +352,7 @@ export default function SmartLabAndRxPhotoScanner() {
  />
 
  <div style={{ fontSize: '2.6rem', marginBottom: '6px'}}><Icon name="camera"size={18} /></div>
- <h2 style={{ margin: '0 0 6px', color: '#0D1F38', fontSize: '1.25rem', fontWeight: 900 }}>
+ <h2 style={{ margin: '0 0 6px', color: '#3A2113', fontSize: '1.25rem', fontWeight: 900 }}>
  {tr(lang, 'الخطوة ١: صوّر ورقة التحليل الطبي أو الروشتة بالموبايل', 'Step 1: Snap or Upload a Lab Report / Prescription Photo')}
  </h2>
  <p className="small muted"style={{ maxWidth: '640px', margin: '0 auto 14px'}}>
@@ -384,7 +384,7 @@ export default function SmartLabAndRxPhotoScanner() {
  onClick={() => fileInputRef.current?.click()}
  className="btn"
  style={{
- background: 'linear-gradient(135deg, #1d4ed8 0%, #138866 100%)',
+ background: 'linear-gradient(135deg, #A63D21 0%, #84301A 100%)',
  color: '#ffffff',
  fontWeight: 900,
  padding: '12px 24px',
@@ -404,21 +404,21 @@ export default function SmartLabAndRxPhotoScanner() {
  )}
 
  {photoPreviewUrl && (
- <div style={{ marginTop: '18px', textAlign: 'right', background: '#ffffff', padding: '18px', borderRadius: '16px', border: '1.5px solid #93c5fd'}}>
+ <div style={{ marginTop: '18px', textAlign: 'right', background: '#ffffff', padding: '18px', borderRadius: '16px', border: '1.5px solid #F0A173'}}>
  <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(240px, 1fr))', gap: '16px', alignItems: 'start'}}>
  <div>
  <img
  src={photoPreviewUrl}
  alt="صورة المستند المرفوع"
- style={{ width: '100%', maxHeight: '260px', objectFit: 'contain', borderRadius: '12px', border: '1px solid #cbd5e1'}}
+ style={{ width: '100%', maxHeight: '260px', objectFit: 'contain', borderRadius: '12px', border: '1px solid #F3C6A5'}}
  />
  </div>
  <div>
- <h3 style={{ margin: '0 0 8px', color: '#0D1F38', fontWeight: 900 }}>
+ <h3 style={{ margin: '0 0 8px', color: '#3A2113', fontWeight: 900 }}>
  نتيجة القراءة الذكية للصورة:
  </h3>
  {aiSummaryText ? (
- <p style={{ whiteSpace: 'pre-line', lineHeight: 1.7, color: '#1e293b', margin: '0 0 12px'}}>
+ <p style={{ whiteSpace: 'pre-line', lineHeight: 1.7, color: '#3A2113', margin: '0 0 12px'}}>
  {aiSummaryText}
  </p>
  ) : (
@@ -430,7 +430,7 @@ export default function SmartLabAndRxPhotoScanner() {
  <strong style={{ color: '#166534', display: 'block', marginBottom: '6px'}}>
  الأدوية المستخرجة من الصورة:
  </strong>
- <ul style={{ margin: '0 0 10px', paddingRight: '18px', color: '#0D1F38', fontWeight: 700 }}>
+ <ul style={{ margin: '0 0 10px', paddingRight: '18px', color: '#3A2113', fontWeight: 700 }}>
  {extractedMeds.map((med, i) => (
  <li key={i}>{med}</li>
  ))}
@@ -470,10 +470,10 @@ export default function SmartLabAndRxPhotoScanner() {
  </section>
 
  {/* Interactive Color-Coded Lab Gauges */}
- <section className="card"style={{ borderRadius: '20px', padding: '22px', border: '1.5px solid #cbd5e1', marginBottom: '22px'}}>
+ <section className="card"style={{ borderRadius: '20px', padding: '22px', border: '1.5px solid #F3C6A5', marginBottom: '22px'}}>
  <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', flexWrap: 'wrap', gap: '10px', marginBottom: '14px'}}>
  <div>
- <h2 style={{ margin: '0 0 4px', color: '#0D1F38', fontSize: '1.3rem', fontWeight: 900 }}>
+ <h2 style={{ margin: '0 0 4px', color: '#3A2113', fontSize: '1.3rem', fontWeight: 900 }}>
  المؤشرات البصرية الملونة لأهم 8 تحاليل طبية (غيّر أي رقم لترى النتيجة فوراً!)
  </h2>
  <p className="small muted"style={{ margin: 0 }}>
@@ -504,8 +504,8 @@ export default function SmartLabAndRxPhotoScanner() {
  >
  <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', gap: '8px', marginBottom: '8px'}}>
  <div>
- <div style={{ fontSize: '0.76rem', fontWeight: 800, color: '#64748b'}}>{m.code}</div>
- <strong style={{ color: '#0D1F38', fontSize: '0.98rem'}}>{m.nameAr}</strong>
+ <div style={{ fontSize: '0.76rem', fontWeight: 800, color: '#7A5C44'}}>{m.code}</div>
+ <strong style={{ color: '#3A2113', fontSize: '0.98rem'}}>{m.nameAr}</strong>
  </div>
  <span
  style={{
@@ -540,13 +540,13 @@ export default function SmartLabAndRxPhotoScanner() {
  border: `2px solid ${barColor}`,
  fontWeight: 900,
  fontSize: '1.05rem',
- color: '#0D1F38',
+ color: '#3A2113',
  textAlign: 'center',
  }}
  />
- <span style={{ fontSize: '0.82rem', fontWeight: 800, color: '#475569'}}>{m.unit}</span>
+ <span style={{ fontSize: '0.82rem', fontWeight: 800, color: '#6B4E36'}}>{m.unit}</span>
  </div>
- <div style={{ fontSize: '0.78rem', color: '#475569', fontWeight: 700 }}>
+ <div style={{ fontSize: '0.78rem', color: '#6B4E36', fontWeight: 700 }}>
  المعدل الطبيعي: <b>{m.minNormal} – {m.maxNormal}</b> {m.unit}
  </div>
  </div>
@@ -578,14 +578,14 @@ export default function SmartLabAndRxPhotoScanner() {
  />
  </div>
 
- <p style={{ margin: '0 0 10px', fontSize: '0.86rem', color: '#1e293b', lineHeight: 1.6 }}>
+ <p style={{ margin: '0 0 10px', fontSize: '0.86rem', color: '#3A2113', lineHeight: 1.6 }}>
  {m.meaningAr}
  </p>
 
  <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center'}}>
  <Link
  to={m.targetClinicRoute}
- style={{ fontSize: '0.82rem', fontWeight: 900, color: '#138866', textDecoration: 'none'}}
+ style={{ fontSize: '0.82rem', fontWeight: 900, color: '#84301A', textDecoration: 'none'}}
  >
  {m.targetClinicLabelAr} ←
  </Link>

@@ -1007,8 +1007,8 @@ export const CAMPAIGN_TEN_LEVELS: CampaignLevel[] = [
  {
  id: 'ns_s1',
  prompt: {
- ar: 'الخطوة ١ في اللغز: السوار الطبي للمريض يحمل (أحمد محمود — الرقم الطبي #4082 — حساسية موثقة: بنسلين). بينما التذكرة التي سُلّمت لك مكتوب عليها (أموكسيسيلين — سرير ١). ما الخلل المكتشف؟',
- en: 'Puzzle Step 1: The patient wristband reads (Ahmed Mahmoud — MRN #4082 — Documented Allergy: Penicillin). The chart order lists (Amoxicillin — Bed 1). What inconsistency is present?',
+ ar: 'الخطوة ١ في اللغز: السوار الطبي للمريض يحمل (أحمد محمود — الرقم الطبي #5C342022 — حساسية موثقة: بنسلين). بينما التذكرة التي سُلّمت لك مكتوب عليها (أموكسيسيلين — سرير ١). ما الخلل المكتشف؟',
+ en: 'Puzzle Step 1: The patient wristband reads (Ahmed Mahmoud — MRN #5C342022 — Documented Allergy: Penicillin). The chart order lists (Amoxicillin — Bed 1). What inconsistency is present?',
  },
  options: [
  {
@@ -1245,15 +1245,15 @@ export const CAMPAIGN_TEN_LEVELS: CampaignLevel[] = [
  {
  id: 'lab_s1',
  prompt: {
- ar: 'لغز المطابقة ١: أمامك عينة مزرعة تحمل طلب الفحص للمريض الخيالي (أحمد محمود — الرقم الطبي #4082). أي ملصق عينة يجب مطابقته واعتماده؟',
- en: 'Matching Puzzle 1: You have a lab requisition for fictional patient (Ahmed Mahmoud — MRN #4082). Which specimen label matches correctly?',
+ ar: 'لغز المطابقة ١: أمامك عينة مزرعة تحمل طلب الفحص للمريض الخيالي (أحمد محمود — الرقم الطبي #5C342022). أي ملصق عينة يجب مطابقته واعتماده؟',
+ en: 'Matching Puzzle 1: You have a lab requisition for fictional patient (Ahmed Mahmoud — MRN #5C342022). Which specimen label matches correctly?',
  },
  options: [
  {
  id: 'lab_o1',
  label: {
- ar: 'الملصق المطابق بالاسم الكامل والرقم الطبي معاً: (أحمد محمود — #4082 — تاريخ وساعة السحب موثقة)',
- en: 'The label matching both full name and medical ID: (Ahmed Mahmoud — MRN #4082 — collection time documented)',
+ ar: 'الملصق المطابق بالاسم الكامل والرقم الطبي معاً: (أحمد محمود — #5C342022 — تاريخ وساعة السحب موثقة)',
+ en: 'The label matching both full name and medical ID: (Ahmed Mahmoud — MRN #5C342022 — collection time documented)',
  },
  isCorrect: true,
  feedback: {
@@ -1310,8 +1310,8 @@ export const CAMPAIGN_TEN_LEVELS: CampaignLevel[] = [
  },
  ],
  completionClueSummary: {
- ar: 'تمت مطابقة العينة (#4082) وقراءة التقرير التعليمي المبسط للمزرعة والحساسية (S مقابل R).',
- en: 'Specimen #4082 matched and simplified educational culture/susceptibility report reviewed.',
+ ar: 'تمت مطابقة العينة (#5C342022) وقراءة التقرير التعليمي المبسط للمزرعة والحساسية (S مقابل R).',
+ en: 'Specimen #5C342022 matched and simplified educational culture/susceptibility report reviewed.',
  },
  },
  ],
