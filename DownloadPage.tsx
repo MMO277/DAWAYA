@@ -10,27 +10,24 @@ import { DOWNLOAD_PAGE_URL } from './forcedUpdate';
  * offered here.
  */
 const APK_URL = 'https://dawaya.online/apk';
-const FALLBACK_VERSION = '3.3.8';
+/**
+ * Official latest APK release on GitHub. Deliberately NOT read from
+ * /app-version.json: that is the web build version, which can be ahead
+ * of the released APK (3.3.8 web vs 3.3.7 APK) and would mislabel the
+ * download. Bump this only when a new APK release is published.
+ */
+const APK_VERSION = '3.3.7';
 const FALLBACK_SIZE_MB = 29;
 
 export default function DownloadPage() {
   const { lang } = useLang();
   const ar = lang === 'ar';
-  const [version, setVersion] = useState(FALLBACK_VERSION);
+  const version = APK_VERSION;
   const [sizeMb, setSizeMb] = useState(FALLBACK_SIZE_MB);
 
   useEffect(() => {
     let cancelled = false;
     (async () => {
-      try {
-        const res = await fetch('/app-version.json', { cache: 'no-store' });
-        if (res.ok) {
-          const data = await res.json();
-          if (!cancelled && typeof data?.version === 'string' && data.version) {
-            setVersion(data.version);
-          }
-        }
-      } catch { /* keep fallback */ }
       try {
         const head = await fetch(APK_URL, { method: 'HEAD' });
         const len = Number(head.headers.get('content-length') || 0);

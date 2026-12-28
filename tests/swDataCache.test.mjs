@@ -172,7 +172,7 @@ test('SW activate: old data cache deleted, old shell kept until new verified', a
     basicResponse('<html>shell</html>'),
   );
   // New shell cache exists but unverified (no './' + offline yet).
-  await cacheFor('dawaya-speed-cache-shell-v86').put(
+  await cacheFor('dawaya-speed-cache-shell-v87').put(
     { url: 'https://dawaya.online/manifest.webmanifest' },
     basicResponse({}),
   );
@@ -204,7 +204,7 @@ test('SW asset 404: SSR entries dropped, shell kept', async () => {
     Object.defineProperty(res, 'type', { value: 'basic' });
     return res;
   });
-  const shell = cacheFor('dawaya-speed-cache-shell-v86');
+  const shell = cacheFor('dawaya-speed-cache-shell-v87');
   await shell.put({ url: 'https://dawaya.online/' }, basicResponse('<html>shell</html>'));
   await shell.put({ url: 'https://dawaya.online/offline' }, basicResponse('<html>offline</html>'));
   await shell.put({ url: 'https://dawaya.online/medicine/eg-1' }, basicResponse('<html>ssr</html>'));
