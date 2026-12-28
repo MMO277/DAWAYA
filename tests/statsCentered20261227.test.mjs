@@ -10,5 +10,5 @@ test('stats strip centred medium width tablet/desktop, full width mobile', () =>
   assert.ok(css.includes('grid-template-columns: repeat(4, minmax(0, 1fr))'));
   assert.ok(css.includes('@media (min-width: 681px) and (max-width: 1024px)'));
   assert.ok(css.includes('max-width: 680px'));
-  assert.ok(sw.includes('static-v84') && sw.includes('shell-v84'));
+  assert.ok(sw.includes('static-v85') && sw.includes('shell-v85'));
 });

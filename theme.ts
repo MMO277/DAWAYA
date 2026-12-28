@@ -4,7 +4,7 @@ const THEME_EVENT = 'dawaya-theme-change';
 export type ThemePreference = 'light' | 'dark' | 'system';
 
 export function readThemePreference(): ThemePreference {
-  if (typeof window === 'undefined') return 'system';
+  if (typeof window === 'undefined') return 'light';
   try {
     const stored = localStorage.getItem('theme_preference');
     if (stored === 'light' || stored === 'dark' || stored === 'system') return stored;
@@ -13,7 +13,8 @@ export function readThemePreference(): ThemePreference {
       return localStorage.getItem('theme') === 'dark' ? 'dark' : 'light';
     }
   } catch { /* ignore */ }
-  return 'system';
+  // Default is light until the user explicitly chooses otherwise.
+  return 'light';
 }
 
 export function resolveDark(preference: ThemePreference): boolean {
