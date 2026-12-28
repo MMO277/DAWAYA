@@ -19,10 +19,10 @@ test('register body: strict shape, bounded token, known platform only', () => {
   const token = 'x'.repeat(120);
   // Legacy patient clients omit app/pharmacyId and stay patient devices.
   assert.deepEqual(validateRegisterBody({ token, platform: 'android' }),
-    { token, platform: 'android', app: 'patient', pharmacyId: '' });
+    { kind: 'fcm', token, platform: 'android', app: 'patient', pharmacyId: '', deviceId: '' });
   assert.deepEqual(
     validateRegisterBody({ token, platform: 'android', app: 'pharmacy', pharmacyId: 'ph1' }),
-    { token, platform: 'android', app: 'pharmacy', pharmacyId: 'ph1' });
+    { kind: 'fcm', token, platform: 'android', app: 'pharmacy', pharmacyId: 'ph1', deviceId: '' });
   // Pharmacy binding must name a pharmacy; patient devices never carry one.
   assert.equal(validateRegisterBody({ token, platform: 'android', app: 'pharmacy' }), null);
   assert.equal(validateRegisterBody({ token, platform: 'android', app: 'pharmacy', pharmacyId: '../x' }), null);
@@ -205,7 +205,7 @@ test('push endpoints + sweep exist and stay participant/secret gated', () => {
   assert.ok(sweepWf.includes('/api/maintenance/push-sweep'));
 });
 
-test('client registration is lazy, token-only, and adds no UI', () => {
+test('client registration is lazy in background; enable UI lives in settings', () => {
   const auth = read('authContext.tsx');
   assert.ok(auth.includes("import('./pushRegistration')"));
   const hub = read('DawayaUnifiedCommerceHub.tsx');
@@ -213,7 +213,11 @@ test('client registration is lazy, token-only, and adds no UI', () => {
   assert.ok(hub.includes("notifyChatPush(user as never, 'rx-chat', thread.id)"));
   const reg = read('pushRegistration.ts');
   assert.ok(reg.includes('/api/push/register'));
-  assert.ok(reg.includes('VITE_FIREBASE_VAPID_KEY'));
+  assert.ok(reg.includes('VITE_FIREBASE_VAPID_KEY'), 'FCM-web fallback kept');
+  assert.ok(reg.includes('pushManager.subscribe'), 'standard Web Push for iPhone');
+  // Background registration never prompts; the settings entry does.
+  assert.ok(reg.includes('registerStandardWebPush(user, false)'));
+  assert.ok(read('AccountPage.tsx').includes('<PushNotificationsSettings'));
 });
 
 test('payment proof push: generic copy, event-time dedupe, owner/manager audience', async () => {

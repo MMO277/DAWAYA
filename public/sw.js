@@ -1,9 +1,9 @@
-/* DAWAYA | دوايا — High-Performance Caching & Offline Service Worker (v89). */
+/* DAWAYA | دوايا — High-Performance Caching & Offline Service Worker (v90). */
 
 const CACHE_PREFIX = 'dawaya-speed-cache-';
-const STATIC_CACHE = CACHE_PREFIX + 'static-v89';
-const SHELL_CACHE = CACHE_PREFIX + 'shell-v89';
-// No DATA_CACHE since v77 (kept in v89): /data/*.json was stored uncompressed here
+const STATIC_CACHE = CACHE_PREFIX + 'static-v90';
+const SHELL_CACHE = CACHE_PREFIX + 'shell-v90';
+// No DATA_CACHE since v77 (kept in v90): /data/*.json was stored uncompressed here
 // (~100MB) on top of the compressed IndexedDB offline copy and the HTTP
 // cache, pushing the app past 200MB. The single medicine copy is the
 // IndexedDB one; online data is fetched (coalesced, edge-cached) and
@@ -65,7 +65,7 @@ function isCacheablePublicHtml(res) {
   return !cc.includes('no-store') && !cc.includes('private');
 }
 
-const PROTECTED_CACHE_URLS = ['/', '/offline', '/precache-meta.json', '/__dawaya-reloaded-for-v89'];
+const PROTECTED_CACHE_URLS = ['/', '/offline', '/precache-meta.json', '/__dawaya-reloaded-for-v90'];
 async function trimCache(cacheName, maxEntries) {
   try {
     const cache = await caches.open(cacheName);
@@ -255,6 +255,71 @@ async function shellIsVerified() {
   }
 }
 
+
+// ── Standard Web Push (iPhone/iPad home-screen app + browsers) ─────────
+// The server encrypts a small JSON payload ({ title, body, path, tag });
+// copy is generic by design — no chat content, no medicine names. This
+// handler lives in the main worker because the push subscription belongs
+// to this registration; the FCM-scoped worker stays for the web fallback.
+function safeNotificationPath(path) {
+  return typeof path === 'string' && /^\/[A-Za-z0-9/_-]*$/.test(path) ? path : '/orders';
+}
+
+self.addEventListener('push', (event) => {
+  let payload = {};
+  try { payload = event.data ? event.data.json() : {}; } catch { payload = {}; }
+  const title = typeof payload.title === 'string' && payload.title ? payload.title : 'دوايا';
+  const options = {
+    body: typeof payload.body === 'string' ? payload.body : '',
+    tag: typeof payload.tag === 'string' && payload.tag ? payload.tag : 'dawaya-push',
+    dir: 'rtl',
+    lang: 'ar',
+    icon: '/favicon-192.png',
+    badge: '/favicon-48.png',
+    data: { path: safeNotificationPath(payload.path) },
+  };
+  event.waitUntil(self.registration.showNotification(title, options));
+});
+
+self.addEventListener('notificationclick', (event) => {
+  event.notification.close();
+  const path = safeNotificationPath(
+    event.notification.data && event.notification.data.path,
+  );
+  const url = new URL(path, self.location.origin).href;
+  event.waitUntil(
+    self.clients.matchAll({ type: 'window', includeUncontrolled: true }).then((list) => {
+      for (const client of list) {
+        if (client.url.startsWith(self.location.origin) && 'focus' in client) {
+          if ('navigate' in client) client.navigate(url).catch(() => {});
+          return client.focus();
+        }
+      }
+      return self.clients.openWindow(url);
+    })
+  );
+});
+
+// The push service rotated/expired the subscription: resubscribe with the
+// same options and tell open pages to re-register it with the server
+// (the worker itself holds no account token). Next sign-in also
+// re-registers quietly, so a missed message here is not fatal.
+self.addEventListener('pushsubscriptionchange', (event) => {
+  event.waitUntil((async () => {
+    try {
+      const options = event.oldSubscription && event.oldSubscription.options;
+      if (options && !event.newSubscription)
+        await self.registration.pushManager.subscribe(options);
+    } catch { /* permission revoked: the settings entry will offer re-enable */ }
+    try {
+      const list = await self.clients.matchAll({ type: 'window', includeUncontrolled: true });
+      list.forEach((client) => client.postMessage({
+        type: 'dawaya-web-push-subscription-changed',
+      }));
+    } catch { /* no open page: next sign-in re-registers */ }
+  })());
+});
+
 self.addEventListener('install', (event) => {
   // Verify before taking over: if the new shell did not precache (closed
   // quickly, redirect, network drop), install fails and the previous
@@ -301,7 +366,7 @@ self.addEventListener('activate', (event) => {
       // offline clients are left on their last-opened copy.
       try {
         const shellCache = await caches.open(SHELL_CACHE);
-        const guardUrl = './__dawaya-reloaded-for-v89';
+        const guardUrl = './__dawaya-reloaded-for-v90';
         if (verified && !(await shellCache.match(guardUrl))) {
           await shellCache.put(guardUrl, new Response('1'));
           const clients = await self.clients.matchAll({ type: 'window', includeUncontrolled: true });

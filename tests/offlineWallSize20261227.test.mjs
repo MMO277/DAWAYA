@@ -22,8 +22,8 @@ test('native: one-time HTTP-cache purge on 3.3.8 upgrade keeps login/DB/shell', 
   assert.doesNotMatch(workflow, /deleteAllData|clearFormData|removeAllCookies/);
 });
 
-test('SW v89: single compressed medicine copy, trims, verified install', () => {
-  assert.ok(sw.includes('static-v89') && sw.includes('shell-v89'));
+test('SW v90: single compressed medicine copy, trims, verified install', () => {
+  assert.ok(sw.includes('static-v90') && sw.includes('shell-v90'));
   assert.ok(!sw.includes('DATA_CACHE ='));
   assert.match(sw, /shell precache incomplete/);
   assert.match(sw, /trimCache\(STATIC_CACHE, 120\)/);
