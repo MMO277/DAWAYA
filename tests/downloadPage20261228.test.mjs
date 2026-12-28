@@ -14,7 +14,9 @@ test('download page route and cards', () => {
   assert.ok(app.includes('path="/download"'));
   assert.ok(page.includes('https://dawaya.online/apk'));
   assert.ok(page.includes('دوايا صيدليات'));
-  assert.ok(page.includes('قريبًا'));
+  assert.ok(page.includes('app-release.apk'));
+  assert.ok(page.includes("const PHARMACY_APK_VERSION = '0.3.0';"));
+  assert.ok(!page.includes('قريبًا'));
   assert.ok(!page.includes('app-debug'));
   assert.ok(page.includes('خطوات التثبيت'));
   assert.ok(page.includes("const APK_VERSION = '3.3.7';"));
@@ -47,5 +49,5 @@ test('forced update blocks only older installed apps when activated', () => {
 });
 
 test('SW bumped so app receives it', () => {
-  assert.ok(sw.includes('static-v87') && sw.includes('shell-v87'));
+  assert.ok(sw.includes('static-v88') && sw.includes('shell-v88'));
 });

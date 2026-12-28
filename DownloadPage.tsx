@@ -5,11 +5,12 @@ import { DOWNLOAD_PAGE_URL } from './forcedUpdate';
 /**
  * Official app download page: dawaya.online/download
  * One link to send anyone. The patient app downloads from our own domain;
- * the pharmacy app stays "coming soon" until its official signing key
- * exists and a release build is phone-tested — the debug build is never
- * offered here.
+ * the pharmacy app is the official signed release (0.3.0) beside it.
  */
 const APK_URL = 'https://dawaya.online/apk';
+const PHARMACY_APK_URL = 'https://github.com/MMO277/dawaya-pharmacy/releases/download/apk-latest/app-release.apk';
+const PHARMACY_APK_VERSION = '0.3.0';
+const PHARMACY_SIZE_MB = 2.7;
 /**
  * Official latest APK release on GitHub. Deliberately NOT read from
  * /app-version.json: that is the web build version, which can be ahead
@@ -84,22 +85,18 @@ export default function DownloadPage() {
         <h2 style={{ margin: '0 0 6px', fontSize: 22 }}>{ar ? 'دوايا صيدليات' : 'DAWAYA Pharmacies'}</h2>
         <p style={{ margin: 0, color: 'var(--text-muted, #6B4E36)', lineHeight: 1.8 }}>
           {ar
-            ? 'تطبيق الصيدليات المتعاقدة — قريبًا هنا بعد تجهيز النسخة الرسمية واختبارها.'
-            : 'The contracted-pharmacies app — coming soon here once the official build is ready and tested.'}
+            ? `تطبيق الصيدليات المتعاقدة — أندرويد — الإصدار ${PHARMACY_APK_VERSION} — حوالي ${PHARMACY_SIZE_MB} ميجا`
+            : `The contracted-pharmacies app — Android — version ${PHARMACY_APK_VERSION} — about ${PHARMACY_SIZE_MB} MB`}
         </p>
-        <button
-          type="button"
-          disabled
-          style={{ ...btn, background: 'transparent', color: 'var(--text-muted, #6B4E36)', border: '1.5px dashed color-mix(in srgb, var(--accent-color, #A63D21) 45%, transparent)', cursor: 'not-allowed', width: '100%' }}
-        >
-          {ar ? 'قريبًا' : 'Coming soon'}
-        </button>
+        <a style={btn} href={PHARMACY_APK_URL} download="DAWAYA-Pharmacies.apk">
+          {ar ? 'تحميل تطبيق الصيدليات الآن' : 'Download the pharmacies app now'}
+        </a>
       </section>
 
       <section aria-label={ar ? 'خطوات التثبيت' : 'Install steps'}>
         <h2 style={{ fontSize: 20, margin: '24px 0 10px' }}>{ar ? 'خطوات التثبيت' : 'Install steps'}</h2>
         <ol style={{ lineHeight: 2, paddingInlineStart: 22, margin: 0 }}>
-          <li>{ar ? 'اضغط «تحميل التطبيق الآن» واستنى الملف ينزل.' : 'Tap “Download the app now” and wait for the file.'}</li>
+          <li>{ar ? 'اضغط زر تحميل التطبيق اللي عايزه (دوايا أو دوايا صيدليات) واستنى الملف ينزل.' : 'Tap the download button for the app you want (DAWAYA or DAWAYA Pharmacies) and wait for the file.'}</li>
           <li>{ar ? 'افتح الملف اللي نزل واضغط «تثبيت».' : 'Open the downloaded file and tap “Install”.'}</li>
           <li>{ar ? 'لو الموبايل سألك عن التثبيت من المتصفح، اختار «السماح» مرة واحدة — ده طبيعي لأي تطبيق من بره المتجر.' : 'If the phone asks about installing from the browser, allow it once — normal for apps outside the store.'}</li>
           <li>{ar ? 'افتح دوايا وسجّل دخولك، وسيبه يفتح مرة أونلاين عشان البحث يشتغل أوفلاين بعد كده.' : 'Open DAWAYA, sign in, and let it open once online so search works offline later.'}</li>

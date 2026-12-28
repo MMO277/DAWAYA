@@ -6,10 +6,10 @@ import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 const read = (p) => readFileSync(new URL(`../${p}`, import.meta.url), 'utf8');
 
-test('SW v87 reloads open clients once, guarded, offline untouched', () => {
+test('SW v88 reloads open clients once, guarded, offline untouched', () => {
   const sw = read('public/sw.js');
-  assert.ok(sw.includes('static-v87') && sw.includes('shell-v87'));
-  assert.ok(sw.includes('__dawaya-reloaded-for-v87'));
+  assert.ok(sw.includes('static-v88') && sw.includes('shell-v88'));
+  assert.ok(sw.includes('__dawaya-reloaded-for-v88'));
   assert.ok(sw.includes("client.navigate(client.url)"));
   assert.ok(sw.includes("clientUrl.pathname === '/offline'"));
   assert.ok(sw.includes('await self.clients.claim()'));
@@ -32,5 +32,5 @@ test('blocked updater checks retry; resume rechecks; commerce closed', () => {
   assert.ok((updater.match(/scheduleRetry\(/g) || []).length >= 4);
   assert.ok(updater.includes('visibilitychange'));
   assert.ok(read('dawayaCommerceStore.ts').includes('acceptingOrders: false'));
-  assert.ok(read('functions/[[path]].js').includes('download-version-v87'));
+  assert.ok(read('functions/[[path]].js').includes('download-version-v88'));
 });

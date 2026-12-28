@@ -36,13 +36,13 @@ test('Function HTML policy: shell no edge copy, medicine 60s never-stale', () =>
   assert.ok(!/stale-while-revalidate=\d/.test(fn), 'no HTML SWR directive');
   // Edge Cache API entries orphaned by the version bump, and no-cache
   // requests bypass the stored copy synchronously.
-  assert.ok(fn.includes("EDGE_CACHE_VERSION = '2026-12-28-download-version-v87'"));
+  assert.ok(fn.includes("EDGE_CACHE_VERSION = '2026-12-28-download-version-v88'"));
   assert.ok(fn.includes('/\\b(?:no-cache|no-store)\\b/.test(requestCacheControl)'));
 });
 
-test('SW v87: navigation network-first online, last-opened offline', () => {
+test('SW v88: navigation network-first online, last-opened offline', () => {
   const sw = read('public/sw.js');
-  assert.ok(sw.includes('static-v87') && sw.includes('shell-v87'));
+  assert.ok(sw.includes('static-v88') && sw.includes('shell-v88'));
   assert.ok(!sw.includes('static-v77') && !sw.includes('shell-v77'));
   // Fresh fetch bypasses browser + edge caches.
   assert.ok(sw.includes("const FRESH_HTML_HEADERS = { 'cache-control': 'no-cache' };"));
