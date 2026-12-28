@@ -5,12 +5,12 @@ import { DOWNLOAD_PAGE_URL } from './forcedUpdate';
 /**
  * Official app download page: dawaya.online/download
  * One link to send anyone. The patient app downloads from our own domain;
- * the pharmacy app is the official signed release (0.3.0) beside it.
+ * the pharmacy app is the official signed release (0.3.1) beside it.
  */
 const APK_URL = 'https://dawaya.online/apk';
 const PHARMACY_APK_URL = 'https://github.com/MMO277/dawaya-pharmacy/releases/download/apk-latest/app-release.apk';
-const PHARMACY_APK_VERSION = '0.3.0';
-const PHARMACY_SIZE_MB = 2.7;
+const PHARMACY_APK_VERSION = '0.3.1';
+const PHARMACY_SIZE_MB = 3.6;
 /**
  * Official latest APK release on GitHub. Deliberately NOT read from
  * /app-version.json: that is the web build version, which can be ahead

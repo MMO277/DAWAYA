@@ -64,6 +64,6 @@ test('scrollbar space is reserved before and after CSS loads', () => {
 
 test('SW shell bumped so unhashed boot scripts refresh; data cache kept', () => {
   const sw = read('public/sw.js');
-  assert.ok(sw.includes("static-v88") && sw.includes("shell-v88"));
+  assert.ok(sw.includes("static-v89") && sw.includes("shell-v89"));
   assert.ok(!sw.includes('DATA_CACHE ='), 'no uncompressed data cache since v78');
 });
