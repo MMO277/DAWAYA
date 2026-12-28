@@ -78,6 +78,7 @@ const PrivacyPage = lazyWithRetry(() => import('./LegalPages').then((m) => ({ de
 const SourcesPage = lazyWithRetry(() => import('./LegalPages').then((m) => ({ default: m.SourcesPage })));
 const AboutPage = lazyWithRetry(() => import('./LegalPages').then((m) => ({ default: m.AboutPage })));
 const ContactPage = lazyWithRetry(() => import('./LegalPages').then((m) => ({ default: m.ContactPage })));
+const DownloadPage = lazyWithRetry(() => import('./DownloadPage'));
 
 /**
  * Offline-safe & OTA-safe lazy loader.
@@ -413,6 +414,7 @@ export default function App() {
                 <Route path="/account"element={<AccountPage />} />
                 <Route path="/about"element={<AboutPage />} />
                 <Route path="/contact"element={<ContactPage />} />
+                <Route path="/download"element={<DownloadPage />} />
                 <Route path="/report-error"element={<TrustReportPage />} />
                 <Route path="/terms"element={<TermsPage />} />
                 <Route path="/privacy"element={<PrivacyPage />} />

@@ -2360,6 +2360,7 @@ export default function Layout({ children }: { children: ReactNode }) {
                 support@dawaya.online
               </a>
               <Link to="/about" style={{ color: 'rgba(255,255,255,0.75)', textDecoration: 'none' }}>{tr(lang, 'عن دوايا', 'About', 'À propos', 'Acerca de')}</Link>
+              <Link to="/download" style={{ color: 'rgba(255,255,255,0.75)', textDecoration: 'none' }}>{tr(lang, 'تحميل التطبيق', 'Download app', "Télécharger l'app", 'Descargar app')}</Link>
               <Link to="/contact" style={{ color: 'rgba(255,255,255,0.75)', textDecoration: 'none' }}>{tr(lang, 'تواصل معنا', 'Contact', 'Contact', 'Contacto')}</Link>
               <Link to="/terms"style={{ color: 'rgba(255,255,255,0.75)', textDecoration: 'none'}}>
                 {tr(lang, 'شروط الاستخدام', 'Terms of Use', 'Conditions', 'Términos')}
