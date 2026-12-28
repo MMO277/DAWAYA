@@ -5,8 +5,13 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { BUILD_MARKER } from './buildMarker';
 
-// Set to true whenever you want the next deployed update to be MANDATORY (إجباري) for all users
+// Forced update (تحديث إجباري): OFF by default. For a big APK release set
+// IS_MANDATORY_UPDATE = true AND MIN_SUPPORTED_APP_VERSION to the oldest
+// app version still allowed (e.g. '3.4.0'); older installed apps then get
+// a blocking screen leading to dawaya.online/download. Set back to
+// false / null to switch it off again.
 const IS_MANDATORY_UPDATE = false;
+const MIN_SUPPORTED_APP_VERSION: string | null = null;
 const APP_VERSION = '3.3.8';
 
 /**
@@ -150,7 +155,9 @@ function offlineAndInAppUpdatePlugin(): Plugin {
  marker: BUILD_MARKER,
  version: APP_VERSION,
  mandatory: IS_MANDATORY_UPDATE,
- requiresNewApk: false,
+ minSupportedVersion: MIN_SUPPORTED_APP_VERSION,
+ downloadUrl: 'https://dawaya.online/download',
+ requiresNewApk: IS_MANDATORY_UPDATE && Boolean(MIN_SUPPORTED_APP_VERSION),
  titleAr: IS_MANDATORY_UPDATE
  ? `تحديث هام وإجباري لمنصة دوايا | DAWAYA (v${APP_VERSION})`
  : `تحديث شامل جديد متاح لمنصة دوايا | DAWAYA (v${APP_VERSION})`,

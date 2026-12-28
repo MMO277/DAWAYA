@@ -3,6 +3,7 @@ import { useLang } from './i18n';
 import { isNativePlatform } from './nativePlatform';
 import { BUILD_MARKER, REQUIRED_NATIVE_LEVEL } from './buildMarker';
 import { coalesceRequest } from './requestCoalescing';
+import { DOWNLOAD_PAGE_URL, installedAppVersion, isForcedUpdate } from './forcedUpdate';
 
 /**
  * In-app update banner for the installed Android app.
@@ -22,6 +23,7 @@ export default function UpdateBanner() {
  const { lang } = useLang();
  const ar = lang === 'ar';
  const [latest, setLatest] = useState<{ marker: string } | null>(null);
+ const [forced, setForced] = useState(false);
  const [phase, setPhase] = useState('');
 
  useEffect(() => {
@@ -55,9 +57,15 @@ export default function UpdateBanner() {
  // concurrent checks share the one app-version GET.
  const data = await coalesceRequest('config:app-version', 'app-version.json', async () => {
  const res = await fetch(MANIFEST_URL);
- return res.ok ? ((await res.json()) as { marker?: string }) : null;
+ return res.ok ? ((await res.json()) as { marker?: string; mandatory?: boolean; minSupportedVersion?: string | null }) : null;
  });
  if (!data) return;
+ // Forced update: only when the owner activated a minimum version in the
+ // manifest and this installed app is older. Off by default.
+ if (isForcedUpdate(data as any, installedAppVersion(navigator.userAgent || ''))) {
+ if (!cancelled) setForced(true);
+ return;
+ }
  const marker = typeof data?.marker === 'string'? data.marker : '';
  if (!marker || marker === BUILD_MARKER) return;
  try {
@@ -91,6 +99,30 @@ export default function UpdateBanner() {
  };
  }, []);
 
+ if (forced) {
+ const openDownload = () => {
+ const bridge = (window as any)?.AndroidAlarmBridge;
+ if (bridge && typeof bridge.installUpdate === 'function') {
+ try { bridge.installUpdate(APK_URL); return; } catch { /* fall through */ }
+ }
+ window.location.href = DOWNLOAD_PAGE_URL;
+ };
+ return (
+ <div role="alertdialog" aria-modal="true" aria-label={ar ? 'تحديث مهم مطلوب' : 'Important update required'}
+ style={{ position: 'fixed', inset: 0, zIndex: 10000, background: 'var(--bg, #FBF3E9)', color: 'var(--text, #2C1B11)', display: 'flex', alignItems: 'center', justifyContent: 'center', padding: 20 }}>
+ <div style={{ maxWidth: 420, textAlign: 'center' }}>
+ <h2 style={{ fontSize: 24, margin: '0 0 10px' }}>{ar ? 'في تحديث مهم' : 'An important update is ready'}</h2>
+ <p style={{ lineHeight: 1.9, color: 'var(--text-muted, #6B4E36)' }}>
+ {ar ? 'نسختك الحالية قديمة ولازم تحدّث التطبيق عشان تكمل. اضغط الزر وهيوديك صفحة التحميل الرسمية.' : 'Your version is too old and the app must be updated to continue. Tap the button to open the official download page.'}
+ </p>
+ <button type="button" onClick={openDownload}
+ style={{ display: 'block', width: '100%', marginTop: 16, background: '#A63D21', color: '#fff', border: 'none', borderRadius: 14, padding: '15px 18px', fontWeight: 900, fontSize: 18, cursor: 'pointer' }}>
+ {phase === 'downloading' ? (ar ? 'بيتحمّل...' : 'Downloading...') : phase === 'installing' ? (ar ? 'جاري التثبيت' : 'Installing') : (ar ? 'حدّث التطبيق الآن' : 'Update the app now')}
+ </button>
+ </div>
+ </div>
+ );
+ }
  if (!latest) return null;
 
  const dismiss = () => {
