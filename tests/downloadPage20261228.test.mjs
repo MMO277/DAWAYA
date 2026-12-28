@@ -17,6 +17,8 @@ test('download page route and cards', () => {
   assert.ok(page.includes('قريبًا'));
   assert.ok(!page.includes('app-debug'));
   assert.ok(page.includes('خطوات التثبيت'));
+  assert.ok(page.includes("const APK_VERSION = '3.3.7';"));
+  assert.ok(!page.includes("fetch('/app-version.json'"));
   assert.ok(routes.includes("'/download',"));
   assert.ok(routes.includes("title: 'تحميل تطبيق دوايا"));
 });
@@ -45,5 +47,5 @@ test('forced update blocks only older installed apps when activated', () => {
 });
 
 test('SW bumped so app receives it', () => {
-  assert.ok(sw.includes('static-v86') && sw.includes('shell-v86'));
+  assert.ok(sw.includes('static-v87') && sw.includes('shell-v87'));
 });
