@@ -475,7 +475,7 @@ async function handleRequest(context) {
 const EDGE_CACHED_AT = 'x-dawaya-cached-at';
 // Bump on any deploy that changes SSR HTML/schema for edge-cached routes:
 // entries stored under the old version are never matched again.
-const EDGE_CACHE_VERSION = '2026-12-28-assistant-all-links-v84';
+const EDGE_CACHE_VERSION = '2026-12-28-light-default-v85';
 const TRACKING_PARAMS = ['fbclid', 'gclid', 'msclkid'];
 
 function isEdgeCacheablePath(path) {

@@ -31,14 +31,14 @@
 
     <meta name="theme-color" content="#FBF3E9" />
     <script>
-      // Paint in the chosen theme before first paint. New users follow
-      // the device (system), like the big apps; saved choices win.
+      // Paint in the chosen theme before first paint. New users start
+      // light until they change it themselves; saved choices win.
       try {
         var dwPref = localStorage.getItem('theme_preference');
         if (dwPref !== 'light' && dwPref !== 'dark' && dwPref !== 'system') {
           dwPref = localStorage.getItem('theme_user_set')
             ? (localStorage.getItem('theme') === 'dark' ? 'dark' : 'light')
-            : 'system';
+            : 'light';
         }
         var dwDark = dwPref === 'dark' || (dwPref === 'system' && window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches);
         document.documentElement.setAttribute('data-theme', dwDark ? 'dark' : 'light');

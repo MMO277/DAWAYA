@@ -9,8 +9,10 @@ test('appearance offers light dark system in settings', () => {
   for (const label of ['فاتح','داكن','حسب الجهاز']) assert.ok(account.includes(label), label);
   assert.match(account, /aria-pressed=\{preference === option\.value\}/);
 });
-test('system is default for new users and follows device live', () => {
-  assert.match(theme, /return 'system'/);
+test('light is default for new users; system only when explicitly chosen', () => {
+  assert.match(theme, /return 'light'/);
+  assert.doesNotMatch(theme, /return 'system'/);
+  assert.match(index, /: 'light';/);
   assert.match(theme, /prefers-color-scheme: dark/);
   assert.match(theme, /addEventListener\?\.\('change', onMedia\)/);
   assert.match(index, /dwPref === 'system'/);
@@ -21,6 +23,6 @@ test('saved explicit choice is preserved', () => {
   assert.match(theme, /localStorage\.getItem\('theme'\) === 'dark' \? 'dark' : 'light'/);
 });
 test('service worker bumped so app receives update', () => {
-  assert.match(sw, /static-v84/);
-  assert.match(sw, /shell-v84/);
+  assert.match(sw, /static-v85/);
+  assert.match(sw, /shell-v85/);
 });
