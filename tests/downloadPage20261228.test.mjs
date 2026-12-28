@@ -7,6 +7,7 @@ const app = readFileSync(new URL('../App.tsx', import.meta.url), 'utf8');
 const page = readFileSync(new URL('../DownloadPage.tsx', import.meta.url), 'utf8');
 const banner = readFileSync(new URL('../UpdateBanner.tsx', import.meta.url), 'utf8');
 const vite = readFileSync(new URL('../vite.config.ts', import.meta.url), 'utf8');
+const routes = readFileSync(new URL('../functions/_seo/routes.js', import.meta.url), 'utf8');
 const sw = readFileSync(new URL('../public/sw.js', import.meta.url), 'utf8');
 
 test('download page route and cards', () => {
@@ -16,6 +17,8 @@ test('download page route and cards', () => {
   assert.ok(page.includes('قريبًا'));
   assert.ok(!page.includes('app-debug'));
   assert.ok(page.includes('خطوات التثبيت'));
+  assert.ok(routes.includes("'/download',"));
+  assert.ok(routes.includes("title: 'تحميل تطبيق دوايا"));
 });
 
 test('forced update off by default in manifest config', () => {
