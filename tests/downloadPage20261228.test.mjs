@@ -19,6 +19,11 @@ test('download page route and cards', () => {
   assert.ok(!page.includes('قريبًا'));
   assert.ok(!page.includes('app-debug'));
   assert.ok(page.includes('خطوات التثبيت'));
+  // iPhone/iPad: home-screen install for both apps + enable guidance.
+  assert.ok(page.includes('عندك آيفون أو آيباد؟'));
+  assert.ok(page.includes('dawaya-pharmacy.pages.dev'));
+  assert.ok(page.includes('إضافة إلى الشاشة الرئيسية'));
+  assert.ok(page.includes('16.4'));
   assert.ok(page.includes("const APK_VERSION = '3.3.7';"));
   assert.ok(!page.includes("fetch('/app-version.json'"));
   assert.ok(routes.includes("'/download',"));
@@ -49,5 +54,5 @@ test('forced update blocks only older installed apps when activated', () => {
 });
 
 test('SW bumped so app receives it', () => {
-  assert.ok(sw.includes('static-v89') && sw.includes('shell-v89'));
+  assert.ok(sw.includes('static-v90') && sw.includes('shell-v90'));
 });

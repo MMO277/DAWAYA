@@ -6,9 +6,14 @@ import {
   getCommerceAlerts,
   markCommerceAlertsRead,
   notificationPermission,
-  requestNotificationPermission,
   subscribeCommerceAlerts,
 } from './dawayaNotifications';
+import { useAuth } from './authContext';
+import {
+  WebPushState,
+  enableWebPushNotifications,
+  getWebPushState,
+} from './pushRegistration';
 
 /**
  * The customer's alert bell. Lives in the app shell so an order update raises a visible
@@ -16,9 +21,20 @@ import {
  * customer asks for it (the order screen asks at the moment it becomes useful).
  */
 export default function DawayaCommerceAlerts() {
+  const { user } = useAuth();
   const [alerts, setAlerts] = useState<CommerceAlert[]>(() => getCommerceAlerts());
   const [open, setOpen] = useState(false);
   const [permission, setPermission] = useState(notificationPermission());
+  const [pushState, setPushState] = useState<WebPushState>('default');
+  const [pushBusy, setPushBusy] = useState(false);
+
+  useEffect(() => {
+    let cancelled = false;
+    void getWebPushState(user).then((next) => {
+      if (!cancelled) setPushState(next);
+    });
+    return () => { cancelled = true; };
+  }, [user?.uid]);
 
   useEffect(() => {
     const sync = () => {
@@ -37,8 +53,17 @@ export default function DawayaCommerceAlerts() {
   if (alerts.length === 0) return null;
 
   const enableNotifications = async () => {
-    const next = await requestNotificationPermission();
-    setPermission(next);
+    if (pushBusy) return;
+    setPushBusy(true);
+    try {
+      const result = await enableWebPushNotifications(user);
+      setPermission(notificationPermission());
+      if (result === 'enabled') setPushState('enabled');
+      else if (result === 'denied') setPushState('denied');
+      else if (result === 'needs-install') setPushState('needs-install');
+    } finally {
+      setPushBusy(false);
+    }
   };
 
   return (
@@ -78,18 +103,24 @@ export default function DawayaCommerceAlerts() {
               </div>
             ))}
           </div>
-          {permission === 'default'&& (
+          {(pushState === 'default' || permission === 'default') && pushState !== 'enabled' && (
             <button
               type="button"
+              disabled={pushBusy}
               onClick={() => void enableNotifications()}
               style={{ background: '#84301A', color: '#FFFFFF', border: 'none', borderRadius: '10px', padding: '8px', fontSize: '0.76rem', fontWeight: 900, cursor: 'pointer'}}
             >
-              فعّل تنبيهات المتصفح كمان
+              {pushBusy ? 'استنى لحظة...' : 'فعّل تنبيهات الموبايل كمان'}
             </button>
           )}
-          {permission === 'denied'&& (
+          {pushState === 'needs-install' && (
+            <div style={{ fontSize: '0.7rem', color: '#F3C6A5', fontWeight: 700, lineHeight: 1.7 }}>
+              على الآيفون: ضيف دوايا للشاشة الرئيسية من زر المشاركة في سفاري، وافتحه من الأيقونة، وبعدين فعّل التنبيهات من حسابي ← الإعدادات.
+            </div>
+          )}
+          {(permission === 'denied' || pushState === 'denied') && (
             <div style={{ fontSize: '0.7rem', color: '#A98A6D', fontWeight: 700 }}>
-              المتصفح رافض التنبيهات — هتشوف التنبيهات جوه الموقع بس.
+              الجهاز رافض التنبيهات — هتشوف التنبيهات جوه الموقع بس.
             </div>
           )}
         </div>

@@ -6,6 +6,8 @@ import { DOWNLOAD_PAGE_URL } from './forcedUpdate';
  * Official app download page: dawaya.online/download
  * One link to send anyone. The patient app downloads from our own domain;
  * the pharmacy app is the official signed release (0.3.1) beside it.
+ * iPhone/iPad have no APK: both apps install from Safari to the Home
+ * Screen (iOS 16.4+ for Web Push notifications), explained below.
  */
 const APK_URL = 'https://dawaya.online/apk';
 const PHARMACY_APK_URL = 'https://github.com/MMO277/dawaya-pharmacy/releases/download/apk-latest/app-release.apk';
@@ -91,6 +93,29 @@ export default function DownloadPage() {
         <a style={btn} href={PHARMACY_APK_URL} download="DAWAYA-Pharmacies.apk">
           {ar ? 'تحميل تطبيق الصيدليات الآن' : 'Download the pharmacies app now'}
         </a>
+      </section>
+
+      <section style={card} aria-label={ar ? 'دوايا على الآيفون والآيباد' : 'DAWAYA on iPhone and iPad'}>
+        <h2 style={{ margin: '0 0 6px', fontSize: 22 }}>
+          {ar ? 'عندك آيفون أو آيباد؟' : 'Using an iPhone or iPad?'}
+        </h2>
+        <p style={{ margin: 0, color: 'var(--text-muted, #6B4E36)', lineHeight: 1.8 }}>
+          {ar
+            ? 'مفيش ملف تحميل للآيفون — التطبيقين بيتركّبوا من سفاري على الشاشة الرئيسية، وبيشتغلوا زي أي تطبيق، والتنبيهات بتوصلك حتى والموبايل مقفول (محتاج iOS 16.4 أو أحدث).'
+            : 'There is no file to download for iPhone — both apps install from Safari to the Home Screen, work like any app, and notifications arrive even when the phone is locked (iOS 16.4 or newer).'}
+        </p>
+        <ol style={{ lineHeight: 2, paddingInlineStart: 22, margin: '10px 0 0' }}>
+          <li>{ar ? 'افتح في سفاري: dawaya.online لتطبيق دوايا، أو dawaya-pharmacy.pages.dev لتطبيق دوايا صيدليات.' : 'Open in Safari: dawaya.online for the DAWAYA app, or dawaya-pharmacy.pages.dev for DAWAYA Pharmacies.'}</li>
+          <li>{ar ? 'اضغط زر المشاركة (المربع اللي طالع منه سهم لفوق).' : 'Tap the Share button (the square with an arrow pointing up).'}</li>
+          <li>{ar ? 'اختار «إضافة إلى الشاشة الرئيسية» وبعدين «إضافة».' : 'Choose “Add to Home Screen”, then “Add”.'}</li>
+          <li>{ar ? 'افتح التطبيق من الأيقونة الجديدة على الشاشة الرئيسية وسجّل دخولك — التنبيهات مش بتشتغل من تبويب سفاري.' : 'Open the app from its new Home Screen icon and sign in — notifications do not work from a Safari tab.'}</li>
+          <li>{ar ? 'فعّل التنبيهات من جوه التطبيق: في دوايا من «حسابي» ← الإعدادات السريعة ← «فعّل التنبيهات»، وفي دوايا صيدليات من إعدادات التنبيهات، ووافق على إذن الإشعارات.' : 'Enable notifications inside the app: in DAWAYA from Account → Quick Settings → “Enable notifications”, and in DAWAYA Pharmacies from its notification settings, then allow permission.'}</li>
+        </ol>
+        <p style={{ color: 'var(--text-muted, #6B4E36)', lineHeight: 1.8, margin: '10px 0 0' }}>
+          {ar
+            ? 'لو حدّثت iOS أو مسحت الأيقونة ورجّعتها، افتح التطبيق من الشاشة الرئيسية وفعّل التنبيهات مرة تانية.'
+            : 'If you update iOS or remove and re-add the icon, open the app from the Home Screen and enable notifications again.'}
+        </p>
       </section>
 
       <section aria-label={ar ? 'خطوات التثبيت' : 'Install steps'}>

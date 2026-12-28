@@ -29,6 +29,7 @@ import {
  useDawayaCommerce,
 } from './dawayaCommerceStore';
 import { UnslopIcon } from './UnslopIcons';
+import PushNotificationsSettings from './PushNotificationsSettings';
 import {
  AccountRoleSummary,
  SHORT_ID_ROLES_ENABLED,
@@ -754,6 +755,10 @@ export default function AccountPage() {
  ))}
  </div>
  </div>
+
+ {/* Always available, even before any order/alert exists: this is
+ where iPhone patients enable home-screen Web Push. */}
+ <PushNotificationsSettings user={user} isAr={isAr} onSignIn={() => openAuthModal()} />
 
  {user && (
  <button

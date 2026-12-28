@@ -1,16 +1,22 @@
 /**
- * Push notifications (FCM HTTP v1) — server core, Cloudflare Pages Functions.
+ * Push notifications (FCM HTTP v1 + standard Web Push) — server core,
+ * Cloudflare Pages Functions.
  *
  * Why this exists: order/chat alerts used to be raised only by an open
  * screen (dawayaNotifications.ts), so a locked phone heard nothing. This
  * core sends real push through Firebase Cloud Messaging, which is free on
  * the Spark plan (no billing, no Cloud Functions): the same service
  * account the order endpoints already use mints an OAuth token with the
- * firebase.messaging scope and posts to fcm.googleapis.com.
+ * firebase.messaging scope and posts to fcm.googleapis.com. iPhone/iPad
+ * home-screen web apps cannot use FCM, so they register a standard Web
+ * Push subscription instead (see _webPushCore.js: RFC 8291 encryption +
+ * RFC 8292 VAPID, endpoint allowlist) and receive the same events.
  *
  * Privacy/security invariants:
- * - Device tokens live in `pushDevices/{uid}` and dedupe stamps in
- *   `pushSent/{hash}`. Neither collection has a Firestore-rules match, so
+ * - Device tokens/subscriptions live in `pushDevices/{uid}`, dedupe stamps
+ *   in `pushSent/{hash}`, and medicine-time index entries (due epoch only,
+ *   never a medicine name) in `pushReminderIndex/{hash}`. None of these
+ *   collections has a Firestore-rules match, so
  *   clients can neither read nor write them; only these endpoints (service
  *   account) touch them. No rules change is needed to ship this.
  * - Callers never choose recipient, title or body. The notify endpoint
@@ -36,6 +42,10 @@ import {
   verifyIdToken, checkNotRevoked, enforceRateLimit, isAllowedOrigin,
 } from './_orderFlowCore.js';
 import { retentionSecretOk } from './_retentionCore.js';
+import {
+  validateWebPushSubscription, isValidP256PublicKey, sendWebPush,
+  webPushConfigured,
+} from './_webPushCore.js';
 
 export const PUSH_TOKEN_CAP = 10;
 export const PUSH_TOKEN_MAX_AGE_MS = 180 * 24 * 60 * 60 * 1000;
@@ -112,13 +122,54 @@ export const CHAT_PUSH_COPY = {
   rxQuoted: { title: 'الصيدلية سعّرت الروشتة', body: 'افتح الروشتة عشان تشوف السعر وتوافق.' },
 };
 
+/** Medicine-time copy: generic — no medicine name/dose on the lock screen. */
+export const MEDICINE_PUSH_COPY = {
+  title: 'ميعاد جرعة الدواء',
+  body: 'افتح دوايا عشان تشوف جرعتك وتأكدها.',
+};
+
 const isMap = (v) => Boolean(v) && typeof v === 'object' && !Array.isArray(v);
 const cleanId = (v) => (typeof v === 'string' && /^[A-Za-z0-9._-]{1,128}$/.test(v.trim()) ? v.trim() : '');
 
 export function validateRegisterBody(body) {
   if (!isMap(body)) return null;
   const keys = Object.keys(body);
-  if (keys.some((k) => !['token', 'platform', 'app', 'pharmacyId'].includes(k))) return null;
+  const deviceId = body.deviceId === undefined ? '' : cleanId(body.deviceId || '');
+  if (body.deviceId !== undefined && !deviceId) return null;
+
+  // Standard Web Push subscription (iPhone/iPad home-screen app, and any
+  // browser PushManager), for either app: this server is the sender for
+  // both, and a pharmacy subscription is membership-verified in the
+  // handler exactly like a pharmacy FCM token. The subscription itself
+  // is validated against the push-host allowlist + key shapes in
+  // _webPushCore.js; the handler also checks the point is on-curve.
+  if (body.subscription !== undefined) {
+    if (keys.some((k) => !['subscription', 'platform', 'app', 'pharmacyId', 'deviceId'].includes(k)))
+      return null;
+    const app = body.app === undefined ? 'patient'
+      : body.app === 'patient' || body.app === 'pharmacy' ? body.app : '';
+    if (!app) return null;
+    const pharmacyId = cleanId(body.pharmacyId || '');
+    if (app === 'pharmacy' && !pharmacyId) return null;
+    if (app === 'patient' && body.pharmacyId !== undefined) return null;
+    const platform = body.platform === 'ios' ? 'ios'
+      : body.platform === 'web' ? 'web' : '';
+    if (!platform) return null;
+    if (!isMap(body.subscription)
+        || Object.keys(body.subscription).some((k) => !['endpoint', 'keys', 'expirationTime'].includes(k))
+        || !isMap(body.subscription.keys)
+        || Object.keys(body.subscription.keys).some((k) => !['p256dh', 'auth'].includes(k)))
+      return null;
+    const subscription = validateWebPushSubscription(body.subscription);
+    if (!subscription) return null;
+    return {
+      kind: 'webpush', subscription, platform, app,
+      pharmacyId: app === 'pharmacy' ? pharmacyId : '', deviceId,
+    };
+  }
+
+  if (keys.some((k) => !['token', 'platform', 'app', 'pharmacyId', 'deviceId'].includes(k)))
+    return null;
   const token = typeof body.token === 'string' ? body.token.trim() : '';
   // FCM registration tokens are long opaque strings; bound them hard.
   if (token.length < 20 || token.length > 4096 || /[\s"'<>]/.test(token)) return null;
@@ -134,7 +185,7 @@ export function validateRegisterBody(body) {
   const pharmacyId = cleanId(body.pharmacyId || '');
   if (app === 'pharmacy' && !pharmacyId) return null;
   if (app === 'patient' && body.pharmacyId !== undefined) return null;
-  return { token, platform, app, pharmacyId: app === 'pharmacy' ? pharmacyId : '' };
+  return { kind: 'fcm', token, platform, app, pharmacyId: app === 'pharmacy' ? pharmacyId : '', deviceId };
 }
 
 /** Does a stored token entry belong to this app (+ pharmacy) audience? */
@@ -173,6 +224,95 @@ export const newRxDedupeKey = (threadId) => `new-rx:${threadId}`;
 // while a duplicate hook for the same submission still dedupes.
 export const paymentProofDedupeKey = (orderId, event, at) =>
   `payment-proof:${orderId}:${event}:${at || 0}`;
+
+// One generic medicine-time push per due minute, however many doses share
+// it. The key carries no medicine name or schedule id.
+export const medicineReminderDedupeKey = (dueAt) => `dose:${Number(dueAt) || 0}`;
+
+export const REMINDER_HORIZON_MS = 14 * 24 * 60 * 60 * 1000;
+export const REMINDER_CAP = 100;
+
+export function isValidTimeZone(timeZone) {
+  if (typeof timeZone !== 'string' || !timeZone || timeZone.length > 64) return false;
+  try {
+    new Intl.DateTimeFormat('en-US', { timeZone });
+    return true;
+  } catch {
+    return false;
+  }
+}
+
+export function validateReminderSyncBody(body) {
+  if (!isMap(body)) return null;
+  if (Object.keys(body).some((k) => k !== 'timeZone')) return null;
+  return isValidTimeZone(body.timeZone) ? { timeZone: body.timeZone } : null;
+}
+
+/**
+ * Dose scheduledTime values are local wall-clock strings
+ * ("YYYY-MM-DDTHH:mm:ss", no offset — see trackerData.ts). Convert one to
+ * an epoch in the device's IANA timezone. Two refinement passes settle
+ * DST transitions; a nonexistent wall time lands on the nearest real one.
+ */
+export function zonedLocalTimeToEpoch(localIso, timeZone) {
+  const m = /^(\d{4})-(\d{2})-(\d{2})T(\d{2}):(\d{2})(?::(\d{2}))?$/
+    .exec(String(localIso || ''));
+  if (!m || !isValidTimeZone(timeZone)) return null;
+  const [, y, mo, d, h, mi, sec] = m;
+  const desiredUtc = Date.UTC(+y, +mo - 1, +d, +h, +mi, +(sec || 0));
+  // Reject overflow dates (e.g. Feb 31) that Date.UTC would roll over.
+  const check = new Date(desiredUtc);
+  if (check.getUTCFullYear() !== +y || check.getUTCMonth() !== +mo - 1
+      || check.getUTCDate() !== +d || +h > 23 || +mi > 59 || +(sec || 0) > 59)
+    return null;
+  const formatter = new Intl.DateTimeFormat('en-US', {
+    timeZone, hourCycle: 'h23',
+    year: 'numeric', month: '2-digit', day: '2-digit',
+    hour: '2-digit', minute: '2-digit', second: '2-digit',
+  });
+  let epoch = desiredUtc;
+  for (let i = 0; i < 2; i++) {
+    const parts = Object.fromEntries(
+      formatter.formatToParts(new Date(epoch)).map((part) => [part.type, part.value]),
+    );
+    const zonedUtc = Date.UTC(
+      +parts.year, +parts.month - 1, +parts.day,
+      +parts.hour % 24, +parts.minute, +parts.second,
+    );
+    const next = epoch + (desiredUtc - zonedUtc);
+    if (next === epoch) break;
+    epoch = next;
+  }
+  return epoch;
+}
+
+/**
+ * Pure planner: upcoming dose epochs from users/{uid}.schedules.
+ * Only active schedules and upcoming doses; medicine names, dose text and
+ * schedule ids are dropped here and never reach the index or the push.
+ * Several medicines at the same minute collapse to one generic reminder.
+ */
+export function planMedicineReminderTimes(schedules, timeZone, now = Date.now()) {
+  if (!Array.isArray(schedules) || !isValidTimeZone(timeZone)) return [];
+  const earliest = now - SWEEP_WINDOW_MS;
+  const latest = now + REMINDER_HORIZON_MS;
+  const times = new Set();
+  for (const schedule of schedules.slice(0, 100)) {
+    if (!isMap(schedule)) continue;
+    const status = String(schedule.trackingStatus || 'active');
+    if (status !== 'active') continue;
+    const doses = Array.isArray(schedule.doses) ? schedule.doses : [];
+    for (const dose of doses.slice(0, 500)) {
+      if (!isMap(dose)) continue;
+      const doseStatus = String(dose.status || 'upcoming');
+      if (doseStatus !== 'upcoming') continue;
+      const epoch = zonedLocalTimeToEpoch(dose.scheduledTime, timeZone);
+      if (epoch === null || epoch < earliest || epoch > latest) continue;
+      times.add(epoch);
+    }
+  }
+  return [...times].sort((a, b) => a - b).slice(0, REMINDER_CAP);
+}
 
 export function buildFcmMessage({ token, title, body, path = '/orders', tag = '', kind = '', orderId = '', app = 'patient' }) {
   const pharmacy = app === 'pharmacy';
@@ -419,9 +559,53 @@ async function claimDedupe(fs, projectId, uid, dedupeKey, now) {
   return resp.ok;
 }
 
+/** Stored entry kind: legacy entries are FCM tokens. */
+export const entryKind = (entry) => (entry?.kind === 'webpush' ? 'webpush' : 'fcm');
+
 /**
- * Send one notification to every live device of a user. Best-effort:
- * returns counts, never throws for per-token failures, prunes dead tokens.
+ * Pick the entries one notification actually goes to. A browser that has
+ * both an FCM-web token and a standard subscription (same deviceId) hears
+ * it once, through standard Web Push; Android FCM devices always hear it.
+ * `notification.channels` can restrict delivery (medicine-time reminders
+ * are web-push-only so the Android native alarm is never doubled).
+ */
+export function selectEntriesForSend(entries, notification = {}) {
+  const channels = Array.isArray(notification.channels) && notification.channels.length
+    ? new Set(notification.channels) : null;
+  const webPushDeviceIds = new Set(entries
+    .filter(([, v]) => entryKind(v) === 'webpush' && v.deviceId)
+    .map(([, v]) => String(v.deviceId)));
+  return entries.filter(([, v]) => {
+    const kind = entryKind(v);
+    if (channels && !channels.has(kind)) return false;
+    if (kind === 'fcm' && v.platform === 'web' && v.deviceId
+        && webPushDeviceIds.has(String(v.deviceId))) return false;
+    return true;
+  });
+}
+
+const safePushPath = (path) => (
+  typeof path === 'string' && /^\/[A-Za-z0-9/_-]*$/.test(path) ? path : '/orders'
+);
+
+/** Standard Web Push payload: server-derived copy only, safe path only. */
+export function buildWebPushPayload(notification = {}) {
+  return JSON.stringify({
+    title: String(notification.title || 'دوايا').slice(0, 120),
+    body: String(notification.body || '').slice(0, 300),
+    path: safePushPath(notification.path),
+    tag: String(notification.tag || 'dawaya-push').slice(0, 64),
+    kind: String(notification.kind || '').slice(0, 32),
+    orderId: String(notification.orderId || '').slice(0, 128),
+    app: notification.app === 'pharmacy' ? 'pharmacy' : 'patient',
+  });
+}
+
+/**
+ * Send one notification to every live device of a user (FCM Android/web
+ * and standard Web Push subscriptions side by side). Best-effort: returns
+ * counts, never throws for per-device failures, prunes dead devices
+ * (FCM UNREGISTERED / Web Push 404-410).
  */
 export async function sendPushToUser({ env, uid, notification, dedupeKey, fetchFn = fetch, now = Date.now() }) {
   const projectId = String(env?.FIREBASE_PROJECT_ID || '').trim();
@@ -438,31 +622,65 @@ export async function sendPushToUser({ env, uid, notification, dedupeKey, fetchF
   const audienceApp = notification?.app === 'pharmacy' ? 'pharmacy' : 'patient';
   const audiencePharmacyId = audienceApp === 'pharmacy'
     ? String(notification?.pharmacyId || '') : '';
-  const entries = Object.entries(tokensMap)
-    .filter(([, v]) => isMap(v) && typeof v.token === 'string'
+  const live = Object.entries(tokensMap)
+    .filter(([, v]) => isMap(v)
       && now - Number(v.updatedAt || 0) <= PUSH_TOKEN_MAX_AGE_MS
-      && tokenMatchesAudience(v, audienceApp, audiencePharmacyId));
+      && tokenMatchesAudience(v, audienceApp, audiencePharmacyId)
+      && (entryKind(v) === 'webpush'
+        ? Boolean(validateWebPushSubscription(v.subscription))
+        : typeof v.token === 'string' && v.token.length >= 20));
+  let entries = selectEntriesForSend(live, notification);
+  // Never burn the dedupe stamp on a channel that cannot send at all
+  // (e.g. VAPID not configured yet): a later configured sweep can retry.
+  if (!webPushConfigured(env))
+    entries = entries.filter(([, v]) => entryKind(v) !== 'webpush');
   if (entries.length === 0) return { sent: 0, skipped: 'no-devices' };
   if (dedupeKey && !(await claimDedupe(fs, projectId, uid, dedupeKey, now)))
     return { sent: 0, skipped: 'duplicate' };
 
-  const fcmToken = await fcmAccessToken(sa, fetchFn);
   let sent = 0;
   const deadHashes = [];
-  for (const [hash, v] of entries) {
-    try {
-      const resp = await fetchFn(
-        `https://fcm.googleapis.com/v1/projects/${projectId}/messages:send`,
-        {
-          method: 'POST',
-          headers: { Authorization: `Bearer ${fcmToken}`, 'Content-Type': 'application/json' },
-          body: JSON.stringify(buildFcmMessage({ token: v.token, ...notification })),
-        },
-      );
-      if (resp.ok) { sent += 1; continue; }
-      const payload = await resp.json().catch(() => null);
-      if (isDeadTokenError(resp.status, payload)) deadHashes.push(hash);
-    } catch { /* one device failing never blocks the rest */ }
+  const fcmEntries = entries.filter(([, v]) => entryKind(v) === 'fcm');
+  if (fcmEntries.length > 0) {
+    const fcmToken = await fcmAccessToken(sa, fetchFn).catch(() => '');
+    if (fcmToken) {
+      for (const [hash, v] of fcmEntries) {
+        try {
+          const resp = await fetchFn(
+            `https://fcm.googleapis.com/v1/projects/${projectId}/messages:send`,
+            {
+              method: 'POST',
+              headers: { Authorization: `Bearer ${fcmToken}`, 'Content-Type': 'application/json' },
+              body: JSON.stringify(buildFcmMessage({ token: v.token, ...notification })),
+            },
+          );
+          if (resp.ok) { sent += 1; continue; }
+          const payload = await resp.json().catch(() => null);
+          if (isDeadTokenError(resp.status, payload)) deadHashes.push(hash);
+        } catch { /* one device failing never blocks the rest */ }
+      }
+    }
+  }
+  const webPushEntries = entries.filter(([, v]) => entryKind(v) === 'webpush');
+  if (webPushEntries.length > 0) {
+    const payload = buildWebPushPayload(notification);
+    for (const [hash, v] of webPushEntries) {
+      try {
+        const result = await sendWebPush({
+          env,
+          subscription: v.subscription,
+          payload,
+          ttl: Number(notification?.ttlSeconds) > 0
+            ? Number(notification.ttlSeconds) : 24 * 60 * 60,
+          urgency: 'high',
+          topic: notification?.tag || '',
+          fetchFn,
+          now,
+        });
+        if (result.ok) sent += 1;
+        else if (result.dead) deadHashes.push(hash);
+      } catch { /* one device failing never blocks the rest */ }
+    }
   }
   if (deadHashes.length > 0) {
     try {
@@ -639,6 +857,24 @@ async function authedContext(context, fetchFn) {
   return { projectId, sa, uid: claims.uid, body };
 }
 
+const deviceEntryHash = async (input) => (await sha256Hex(
+  input.kind === 'webpush' ? input.subscription.endpoint : input.token,
+)).slice(0, 32);
+
+/** Cap per app + age-prune; registering one app never evicts the other. */
+function pruneDeviceEntries(tokens, now) {
+  const perApp = { patient: 0, pharmacy: 0 };
+  const kept = Object.entries(tokens)
+    .filter(([, v]) => isMap(v) && now - Number(v.updatedAt || 0) <= PUSH_TOKEN_MAX_AGE_MS)
+    .sort((a, b) => Number(b[1].updatedAt || 0) - Number(a[1].updatedAt || 0))
+    .filter(([, v]) => {
+      const app = v.app === 'pharmacy' ? 'pharmacy' : 'patient';
+      perApp[app] += 1;
+      return perApp[app] <= PUSH_TOKEN_CAP;
+    });
+  return Object.fromEntries(kept);
+}
+
 export async function handlePushRegister(context, fetchFn = fetch) {
   const headers = corsHeaders(context.request, context.env || {});
   try {
@@ -647,6 +883,10 @@ export async function handlePushRegister(context, fetchFn = fetch) {
     enforceRateLimit(`push-register:${ctx.uid}`, 30);
     const input = validateRegisterBody(ctx.body);
     if (!input) return reply({ ok: false, error: 'INVALID_INPUT' }, 400, headers);
+    // The p256dh point must really be on P-256, not just 65 shaped bytes.
+    if (input.kind === 'webpush'
+        && !(await isValidP256PublicKey(input.subscription.keys.p256dh)))
+      return reply({ ok: false, error: 'INVALID_INPUT' }, 400, headers);
     const now = Date.now();
     const fs = await makeFs(context.env, ctx.projectId, ctx.sa, fetchFn);
     // Pharmacy binding is verified, never trusted from the client: only
@@ -660,27 +900,40 @@ export async function handlePushRegister(context, fetchFn = fetch) {
     }
     const existing = await fs.get(`pushDevices/${encodeURIComponent(ctx.uid)}`);
     const tokens = isMap(existing?.data?.tokens) ? { ...existing.data.tokens } : {};
-    const hash = (await sha256Hex(input.token)).slice(0, 32);
-    tokens[hash] = {
-      token: input.token, platform: input.platform, updatedAt: now,
-      app: input.app,
-      ...(input.app === 'pharmacy' ? { pharmacyId: input.pharmacyId } : {}),
-    };
-    // Cap per app + age-prune so a shared/reinstalled device cannot grow
-    // forever, and registering the pharmacy app never evicts the same
-    // account's patient devices (or vice versa).
-    const perApp = { patient: 0, pharmacy: 0 };
-    const kept = Object.entries(tokens)
-      .filter(([, v]) => isMap(v) && now - Number(v.updatedAt || 0) <= PUSH_TOKEN_MAX_AGE_MS)
-      .sort((a, b) => Number(b[1].updatedAt || 0) - Number(a[1].updatedAt || 0))
-      .filter(([, v]) => {
-        const app = v.app === 'pharmacy' ? 'pharmacy' : 'patient';
-        perApp[app] += 1;
-        return perApp[app] <= PUSH_TOKEN_CAP;
-      });
+    // One browser, one channel: a standard subscription supersedes the
+    // same device's FCM-web token, and an FCM-web re-register never
+    // downgrades a device that already has a standard subscription.
+    if (input.deviceId) {
+      for (const [hash, v] of Object.entries(tokens)) {
+        if (!isMap(v) || String(v.deviceId || '') !== input.deviceId) continue;
+        if ((v.app === 'pharmacy' ? 'pharmacy' : 'patient') !== input.app) continue;
+        if (input.kind === 'webpush' && entryKind(v) === 'fcm' && v.platform === 'web')
+          delete tokens[hash];
+        if (input.kind === 'fcm' && input.platform === 'web' && entryKind(v) === 'webpush')
+          return reply({ ok: true, devices: Object.keys(tokens).length, superseded: true }, 200, headers);
+      }
+    }
+    const hash = await deviceEntryHash(input);
+    tokens[hash] = input.kind === 'webpush'
+      ? {
+        kind: 'webpush',
+        subscription: input.subscription,
+        platform: input.platform,
+        app: input.app,
+        ...(input.app === 'pharmacy' ? { pharmacyId: input.pharmacyId } : {}),
+        ...(input.deviceId ? { deviceId: input.deviceId } : {}),
+        updatedAt: now,
+      }
+      : {
+        token: input.token, platform: input.platform, updatedAt: now,
+        app: input.app,
+        ...(input.app === 'pharmacy' ? { pharmacyId: input.pharmacyId } : {}),
+        ...(input.deviceId ? { deviceId: input.deviceId } : {}),
+      };
+    const kept = pruneDeviceEntries(tokens, now);
     await fs.patch(`pushDevices/${encodeURIComponent(ctx.uid)}`,
-      { tokens: Object.fromEntries(kept), updatedAt: now }, ['tokens', 'updatedAt']);
-    return reply({ ok: true, devices: kept.length }, 200, headers);
+      { tokens: kept, updatedAt: now }, ['tokens', 'updatedAt']);
+    return reply({ ok: true, devices: Object.keys(kept).length }, 200, headers);
   } catch (e) {
     const status = e?.status === 429 ? 429 : e?.status === 401 ? 401 : 503;
     return reply({ ok: false, error: status === 429 ? 'RATE_LIMITED' : 'PUSH_UNAVAILABLE' }, status, headers);
@@ -698,12 +951,100 @@ export async function handlePushUnregister(context, fetchFn = fetch) {
     const fs = await makeFs(context.env, ctx.projectId, ctx.sa, fetchFn);
     const existing = await fs.get(`pushDevices/${encodeURIComponent(ctx.uid)}`);
     const tokens = isMap(existing?.data?.tokens) ? { ...existing.data.tokens } : {};
-    delete tokens[(await sha256Hex(input.token)).slice(0, 32)];
+    delete tokens[await deviceEntryHash(input)];
     await fs.patch(`pushDevices/${encodeURIComponent(ctx.uid)}`,
       { tokens, updatedAt: Date.now() }, ['tokens', 'updatedAt']);
+    // No patient web-push device left: its medicine-time index goes too.
+    const hasWebPush = Object.values(tokens).some(
+      (v) => isMap(v) && entryKind(v) === 'webpush' && v.app !== 'pharmacy',
+    );
+    if (!hasWebPush)
+      await replaceReminderIndex(fs, ctx.projectId, ctx.uid, [], Date.now()).catch(() => null);
     return reply({ ok: true }, 200, headers);
   } catch {
     return reply({ ok: false, error: 'PUSH_UNAVAILABLE' }, 503, headers);
+  }
+}
+
+/* ---------------- medicine-time reminder index ---------------- */
+
+/**
+ * Replace one user's server-only reminder index with `times` (due epochs
+ * only — no medicine name, dose or schedule id is ever stored). Docs are
+ * keyed by hash(uid|dueAt), so re-syncs are idempotent and stale entries
+ * (dose taken early, schedule edited/paused/deleted) are removed.
+ */
+async function replaceReminderIndex(fs, projectId, uid, times, now) {
+  const existing = await fs.runQuery({
+    from: [{ collectionId: 'pushReminderIndex' }],
+    where: {
+      fieldFilter: {
+        field: { fieldPath: 'uid' }, op: 'EQUAL', value: { stringValue: String(uid) },
+      },
+    },
+    limit: 200,
+  }).catch(() => []);
+  const wanted = new Map();
+  for (const dueAt of times) {
+    wanted.set(await sha256Hex(`${uid}|${dueAt}`), dueAt);
+  }
+  const base = `projects/${projectId}/databases/(default)/documents/pushReminderIndex`;
+  const writes = [];
+  for (const row of existing) {
+    if (!wanted.has(row.id)) writes.push({ delete: `${base}/${row.id}` });
+  }
+  for (const [id, dueAt] of wanted) {
+    writes.push({
+      update: {
+        name: `${base}/${id}`,
+        fields: encodeFields({
+          uid: String(uid), dueAt, updatedAt: now, expiresAt: dueAt + SWEEP_WINDOW_MS,
+        }),
+      },
+    });
+  }
+  if (writes.length === 0) return 0;
+  const resp = await fs.commit(writes.slice(0, 400));
+  if (!resp.ok) throw new Error(`reminder index commit ${resp.status}`);
+  return wanted.size;
+}
+
+/**
+ * POST /api/push/reminders { timeZone } — rebuild the caller's medicine
+ * reminder index from their own stored schedules. The client sends only
+ * its timezone; times are derived server-side from users/{uid}.schedules,
+ * and only while the user actually has a live web-push device (Android
+ * keeps its native dose alarm, never doubled by a push).
+ */
+export async function handlePushReminderSync(context, fetchFn = fetch) {
+  const headers = corsHeaders(context.request, context.env || {});
+  try {
+    const ctx = await authedContext(context, fetchFn);
+    if (ctx.error) return reply({ ok: false, error: ctx.error[1] }, ctx.error[0], headers);
+    enforceRateLimit(`push-reminders:${ctx.uid}`, 30);
+    const input = validateReminderSyncBody(ctx.body);
+    if (!input) return reply({ ok: false, error: 'INVALID_INPUT' }, 400, headers);
+    const now = Date.now();
+    const fs = await makeFs(context.env, ctx.projectId, ctx.sa, fetchFn);
+    const devices = await fs.get(`pushDevices/${encodeURIComponent(ctx.uid)}`);
+    const tokensMap = isMap(devices?.data?.tokens) ? devices.data.tokens : {};
+    const hasWebPush = Object.values(tokensMap).some((v) => isMap(v)
+      && entryKind(v) === 'webpush'
+      && now - Number(v.updatedAt || 0) <= PUSH_TOKEN_MAX_AGE_MS
+      && validateWebPushSubscription(v.subscription));
+    if (!hasWebPush) {
+      await replaceReminderIndex(fs, ctx.projectId, ctx.uid, [], now);
+      return reply({ ok: true, reminders: 0, skipped: 'no-web-push' }, 200, headers);
+    }
+    const userDoc = await fs.get(`users/${encodeURIComponent(ctx.uid)}`);
+    const times = planMedicineReminderTimes(
+      userDoc?.data?.schedules, input.timeZone, now,
+    );
+    const reminders = await replaceReminderIndex(fs, ctx.projectId, ctx.uid, times, now);
+    return reply({ ok: true, reminders }, 200, headers);
+  } catch (e) {
+    const status = e?.status === 429 ? 429 : e?.status === 401 ? 401 : 503;
+    return reply({ ok: false, error: status === 429 ? 'RATE_LIMITED' : 'PUSH_UNAVAILABLE' }, status, headers);
   }
 }
 
@@ -819,7 +1160,8 @@ export async function handlePushNotify(context, fetchFn = fetch) {
 /**
  * 5-minute backstop sweep (GitHub Actions cron, maintenance secret).
  * Catches events whose immediate hook lives in the other app (pharmacy
- * chat) or was missed. Dedupe makes overlap with immediate hooks safe.
+ * chat) or was missed, and fires due medicine-time reminders from the
+ * server-only index. Dedupe makes overlap with immediate hooks safe.
  * Counts only in the response — never message content or tokens.
  */
 export async function handlePushSweep(context, fetchFn = fetch) {
@@ -875,7 +1217,66 @@ export async function handlePushSweep(context, fetchFn = fetch) {
       plannedCount += planned.length;
       sent += await sendPlanned(env, fs, thread, planned, fetchFn, now);
     }
-    return json({ ok: true, orders: orders.length, threads: threads.length, chats: chats.length, planned: plannedCount, sent }, 200);
+    // Medicine-time reminders due in the sweep window. Web-push-only
+    // (Android has its native dose alarm), generic copy, deduped per due
+    // minute. A reminder failure never blocks order/chat pushes.
+    let medicinePlanned = 0; let medicineSent = 0; let remindersCleaned = 0;
+    try {
+      const base = `projects/${projectId}/databases/(default)/documents/pushReminderIndex`;
+      const dueRows = await fs.runQuery({
+        from: [{ collectionId: 'pushReminderIndex' }],
+        where: {
+          fieldFilter: {
+            field: { fieldPath: 'dueAt' }, op: 'GREATER_THAN_OR_EQUAL',
+            value: { integerValue: String(since) },
+          },
+        },
+        orderBy: [{ field: { fieldPath: 'dueAt' }, direction: 'ASCENDING' }],
+        limit: 200,
+      });
+      const deleteWrites = [];
+      for (const row of dueRows) {
+        const dueAt = Number(row.data?.dueAt || 0);
+        const uid = String(row.data?.uid || '');
+        if (!uid || !dueAt || dueAt > now) continue;
+        medicinePlanned += 1;
+        const result = await sendPushToUser({
+          env, uid, fetchFn, now,
+          dedupeKey: medicineReminderDedupeKey(dueAt),
+          notification: {
+            title: MEDICINE_PUSH_COPY.title, body: MEDICINE_PUSH_COPY.body,
+            path: '/tracker', tag: 'dawaya-dose', kind: 'medicine-time',
+            channels: ['webpush'], ttlSeconds: 30 * 60,
+          },
+        }).catch(() => ({ sent: 0, skipped: 'error' }));
+        medicineSent += result.sent || 0;
+        // Keep the entry only when no device could hear it yet (the user
+        // may enable notifications inside the window); expiry cleanup
+        // below removes it once the window passes either way.
+        if (result.skipped !== 'no-devices' && result.skipped !== 'not-configured')
+          deleteWrites.push({ delete: `${base}/${row.id}` });
+      }
+      // Expired entries (sweep was down, device never enabled): prune.
+      const expiredRows = await fs.runQuery({
+        from: [{ collectionId: 'pushReminderIndex' }],
+        where: {
+          fieldFilter: {
+            field: { fieldPath: 'dueAt' }, op: 'LESS_THAN',
+            value: { integerValue: String(since) },
+          },
+        },
+        orderBy: [{ field: { fieldPath: 'dueAt' }, direction: 'ASCENDING' }],
+        limit: 100,
+      }).catch(() => []);
+      for (const row of expiredRows) deleteWrites.push({ delete: `${base}/${row.id}` });
+      remindersCleaned = expiredRows.length;
+      if (deleteWrites.length > 0)
+        await fs.commit(deleteWrites.slice(0, 400)).catch(() => null);
+    } catch { /* medicine reminders retry on the next sweep */ }
+    return json({
+      ok: true, orders: orders.length, threads: threads.length, chats: chats.length,
+      planned: plannedCount, sent, medicinePlanned, medicineSent, remindersCleaned,
+    }, 200);
   } catch (e) {
     const status = e?.status === 429 ? 429 : 503;
     return json({ ok: false, error: status === 429 ? 'RATE_LIMITED' : 'PUSH_UNAVAILABLE' }, status);
