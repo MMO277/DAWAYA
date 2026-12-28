@@ -53,6 +53,11 @@ export function normalizeMedicineName(value: string): string {
     .replace(/ة/g, 'ه')
     .toLowerCase()
     .replace(/[^a-z0-9؀-ۿ]+/g, ' ')
+    // Strengths are written glued or spaced («50مجم» / «50 مجم» / «50مج»):
+    // canonicalize so every spelling matches the catalogue name.
+    .replace(/(\d)(?=[a-z؀-ۿ])/g, '$1 ')
+    .replace(/([a-z؀-ۿ])(\d)/g, '$1 $2')
+    .replace(/(^| )مج(?= |$)/g, '$1مجم')
     .trim()
     .replace(/\s+/g, ' ');
 }
@@ -129,7 +134,11 @@ export function medicineCandidatesFromLinks(
 }
 
 const TOKEN_RE = /[A-Za-z0-9؀-ۿ]+(?:[.'-][A-Za-z0-9؀-ۿ]+)*/g;
-const MAX_NAME_WORDS = 4;
+// Full catalogue variant names are long («دوسباتالين 135 مجم 50 قرص» is five
+// tokens, «فلاتيديل 30% نقط 10 مل» five, English forms more). A four-token cap
+// linked only the first, shortest suggestion. Exact catalogue matching keeps
+// a generous cap safe: nothing links unless the whole name exists.
+const MAX_NAME_WORDS = 12;
 
 /**
  * Splits reply text into plain and linked parts. Priority candidates (the
@@ -167,12 +176,17 @@ export function medicineLinkParts(
   while (t < tokens.length) {
     let hit: { words: number; to: string } | null = null;
     for (let words = Math.min(MAX_NAME_WORDS, tokens.length - t); words >= 1; words--) {
-      // Words of one name sit next to each other: only spaces (or a hyphen)
-      // may separate them, never punctuation or a line break.
+      // Words of one name sit next to each other: spaces, a hyphen, or the
+      // strength marks % and / («30% نقط», «5mg/2ml») may separate them,
+      // never sentence punctuation or a line break.
       let adjacent = true;
       for (let k = 1; k < words; k++) {
         const gap = source.slice(tokens[t + k - 1].end, tokens[t + k].start);
-        if (!/^[ \t-]+$/.test(gap)) {
+        const prev = source.slice(tokens[t + k - 1].start, tokens[t + k - 1].end);
+        // «f.c. tabs»: a dot after a dotted abbreviation is part of the name,
+        // a dot after a normal word ends the sentence and breaks the name.
+        const abbreviationDot = /^\.[ \t]+$/.test(gap) && prev.includes('.');
+        if (!/^[ \t\-/%]+$/.test(gap) && !abbreviationDot) {
           adjacent = false;
           break;
         }

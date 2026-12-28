@@ -21,6 +21,6 @@ test('saved explicit choice is preserved', () => {
   assert.match(theme, /localStorage\.getItem\('theme'\) === 'dark' \? 'dark' : 'light'/);
 });
 test('service worker bumped so app receives update', () => {
-  assert.match(sw, /static-v83/);
-  assert.match(sw, /shell-v83/);
+  assert.match(sw, /static-v84/);
+  assert.match(sw, /shell-v84/);
 });

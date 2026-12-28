@@ -91,6 +91,43 @@ const priority = medicineCandidatesFromLinks([
 const priParts = medicineLinkParts('جرب بنادول.', index, priority);
 assert.deepStrictEqual(priParts.filter((x) => x.to), [{ text: 'بنادول', to: '/medicine/eg-3' }]);
 
+// Mostafa's bloating answer (2026-12-28): ALL suggested medicines link, not
+// only the first. Full variant names exceed four tokens and carry % / glued
+// strengths («50مج», «135 مجم»), which used to break matching.
+const bloatingCatalogue = [
+  { i: 'eg-10764', n: 'spasmofree 50mg 20 f.c. tabs', a: 'سبازموفري 50مجم 20 قرص' },
+  { i: 'eg-19110', n: 'flatidyl 30% oral drops 10 ml', a: 'فلاتيديل 30% نقط 10 مل' },
+  { i: 'eg-3924', n: 'duspatalin 135mg 50 tab', a: 'دوسباتالين 135 مجم 50 قرص' },
+];
+const bloatingIndex = buildMedicineNameIndex(bloatingCatalogue);
+const bloatingAnswer = [
+  '1. سبازموفري 50مج 20 قرص (42 ج.م) — المادة الفعالة: tiemonium methylsulphate',
+  '2. فلاتيديل 30% نقط 10 مل (7 ج.م) — المادة الفعالة: سيميثيكون (simethicone)',
+  '3. دوسباتالين 135 مجم 50 قرص (56 ج.م) — المادة الفعالة: ميبيفيرين (mebeverine)',
+].join('\n');
+const bloatingLinks = bloatingAnswer
+  .split('\n')
+  .flatMap((line) => medicineLinkParts(line, bloatingIndex).filter((x) => x.to));
+assert.deepStrictEqual(
+  bloatingLinks.map((x) => x.to),
+  ['/medicine/eg-10764', '/medicine/eg-19110', '/medicine/eg-3924'],
+  'all three suggested medicines must link',
+);
+// English full variant names link too, including dotted abbreviations.
+const enFull = medicineLinkParts(
+  'flatidyl 30% oral drops 10 ml, duspatalin 135mg 50 tab, spasmofree 50mg 20 f.c. tabs',
+  bloatingIndex,
+);
+assert.deepStrictEqual(
+  enFull.filter((x) => x.to).map((x) => x.to),
+  ['/medicine/eg-19110', '/medicine/eg-3924', '/medicine/eg-10764'],
+);
+// A sentence dot still breaks a name: no gluing across sentences.
+assert.strictEqual(
+  medicineLinkParts('خد سبازموفري. 50مجم 20 قرص', bloatingIndex).filter((x) => x.to).length,
+  0,
+);
+
 // No catalogue loaded yet: text stays plain and untouched.
 assert.deepStrictEqual(medicineLinkParts('جرب الليرست.', new Map()), [{ text: 'جرب الليرست.' }]);
 
