@@ -1,7 +1,7 @@
 // iPhone/standard Web Push (2026-12-28): RFC 8291 encryption vector,
 // RFC 8292 VAPID, endpoint allowlist (anti-SSRF), private subscription
 // registration, FCM + Web Push side-by-side send with dead-device prune,
-// generic medicine-time reminders, iPhone download guidance, SW v91.
+// generic medicine-time reminders, iPhone download guidance, SW v92.
 // No real iPhone claim: everything here is mocked/unit-level.
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
@@ -619,7 +619,7 @@ test('client: user-gesture enable, iOS home-screen guidance, settings entry', ()
   assert.ok(alerts.includes('enableWebPushNotifications(user)'));
 });
 
-test('download page: iPhone section covers both apps, SW bumped to v91', () => {
+test('download page: iPhone section covers both apps, SW bumped to v92', () => {
   const page = read('DownloadPage.tsx');
   assert.ok(page.includes('عندك آيفون أو آيباد؟'));
   assert.ok(page.includes('dawaya.online لتطبيق دوايا'));
@@ -628,14 +628,14 @@ test('download page: iPhone section covers both apps, SW bumped to v91', () => {
   assert.ok(page.includes('16.4'));
   assert.ok(page.includes('حسابي'));
   const sw = read('public/sw.js');
-  assert.ok(sw.includes('static-v91') && sw.includes('shell-v91'));
-  assert.ok(sw.includes('__dawaya-reloaded-for-v91'));
+  assert.ok(sw.includes('static-v92') && sw.includes('shell-v92'));
+  assert.ok(sw.includes('__dawaya-reloaded-for-v92'));
   assert.ok(sw.includes("addEventListener('push'"));
   assert.ok(sw.includes("addEventListener('notificationclick'"));
   assert.ok(sw.includes("addEventListener('pushsubscriptionchange'"));
   assert.ok(sw.includes('safeNotificationPath'));
   // FCM-scoped worker remains for the web fallback.
   assert.ok(read('public/firebase-messaging-sw.js').includes("addEventListener('push'"));
-  assert.ok(read('functions/[[path]].js').includes('family-link-v91'));
+  assert.ok(read('functions/[[path]].js').includes('family-link-v92'));
   assert.ok(read('functions/api/push/reminders.js').includes('handlePushReminderSync'));
 });
