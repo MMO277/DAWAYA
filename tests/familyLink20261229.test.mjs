@@ -23,6 +23,13 @@ test('invite generation regenerates on live-code collision', () => {
 });
 
 test('service worker bumped so the app receives the fix', () => {
-  assert.match(sw, /static-v91/);
-  assert.match(sw, /shell-v91/);
+  assert.match(sw, /static-v92/);
+  assert.match(sw, /shell-v92/);
+});
+
+test('remote-edit permission is checked by default, user can uncheck', () => {
+  assert.match(hub, /const \[allowEditOnInvite, setAllowEditOnInvite\] = useState\(true\);/);
+  assert.match(hub, /checked=\{allowEditOnInvite\}/);
+  assert.match(hub, /onChange=\{\(e\) => setAllowEditOnInvite\(e\.target\.checked\)\}/);
+  assert.match(hub, /allowRemoteEdit: allowEditOnInvite/);
 });
