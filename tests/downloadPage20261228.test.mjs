@@ -54,5 +54,5 @@ test('forced update blocks only older installed apps when activated', () => {
 });
 
 test('SW bumped so app receives it', () => {
-  assert.ok(sw.includes('static-v90') && sw.includes('shell-v90'));
+  assert.ok(sw.includes('static-v91') && sw.includes('shell-v91'));
 });

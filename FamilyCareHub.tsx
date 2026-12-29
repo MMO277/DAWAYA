@@ -158,7 +158,15 @@ export default function FamilyCareHub() {
  setErrMsg('');
  setStatusMsg('');
  try {
- const code = generateInviteCode();
+ // Regenerate on collision with a live invite so two patients never
+ // share one code (an expired invite may be overwritten).
+ let code = generateInviteCode();
+ for (let attempt = 0; attempt < 5; attempt++) {
+ const existing = await getDoc(doc(db, 'family_link_invites', code));
+ if (!existing.exists() || Date.now() > Number(existing.data()?.expiresAtMs || 0)) break;
+ if (attempt === 4) throw new Error('invite-code-collision');
+ code = generateInviteCode();
+ }
  await setDoc(doc(db, 'family_link_invites', code), {
  code,
  patientUid: user.uid,
@@ -385,23 +393,23 @@ export default function FamilyCareHub() {
 
  {activeTab === 'caregiver'&& (
  <div className="stack"style={{ gap: '14px'}}>
- {/* Link a New Family Member via 6-Digit Code */}
+ {/* Link a New Family Member via 8-Digit Code */}
  <form className="card stack"onSubmit={handleClaimInvite} style={{ gap: '10px'}}>
  <h2 style={{ margin: 0, fontSize: '1.08rem'}}>
- {isAr ? 'ربط حساب فرد جديد من الأسرة بكود (8 أرقام)': 'Link a Family Member with 6-Digit Code'}
+ {isAr ? 'ربط حساب فرد جديد من الأسرة بكود (8 أرقام)': 'Link a Family Member with 8-Digit Code'}
  </h2>
  <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(170px, 1fr))', gap: '10px'}}>
  <div>
  <label className="small muted"style={{ display: 'block', marginBottom: '4px', fontWeight: 700 }}>
- {isAr ? 'كود الربط من موبايلهم:': '6-Digit Code:'}
+ {isAr ? 'كود الربط من موبايلهم:': '8-Digit Code:'}
  </label>
  <input
  className="input"
  inputMode="numeric"
  maxLength={8}
- placeholder="123456"
+ placeholder="12345678"
  value={claimCode}
- onChange={(e) => setClaimCode(e.target.value.replace(/\D/g, '').slice(0, 6))}
+ onChange={(e) => setClaimCode(e.target.value.replace(/\D/g, '').slice(0, 8))}
  style={{ direction: 'ltr', textAlign: 'center', fontWeight: 800, letterSpacing: '4px'}}
  required
  />
@@ -576,7 +584,7 @@ export default function FamilyCareHub() {
 
  {activeTab === 'my_code'&& (
  <div className="stack"style={{ gap: '14px'}}>
- {/* Generate 6-digit invite code for Caregiver */}
+ {/* Generate 8-digit invite code for Caregiver */}
  <div className="card stack"style={{ gap: '12px'}}>
  <h2 style={{ margin: 0, fontSize: '1.1rem'}}>
  {isAr ? 'السماح لأحد أفراد أسرتي بمتابعة أدويتي': 'Allow a Family Caregiver to Monitor Me'}
