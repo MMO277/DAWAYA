@@ -28,7 +28,7 @@ test('native splash/workflow sandy, APK release gated to manual dispatch', () =>
   assert.ok(wf.includes('versionCode 30308'));
 });
 
-test('SW v90 delivers splash update to app', () => {
+test('SW v91 delivers splash update to app', () => {
   const sw = read('public/sw.js');
-  assert.ok(sw.includes('static-v90') && sw.includes('shell-v90'));
+  assert.ok(sw.includes('static-v91') && sw.includes('shell-v91'));
 });
