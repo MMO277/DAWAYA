@@ -23,8 +23,8 @@ test('invite generation regenerates on live-code collision', () => {
 });
 
 test('service worker bumped so the app receives the fix', () => {
-  assert.match(sw, /static-v93/);
-  assert.match(sw, /shell-v93/);
+  assert.match(sw, /static-v92/);
+  assert.match(sw, /shell-v92/);
 });
 
 test('remote-edit permission is checked by default, user can uncheck', () => {

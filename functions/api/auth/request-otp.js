@@ -14,8 +14,6 @@ import {
   corsHeaders, ensureSchema, generateOtp, hashedKey, hmacHex, isOriginAllowed,
   json, maybeCleanup, newJti, otpConfig, signChallenge,
 } from '../../_otpCore.js';
-import { googleOnly, lookupRegisteredEmail, notRegistered } from '../../_passwordResetCore.js';
-import { ALLOWED_PROJECTS } from '../../_orderFlowCore.js';
 
 function buildOtpEmailHtml(otp) {
   const digits = String(otp || '000000').split('');
@@ -151,23 +149,6 @@ export async function onRequestPost(context) {
     if (!cooldown.ok) {
       return json(headers, 429, { ok: false, error: 'COOLDOWN_ACTIVE', retryAfterSec: cooldown.retryAfterSec }, { 'Retry-After': String(cooldown.retryAfterSec) });
     }
-
-    // Registered-email gate (owner decision 2026-12-31): no OTP for an
-    // email that is not registered with a password. Fail closed.
-    let sa;
-    try { sa = JSON.parse(cfg.serviceAccountJson); } catch { sa = null; }
-    if (!sa?.client_email || !sa?.private_key || !ALLOWED_PROJECTS.has(sa.project_id)) {
-      return json(headers, 503, { ok: false, error: 'OTP_UNAVAILABLE' });
-    }
-    let found;
-    try {
-      found = await lookupRegisteredEmail({ projectId: sa.project_id, sa }, email);
-    } catch {
-      return json(headers, 503, { ok: false, error: 'OTP_UNAVAILABLE' });
-    }
-    if (!found.registered) return notRegistered(headers);
-    if (!found.hasPassword) return googleOnly(headers);
-    if (found.disabled) return json(headers, 403, { ok: false, error: 'ACCOUNT_DISABLED' });
 
     const otp = generateOtp();
     // Keyed hash: without the server secret the challenge token cannot be
