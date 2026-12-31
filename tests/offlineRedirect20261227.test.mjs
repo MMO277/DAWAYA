@@ -30,8 +30,8 @@ test('retry tries the shell, never reloads the wall', () => {
   assert.match(offline, /sessionStorage\.removeItem\('dawaya-offline-redirect-tried'\)/);
 });
 
-test('SW v92 precaches the updated offline page', () => {
-  assert.ok(sw.includes('static-v92') && sw.includes('shell-v92'));
+test('SW v93 precaches the updated offline page', () => {
+  assert.ok(sw.includes('static-v93') && sw.includes('shell-v93'));
   assert.match(sw, /'\.\/offline'/);
 });
 
