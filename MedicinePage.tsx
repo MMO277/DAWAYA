@@ -2341,7 +2341,7 @@ export default function MedicinePage() {
  </ul>
  )}
  <div className="meta"style={{ marginTop: '10px'}}>
- <StatusBadge status={m.status} />
+ <StatusBadge status={dawayaRecord?.verificationStatus === 'requires_verification' ? 'pending_review' : m.status} />
  <span>
  {t('lastReviewed')}: <b>{m.lastReviewed || '2026-10-14'}</b>
  </span>
