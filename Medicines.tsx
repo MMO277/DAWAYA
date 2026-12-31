@@ -624,13 +624,13 @@ export default function Medicines() {
  <header className="med-head">
  <h1>
  {isAr
- ? 'موسوعة أدوية دوايا الشاملة للسوق المصري (26,572+ مستحضر دوائي)'
- : 'DAWAYA Comprehensive Egyptian Medicine Database (26,572+ Records)'}
+ ? `موسوعة أدوية دوايا الشاملة للسوق المصري (${totalCount.toLocaleString()}+ مستحضر دوائي)`
+ : `DAWAYA Comprehensive Egyptian Medicine Database (${totalCount.toLocaleString()}+ Records)`}
  </h1>
  <p className="muted">
  {isAr
- ? 'محرك بحث دوائي موحد يضم كافة الأدوية المسجلة في ملف قاعدة بيانات الأدوية المصرية (26,572 مستحضر) بجميع الفئات العلاجية، مع الحفاظ الكامل على موسوعة المضادات الحيوية الموثقة (267 عبوة و32 مرجعاً سريرياً).'
- : 'Unified pharmaceutical database integrating all 26,572 Egyptian medicine records across all therapeutic classes alongside the 267 verified antibiotic packages and 32 clinical monographs.'}
+ ? `محرك بحث دوائي موحد يضم كافة الأدوية المسجلة في ملف قاعدة بيانات الأدوية المصرية (${totalCount.toLocaleString()} مستحضر) بجميع الفئات العلاجية، مع الحفاظ الكامل على موسوعة المضادات الحيوية الموثقة (${allCommercialProducts.length} عبوة و32 مرجعاً سريرياً).`
+ : `Unified pharmaceutical database integrating all ${totalCount.toLocaleString()} Egyptian medicine records across all therapeutic classes alongside the ${allCommercialProducts.length} verified antibiotic packages and 32 clinical monographs.`}
  </p>
 
  <div
@@ -800,10 +800,10 @@ export default function Medicines() {
  } else if (e.key === 'ArrowUp') {
  e.preventDefault();
  setActiveSuggestionIdx((prev) => (prev <= 0 ? list.length - 1 : prev - 1));
- } else if (e.key === 'Enter'&& activeSuggestionIdx >= 0 && list[activeSuggestionIdx]) {
+ } else if (e.key === 'Enter') {
  e.preventDefault();
  setSearchFocused(false);
- navigate(`/medicine/${list[activeSuggestionIdx].i}`);
+ if (activeSuggestionIdx >= 0 && list[activeSuggestionIdx]) navigate(`/medicine/${list[activeSuggestionIdx].i}`);
  } else if (e.key === 'Escape') {
  setSearchFocused(false);
  }

@@ -36,7 +36,7 @@ export default function StatusBadge({ status }: { status: Status }) {
     },
   };
 
-  const item = config[status] || config.approved;
+  const item = config[status] || config.draft;
 
   return (
     <span

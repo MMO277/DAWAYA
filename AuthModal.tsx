@@ -1511,7 +1511,7 @@ appId: "1:..."`}
  ? isAr ? 'إنشاء الحساب': 'Create Account'
  : forgotStep === 'otp'
  ? isAr ? 'تأكيد الكود وتغيير كلمة المرور': 'Verify OTP & Reset Password'
- : isAr ? 'إرسال كود التحقق (OTP)': 'Send Verification Code (OTP)'}
+ : isAr ? 'إرسال رابط الاستعادة': 'Send Reset Link'}
  </button>
  </form>
  )}

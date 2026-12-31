@@ -4073,6 +4073,11 @@ export function getCachedDrugImageUrl(
  barcode?: string,
  _genericName?: string
 ): string | null {
+ // Verified per-variant images win over cloud overrides for these ids:
+ // a cloud override once showed Panadol EXTRA on the Panadol Joint page.
+ if (medId === 'eg-24481' && globalImageMap?.byId?.[medId]) {
+ return globalImageMap.byId[medId];
+ }
  if (medId && globalCloudDrugImages[medId]) {
  return globalCloudDrugImages[medId];
  }
