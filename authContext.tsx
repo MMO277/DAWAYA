@@ -317,7 +317,9 @@ export function translateAuthError(errCode: string, isAr = true): string {
     case 'auth/invalid-email':
       return isAr ? 'صيغة البريد الإلكتروني غير صحيحة.': 'Invalid email address format.';
     case 'auth/user-not-found':
-      return isAr ? 'لم يتم العثور على حساب مسجل بهذا البريد الإلكتروني.': 'No account found with this email.';
+      return isAr ? 'الإيميل ده مش مسجل عندنا في دوايا. اتأكد من الإيميل أو اعمل حساب جديد.': 'This email is not registered with Dawaya. Check the email or create a new account.';
+    case 'auth/google-only-account':
+      return isAr ? 'الإيميل ده مسجل عندنا بحساب Google من غير كلمة مرور. سجل دخول بجوجل على طول.': 'This email is registered with Google sign-in and has no password. Sign in with Google instead.';
     case 'auth/client-rate-locked':
       return isAr
  ? 'تم إيقاف المحاولات مؤقتاً لمدة 30 ثانية لحماية الحساب من التخمين المتكرر. يرجى الانتظار قليلاً ثم المحاولة.'
@@ -329,6 +331,8 @@ export function translateAuthError(errCode: string, isAr = true): string {
       return isAr ? 'هذا البريد الإلكتروني مسجل بالفعل. يرجى تسجيل الدخول بدلاً من ذلك.': 'This email is already registered. Please sign in instead.';
     case 'auth/weak-password':
       return isAr ? 'كلمة المرور ضعيفة. يُرجى استخدام 6 أحرف أو أرقام على الأقل.': 'Password is too weak. Please use at least 6 characters.';
+    case 'auth/reset-unavailable':
+      return isAr ? 'خدمة استعادة كلمة المرور مش متاحة دلوقتي، جرب تاني بعد شوية.': 'Password reset is unavailable right now. Please try again shortly.';
     case 'auth/too-many-requests':
       return isAr ? 'تم حظر المحاولات مؤقتاً لتكرار المحاولات الخاطئة. انتظر دقيقة ثم أعد المحاولة.': 'Too many unsuccessful attempts. Please wait a minute and try again.';
     case 'auth/network-request-failed':
@@ -1201,68 +1205,77 @@ export function AuthProvider({ children }: { children: ReactNode }) {
     }
   };
 
+  const getAuthApiBase = () => {
+    if (typeof window !== 'undefined' && window.location.hostname === 'dawaya.online') return '';
+    return 'https://dawaya.online';
+  };
+
+  // Forgot-password goes through our server, which checks the email is
+  // actually registered (with a password) before any reset link is sent.
+  // Unregistered -> auth/user-not-found, shown plainly (owner decision).
+  const sendResetLinkViaServer = async (cleanEmail: string) => {
+    const resp = await fetch(`${getAuthApiBase()}/api/auth/password-reset`, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ email: cleanEmail }),
+    });
+    const data = await resp.json().catch(() => ({}));
+    if (resp.ok && data?.ok) return;
+    const code = data?.error === 'EMAIL_NOT_REGISTERED'
+      ? 'auth/user-not-found'
+      : data?.error === 'GOOGLE_ONLY_ACCOUNT'
+        ? 'auth/google-only-account'
+        : resp.status === 429
+          ? 'auth/too-many-requests'
+          : 'auth/reset-unavailable';
+    setError(code);
+    throw new Error(code);
+  };
+
   const resetPassword = async (email: string) => {
     setError(null);
-    const client = await ensureAuthClient();
-    if (!configured || !client) {
+    if (!configured) {
       const code = 'auth/unconfigured';
       setError(code);
       throw new Error(code);
     }
-    try {
-      await client.authMod.sendPasswordResetEmail(client.auth, email.trim());
-    } catch (err: any) {
-      const code = err?.code || 'auth/unknown';
-      setError(code);
-      throw err;
-    }
-  };
-
-  const getAuthApiBase = () => {
-    if (typeof window !== 'undefined'&& window.location.hostname === 'dawaya.online') return '';
-    return 'https://dawaya.online';
+    await sendResetLinkViaServer(email.trim().toLowerCase());
   };
 
   const requestPasswordResetOtp = async (
     email: string
-  ): Promise<{ mode: 'otp'; challengeToken: string } | { mode: 'link'}> => {
+  ): Promise<{ mode: 'otp'; challengeToken: string } | { mode: 'link' }> => {
     setError(null);
-    const client = await ensureAuthClient();
-    if (!configured || !client) {
+    if (!configured) {
       const code = 'auth/unconfigured';
       setError(code);
       throw new Error(code);
     }
     const cleanEmail = email.trim().toLowerCase();
-    try {
-      const resp = await fetch(`${getAuthApiBase()}/api/auth/request-otp`, {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json'},
-        body: JSON.stringify({ email: cleanEmail }),
-      });
-      const data = await resp.json().catch(() => ({}));
-      if (resp.ok && data?.ok && data?.challengeToken) {
-        return { mode: 'otp', challengeToken: String(data.challengeToken) };
-      }
-      if (resp.status === 429) {
-        const errCode = 'auth/too-many-requests';
-        setError(errCode);
-        throw new Error(errCode);
-      }
-      // Graceful fallback to Firebase reset link if OTP server env vars aren't configured yet
-      await client.authMod.sendPasswordResetEmail(client.auth, cleanEmail);
-      return { mode: 'link'};
-    } catch (err: any) {
-      if (err?.message === 'auth/too-many-requests') throw err;
-      try {
-        await client.authMod.sendPasswordResetEmail(client.auth, cleanEmail);
-        return { mode: 'link'};
-      } catch (fbErr: any) {
-        const code = fbErr?.code || 'auth/unknown';
-        setError(code);
-        throw fbErr;
-      }
+    const resp = await fetch(`${getAuthApiBase()}/api/auth/request-otp`, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ email: cleanEmail }),
+    }).catch(() => null);
+    const data = resp ? await resp.json().catch(() => ({})) : {};
+    if (resp?.ok && data?.ok && data?.challengeToken) {
+      return { mode: 'otp', challengeToken: String(data.challengeToken) };
     }
+    if (data?.error === 'EMAIL_NOT_REGISTERED' || data?.error === 'GOOGLE_ONLY_ACCOUNT') {
+      const code = data.error === 'EMAIL_NOT_REGISTERED'
+        ? 'auth/user-not-found' : 'auth/google-only-account';
+      setError(code);
+      throw new Error(code);
+    }
+    if (resp?.status === 429) {
+      const errCode = 'auth/too-many-requests';
+      setError(errCode);
+      throw new Error(errCode);
+    }
+    // OTP unavailable: server-checked reset link (never a direct client
+    // send, so an unregistered email still gets told plainly).
+    await sendResetLinkViaServer(cleanEmail);
+    return { mode: 'link' };
   };
 
   const verifyPasswordResetOtp = async (
