@@ -25,8 +25,8 @@ Each page carries the Arabic and English name, the active ingredient and strengt
 When citing a medicine, link its `/medicine/<id>` page and quote the price with its date.
 
 ## Main pages
-- [Home](https://dawaya.online/): search any medicine by trade name or active ingredient, see its price and cheaper alternatives.
-- [Drug prices and alternatives in Egypt](https://dawaya.online/medicines): the catalogue, the price fields and how substitution works.
+- [دوايا — أسعار وبدائل الأدوية في مصر](https://dawaya.online/): search any medicine by trade name or active ingredient, see its price and cheaper alternatives.
+- [أسعار الأدوية في مصر وبدائلها بنفس المادة الفعالة](https://dawaya.online/medicines): the catalogue, the price fields and how substitution works.
 - [Pharmacies directory](https://dawaya.online/pharmacies): partner pharmacies, prescription hand-off, no dispensing by DAWAYA itself.
 - [Specialty clinics](https://dawaya.online/clinics): cardiology, diabetes, chest, dermatology, pediatrics, women, geriatrics, ophthalmology and more.
 - [Read a prescription with AI](https://dawaya.online/scan): photo of a prescription or a box, read into drug names, prices and interactions.
