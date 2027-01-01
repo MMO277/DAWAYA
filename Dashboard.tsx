@@ -851,7 +851,7 @@ export default function Dashboard() {
  icon: 'users'as const,
  tabs: [
  { id: 'users'as AdminTab, label: tr(lang, 'المستخدمون والأدوار (RBAC)', 'Users & Roles (RBAC)') },
- { id: 'push_broadcast'as AdminTab, label: tr(lang, 'إشعارات التهنئة والمناسبات', 'Occasion Greetings') },
+ { id: 'push_broadcast'as AdminTab, label: tr(lang, 'إشعارات دوايا العامة', 'General Notifications') },
  ],
  },
  ]

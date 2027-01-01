@@ -485,7 +485,7 @@ async function postJsonData(
 }
 
 /**
- * Occasion-greeting consent (Eid/Ramadan) — separate from order/dose
+ * General-notification consent — separate from order/dose
  * alerts, off by default, only ever set by the user's own tap.
  */
 export async function getBroadcastOptIn(user: PushUser | null | undefined): Promise<boolean> {

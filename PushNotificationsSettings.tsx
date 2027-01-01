@@ -27,7 +27,7 @@ export default function PushNotificationsSettings({
   const [state, setState] = useState<WebPushState>('default');
   const [busy, setBusy] = useState(false);
   const [message, setMessage] = useState('');
-  // Occasion greetings (Eid/Ramadan): separate opt-in, off by default.
+  // General DAWAYA notifications: separate opt-in, off by default.
   const [greetings, setGreetings] = useState(false);
   const [greetingsBusy, setGreetingsBusy] = useState(false);
 
@@ -55,11 +55,11 @@ export default function PushNotificationsSettings({
         setGreetings(next);
         setMessage(next
           ? (isAr
-            ? 'اتفعّلت إشعارات التهنئة والمناسبات — تهنئة في العيد ورمضان بس، وتقدر توقفها أي وقت من هنا.'
-            : 'Occasion greetings are on — Eid/Ramadan only, and you can turn them off here anytime.')
+            ? 'اتفعّلت إشعارات دوايا العامة — أخبار وتحديثات وتهاني من دوايا، وتقدر توقفها أي وقت من هنا.'
+            : 'General DAWAYA notifications are on — news, updates and greetings; turn them off here anytime.')
           : (isAr
-            ? 'اتوقفت إشعارات التهنئة والمناسبات.'
-            : 'Occasion greetings are off.'));
+            ? 'اتوقفت إشعارات دوايا العامة.'
+            : 'General notifications are off.'));
       }
     } finally {
       setGreetingsBusy(false);
@@ -198,12 +198,12 @@ export default function PushNotificationsSettings({
       }}>
         <div style={{ display: 'grid', gap: '2px' }}>
           <strong style={{ fontSize: '0.84rem', color: '#3A2113' }}>
-            {isAr ? 'إشعارات التهنئة والمناسبات' : 'Occasion greetings'}
+            {isAr ? 'إشعارات دوايا العامة' : 'General DAWAYA notifications'}
           </strong>
           <span style={note}>
             {isAr
-              ? 'تهنئة في العيد ورمضان بس لو فعّلتها بنفسك — مش إعلانات.'
-              : 'Eid/Ramadan greetings only if you turn this on — no ads.'}
+              ? 'أخبار وتحديثات وتهاني من دوايا لو فعّلتها بنفسك — وتقدر توقفها أي وقت.'
+              : 'News, updates and greetings from DAWAYA if you turn this on.'}
           </span>
         </div>
         <button
@@ -220,7 +220,7 @@ export default function PushNotificationsSettings({
         >
           {greetings
             ? (isAr ? 'مفعّلة — إيقاف' : 'On — turn off')
-            : (isAr ? 'فعّل التهنئة' : 'Turn on')}
+             : (isAr ? 'فعّلها' : 'Turn on')}
         </button>
       </div>
 

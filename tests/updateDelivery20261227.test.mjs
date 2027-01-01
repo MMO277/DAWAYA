@@ -40,9 +40,9 @@ test('Function HTML policy: shell no edge copy, medicine 60s never-stale', () =>
   assert.ok(fn.includes('/\\b(?:no-cache|no-store)\\b/.test(requestCacheControl)'));
 });
 
-test('SW v94: navigation network-first online, last-opened offline', () => {
+test('SW v95: navigation network-first online, last-opened offline', () => {
   const sw = read('public/sw.js');
-  assert.ok(sw.includes('static-v94') && sw.includes('shell-v94'));
+  assert.ok(sw.includes('static-v95') && sw.includes('shell-v95'));
   assert.ok(!sw.includes('static-v77') && !sw.includes('shell-v77'));
   // Fresh fetch bypasses browser + edge caches.
   assert.ok(sw.includes("const FRESH_HTML_HEADERS = { 'cache-control': 'no-cache' };"));

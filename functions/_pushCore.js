@@ -1283,16 +1283,19 @@ export async function handlePushSweep(context, fetchFn = fetch) {
   }
 }
 
-/* ---------------- occasion broadcast (Eid/Ramadan greetings) ----------------
+/* ---------------- general broadcast notifications ----------------
  * Separate, explicit opt-in: enabling order/dose alerts is NOT consent
- * for greetings. Only users who turned on «إشعارات التهنئة والمناسبات»
- * (pushDevices/{uid}.broadcastOptIn === true) ever receive a broadcast,
+ * for general messages. Only users who turned on «إشعارات دوايا العامة»
+ * (pushDevices/{uid}.generalBroadcastOptIn === true) ever receive one;
+ * the older greeting-only consent is deliberately NOT widened,
  * on patient-app devices only. Owner/admin only, preview + test-to-self
- * first, one broadcast per occasion id (create-only claim + per-user
- * dedupe), at most one broadcast every 7 days, full audit record in
- * pushBroadcasts/{occasion}. No chat/Rx/order data is involved.
+ * first, one broadcast per message id (create-only claim + per-user
+ * dedupe), at most one every 24 hours and three every 7 days, full audit
+ * record in pushBroadcasts/{messageId}. No chat/Rx/order data is involved.
  */
-export const BROADCAST_MIN_INTERVAL_MS = 7 * 24 * 60 * 60 * 1000;
+export const BROADCAST_MIN_INTERVAL_MS = 24 * 60 * 60 * 1000;
+export const BROADCAST_WEEK_MS = 7 * 24 * 60 * 60 * 1000;
+export const BROADCAST_MAX_PER_WEEK = 3;
 export const BROADCAST_RECIPIENT_CAP = 1000;
 export const BROADCAST_TEMPLATES = {
   ramadan: {
@@ -1310,6 +1313,11 @@ export const BROADCAST_TEMPLATES = {
     body: 'كل سنة وانت طيب. دوايا تتمنى لك عيدًا سعيدًا وصحة دايمة.',
     path: '/',
   },
+  update: {
+    title: 'جديد في دوايا',
+    body: 'فيه تحديث جديد في دوايا، افتح التطبيق وشوفه.',
+    path: '/',
+  },
 };
 const BROADCAST_PATHS = new Set(['/', '/medicines', '/tracker', '/account', '/games']);
 const BROADCAST_ADMIN_ROLES = new Set(['admin', 'super_admin', 'owner']);
@@ -1324,7 +1332,7 @@ export function validateBroadcastBody(body) {
   const text = typeof body.body === 'string' ? body.body.trim() : '';
   if (title.length < 3 || title.length > 60) return null;
   if (text.length < 3 || text.length > 180) return null;
-  // No links/phone numbers in greetings: internal path only, no spam bait.
+  // No external links/phone numbers: internal path only, no spam bait.
   if (/https?:|www\.|\b\d{7,}\b/i.test(`${title} ${text}`)) return null;
   const path = body.path === undefined ? '/' : body.path;
   if (!BROADCAST_PATHS.has(path)) return null;
@@ -1357,7 +1365,7 @@ async function broadcastAudience(fs, now) {
     from: [{ collectionId: 'pushDevices' }],
     where: {
       fieldFilter: {
-        field: { fieldPath: 'broadcastOptIn' }, op: 'EQUAL',
+        field: { fieldPath: 'generalBroadcastOptIn' }, op: 'EQUAL',
         value: { booleanValue: true },
       },
     },
@@ -1387,12 +1395,12 @@ export async function handlePushBroadcastOptIn(context, fetchFn = fetch) {
     const fs = await makeFs(context.env, ctx.projectId, ctx.sa, fetchFn);
     if (input.optIn === undefined) {
       const doc = await fs.get(`pushDevices/${encodeURIComponent(ctx.uid)}`);
-      return reply({ ok: true, optIn: doc?.data?.broadcastOptIn === true }, 200, headers);
+      return reply({ ok: true, optIn: doc?.data?.generalBroadcastOptIn === true }, 200, headers);
     }
     const now = Date.now();
     await fs.patch(`pushDevices/${encodeURIComponent(ctx.uid)}`,
-      { broadcastOptIn: input.optIn, broadcastOptInAt: now },
-      ['broadcastOptIn', 'broadcastOptInAt']);
+      { generalBroadcastOptIn: input.optIn, generalBroadcastOptInAt: now },
+      ['generalBroadcastOptIn', 'generalBroadcastOptInAt']);
     return reply({ ok: true, optIn: input.optIn }, 200, headers);
   } catch (e) {
     const status = e?.status === 429 ? 429 : e?.status === 401 ? 401 : 503;
@@ -1403,7 +1411,7 @@ export async function handlePushBroadcastOptIn(context, fetchFn = fetch) {
 /**
  * POST /api/admin/push-broadcast { action, title, body, path?, occasion, confirm? }
  * preview = audience counts only; test = send to the admin's own devices;
- * send = claim the occasion once and deliver to opted-in users only.
+ * send = claim the message once and deliver to opted-in users only.
  */
 export async function handlePushBroadcast(context, fetchFn = fetch) {
   const headers = corsHeaders(context.request, context.env || {});
@@ -1438,10 +1446,16 @@ export async function handlePushBroadcast(context, fetchFn = fetch) {
     const lastRows = await fs.runQuery({
       from: [{ collectionId: 'pushBroadcasts' }],
       orderBy: [{ field: { fieldPath: 'sentAt' }, direction: 'DESCENDING' }],
-      limit: 1,
+      limit: BROADCAST_MAX_PER_WEEK,
     }).catch(() => []);
-    const lastSentAt = Number(lastRows[0]?.data?.sentAt || 0);
-    const nextAllowedAt = lastSentAt ? lastSentAt + BROADCAST_MIN_INTERVAL_MS : 0;
+    const sentTimes = lastRows.map((r) => Number(r?.data?.sentAt || 0)).filter(Boolean);
+    const lastSentAt = sentTimes[0] || 0;
+    const weekTimes = sentTimes.filter((t) => now - t < BROADCAST_WEEK_MS);
+    let nextAllowedAt = lastSentAt ? lastSentAt + BROADCAST_MIN_INTERVAL_MS : 0;
+    if (weekTimes.length >= BROADCAST_MAX_PER_WEEK)
+      nextAllowedAt = Math.max(nextAllowedAt,
+        Math.min(...weekTimes) + BROADCAST_WEEK_MS);
+    if (nextAllowedAt <= now) nextAllowedAt = 0;
 
     if (input.action === 'preview') {
       return reply({
@@ -1450,7 +1464,7 @@ export async function handlePushBroadcast(context, fetchFn = fetch) {
         reachableUsers: audience.reachableUsers,
         reachableDevices: audience.reachableDevices,
         capped: audience.capped,
-        lastSentAt, nextAllowedAt,
+        lastSentAt, nextAllowedAt, sentThisWeek: weekTimes.length,
         templates: BROADCAST_TEMPLATES,
       }, 200, headers);
     }
