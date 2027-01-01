@@ -3,7 +3,9 @@ import {
   WebPushState,
   disableWebPushNotifications,
   enableWebPushNotifications,
+  getBroadcastOptIn,
   getWebPushState,
+  setBroadcastOptIn,
 } from './pushRegistration';
 
 /**
@@ -25,14 +27,44 @@ export default function PushNotificationsSettings({
   const [state, setState] = useState<WebPushState>('default');
   const [busy, setBusy] = useState(false);
   const [message, setMessage] = useState('');
+  // Occasion greetings (Eid/Ramadan): separate opt-in, off by default.
+  const [greetings, setGreetings] = useState(false);
+  const [greetingsBusy, setGreetingsBusy] = useState(false);
 
   useEffect(() => {
     let cancelled = false;
     void getWebPushState(user).then((next) => {
       if (!cancelled) setState(next);
     });
+    void getBroadcastOptIn(user).then((next) => {
+      if (!cancelled) setGreetings(next);
+    });
     return () => { cancelled = true; };
   }, [user?.uid]);
+
+  const toggleGreetings = async () => {
+    if (greetingsBusy) return;
+    if (!user?.uid) {
+      onSignIn();
+      return;
+    }
+    const next = !greetings;
+    setGreetingsBusy(true);
+    try {
+      if (await setBroadcastOptIn(user, next)) {
+        setGreetings(next);
+        setMessage(next
+          ? (isAr
+            ? 'اتفعّلت إشعارات التهنئة والمناسبات — تهنئة في العيد ورمضان بس، وتقدر توقفها أي وقت من هنا.'
+            : 'Occasion greetings are on — Eid/Ramadan only, and you can turn them off here anytime.')
+          : (isAr
+            ? 'اتوقفت إشعارات التهنئة والمناسبات.'
+            : 'Occasion greetings are off.'));
+      }
+    } finally {
+      setGreetingsBusy(false);
+    }
+  };
 
   const enable = async () => {
     if (busy) return;
@@ -158,6 +190,39 @@ export default function PushNotificationsSettings({
             : 'When on, you get order accepted/ready, new-message and dose-time alerts even when the phone is locked. Alerts are generic — no message content or medicine names.'}
         </p>
       )}
+
+      <div style={{
+        display: 'flex', flexWrap: 'wrap', justifyContent: 'space-between',
+        alignItems: 'center', gap: '8px',
+        borderTop: '1px solid #F9E4D8', paddingTop: '8px',
+      }}>
+        <div style={{ display: 'grid', gap: '2px' }}>
+          <strong style={{ fontSize: '0.84rem', color: '#3A2113' }}>
+            {isAr ? 'إشعارات التهنئة والمناسبات' : 'Occasion greetings'}
+          </strong>
+          <span style={note}>
+            {isAr
+              ? 'تهنئة في العيد ورمضان بس لو فعّلتها بنفسك — مش إعلانات.'
+              : 'Eid/Ramadan greetings only if you turn this on — no ads.'}
+          </span>
+        </div>
+        <button
+          type="button"
+          disabled={greetingsBusy}
+          onClick={() => void toggleGreetings()}
+          aria-pressed={greetings}
+          style={{
+            ...button,
+            background: greetings ? '#5C3420' : '#FFFFFF',
+            color: greetings ? '#FFFFFF' : '#3A2113',
+            cursor: greetingsBusy ? 'wait' : 'pointer',
+          }}
+        >
+          {greetings
+            ? (isAr ? 'مفعّلة — إيقاف' : 'On — turn off')
+            : (isAr ? 'فعّل التهنئة' : 'Turn on')}
+        </button>
+      </div>
 
       {message && (
         <p role="status" aria-live="polite" style={{ ...note, fontWeight: 800 }}>

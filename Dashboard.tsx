@@ -6,6 +6,7 @@ import { saveVisibilityConfig, useWhoCampaignAndVisibility, WHO_HEALTH_CAMPAIGNS
 import PartnerManagementCenter from './PartnerManagementCenter';
 import AdminPharmacyFollowup from './AdminPharmacyFollowup';
 import DawayaAdminControlCenter from './DawayaAdminControlCenter';
+import AdminPushBroadcast from './AdminPushBroadcast';
 import { useMemo, FormEvent, useEffect, useState } from 'react';
 import { Link, Navigate, useSearchParams } from 'react-router-dom';
 import { doc, getDoc, setDoc } from 'firebase/firestore';
@@ -598,7 +599,8 @@ type AdminTab =
  | 'survey_bank'
  | 'research'
  | 'impact'
- | 'quiz';
+ | 'quiz'
+ | 'push_broadcast';
 
 function AdminDrugImagesPanel() {
  const { lang } = useLang();
@@ -847,7 +849,10 @@ export default function Dashboard() {
  id: 'users_hub',
  label: tr(lang, 'المستخدمون والصلاحيات', 'Users & Roles'),
  icon: 'users'as const,
- tabs: [{ id: 'users'as AdminTab, label: tr(lang, 'المستخدمون والأدوار (RBAC)', 'Users & Roles (RBAC)') }],
+ tabs: [
+ { id: 'users'as AdminTab, label: tr(lang, 'المستخدمون والأدوار (RBAC)', 'Users & Roles (RBAC)') },
+ { id: 'push_broadcast'as AdminTab, label: tr(lang, 'إشعارات التهنئة والمناسبات', 'Occasion Greetings') },
+ ],
  },
  ]
  : []),
@@ -995,6 +1000,7 @@ export default function Dashboard() {
 
  {/* Section 4: Users & Roles */}
  {tab === 'users'&& isSuperOrAdmin && <UsersTab myUid={user.uid} />}
+ {tab === 'push_broadcast'&& isSuperOrAdmin && <AdminPushBroadcast user={user} isAr={lang === 'ar'} />}
 
  {/* Section 5: Content & Research */}
  {tab === 'content_articles'&& <DawayaContentAndArticlesAdmin uid={user.uid} role={role} />}
