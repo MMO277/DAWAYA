@@ -15,6 +15,15 @@ export interface PediatricSuspension {
  storageNote: Bi;
  reconstitutionWaterVolMl: number; // 0 for ready-made syrups
  specialNursingTip: Bi;
+ // Safety caps enforced by the calculator (never exceeded in results)
+ maxSingleMgPerKg?: number;
+ maxMgPerDay?: number;
+ highDosesPerDay?: number;
+ highFrequencyHours?: number;
+ // When the labelled strength is a combination total (e.g. 457 = 400+57),
+ // dosing is calculated on this component only and labelled as such.
+ basisMgPer5ml?: number;
+ basisNote?: Bi;
 }
 
 export const PEDIATRIC_SUSPENSIONS: PediatricSuspension[] = [
@@ -26,6 +35,10 @@ export const PEDIATRIC_SUSPENSIONS: PediatricSuspension[] = [
  mgPerMl: 50,
  standardDoseMgPerKgPerDay: 45, // ~10-15 mg/kg per dose every 6-8h (3-4 times daily)
  highDoseMgPerKgPerDay: 60,
+ highDosesPerDay: 4,
+ highFrequencyHours: 6,
+ maxSingleMgPerKg: 15,
+ maxMgPerDay: 4000,
  dosesPerDay: 3,
  frequencyHours: 8,
  shelfLifeDays: 180,
@@ -48,6 +61,10 @@ export const PEDIATRIC_SUSPENSIONS: PediatricSuspension[] = [
  mgPerMl: 24,
  standardDoseMgPerKgPerDay: 45,
  highDoseMgPerKgPerDay: 60,
+ highDosesPerDay: 4,
+ highFrequencyHours: 6,
+ maxSingleMgPerKg: 15,
+ maxMgPerDay: 4000,
  dosesPerDay: 3,
  frequencyHours: 8,
  shelfLifeDays: 180,
@@ -70,6 +87,8 @@ export const PEDIATRIC_SUSPENSIONS: PediatricSuspension[] = [
  mgPerMl: 20,
  standardDoseMgPerKgPerDay: 24, // 8 mg/kg every 8 hours
  highDoseMgPerKgPerDay: 30, // 10 mg/kg every 8 hours
+ maxSingleMgPerKg: 10,
+ maxMgPerDay: 1200,
  dosesPerDay: 3,
  frequencyHours: 8,
  shelfLifeDays: 180,
@@ -90,7 +109,8 @@ export const PEDIATRIC_SUSPENSIONS: PediatricSuspension[] = [
  genericName: { ar: 'سيتيريزين (مضاد للهستامين والحساسية)', en: 'Cetirizine 1mg/ml'},
  concentrationMgPer5ml: 5,
  mgPerMl: 1,
- standardDoseMgPerKgPerDay: 0.25, // ~0.25 mg/kg/day (~2.5-5mg daily)
+ standardDoseMgPerKgPerDay: 0.25, // ~0.25 mg/kg/day
+ maxMgPerDay: 5, // calculator cap; older children per leaflet/doctor only
  dosesPerDay: 1,
  frequencyHours: 24,
  shelfLifeDays: 180,
@@ -101,8 +121,8 @@ export const PEDIATRIC_SUSPENSIONS: PediatricSuspension[] = [
  },
  reconstitutionWaterVolMl: 0,
  specialNursingTip: {
- ar: 'يفضل إعطاؤه مساءً قبل النوم لأنه قد يسبب ميلاً خفيفاً للنعاس عند بعض الأطفال.',
- en: 'Best given in the evening as it may cause mild drowsiness.',
+ ar: 'يفضل إعطاؤه مساءً قبل النوم لأنه قد يسبب ميلاً خفيفاً للنعاس. الحاسبة تقف عند 5 مجم/يوم؛ جرعة أكبر للأطفال الأكبر سناً تكون من النشرة والطبيب فقط، ولا يُستخدم قبل عمر سنتين إلا بتوجيه طبيب.',
+ en: 'Best given in the evening as it may cause mild drowsiness. This calculator caps at 5 mg/day; a higher dose for older children comes only from the leaflet/physician, and under-2 use needs physician direction.',
  },
  },
  {
@@ -110,6 +130,8 @@ export const PEDIATRIC_SUSPENSIONS: PediatricSuspension[] = [
  tradeName: { ar: 'أوجمنتين 457 مجم شراب معلق (Augmentin 457)', en: 'Augmentin 457mg/5ml Suspension'},
  genericName: { ar: 'أموكسيسيلين + كلافولانات (مضاد حيوي)', en: 'Amoxicillin + Clavulanate'},
  concentrationMgPer5ml: 457,
+ basisMgPer5ml: 400,
+ basisNote: { ar: 'الحساب على مكوّن الأموكسيسيلين 400 مجم/5 مل فقط (الرقم 457 هو مجموع الأموكسيسيلين + الكلافولانات)', en: 'Calculated on the amoxicillin component 400 mg/5 mL only (457 is amoxicillin + clavulanate total)' },
  mgPerMl: 80,
  standardDoseMgPerKgPerDay: 45,
  highDoseMgPerKgPerDay: 90,
@@ -132,6 +154,8 @@ export const PEDIATRIC_SUSPENSIONS: PediatricSuspension[] = [
  tradeName: { ar: 'كيورام 457 مجم شراب معلق (Curam 457)', en: 'Curam 457mg/5ml Suspension'},
  genericName: { ar: 'أموكسيسيلين + كلافولانات (مضاد حيوي)', en: 'Amoxicillin + Clavulanate'},
  concentrationMgPer5ml: 457,
+ basisMgPer5ml: 400,
+ basisNote: { ar: 'الحساب على مكوّن الأموكسيسيلين 400 مجم/5 مل فقط (الرقم 457 هو مجموع الأموكسيسيلين + الكلافولانات)', en: 'Calculated on the amoxicillin component 400 mg/5 mL only (457 is amoxicillin + clavulanate total)' },
  mgPerMl: 80,
  standardDoseMgPerKgPerDay: 45,
  highDoseMgPerKgPerDay: 90,
@@ -154,6 +178,8 @@ export const PEDIATRIC_SUSPENSIONS: PediatricSuspension[] = [
  tradeName: { ar: 'هاي بيوتك 457 مجم شراب معلق (Hibiotic 457)', en: 'Hibiotic 457mg/5ml Suspension'},
  genericName: { ar: 'أموكسيسيلين + كلافولانات (مضاد حيوي)', en: 'Amoxicillin + Clavulanate'},
  concentrationMgPer5ml: 457,
+ basisMgPer5ml: 400,
+ basisNote: { ar: 'الحساب على مكوّن الأموكسيسيلين 400 مجم/5 مل فقط (الرقم 457 هو مجموع الأموكسيسيلين + الكلافولانات)', en: 'Calculated on the amoxicillin component 400 mg/5 mL only (457 is amoxicillin + clavulanate total)' },
  mgPerMl: 80,
  standardDoseMgPerKgPerDay: 45,
  highDoseMgPerKgPerDay: 90,
@@ -176,6 +202,8 @@ export const PEDIATRIC_SUSPENSIONS: PediatricSuspension[] = [
  tradeName: { ar: 'أوجمنتين 228 مجم شراب معلق (Augmentin 228)', en: 'Augmentin 228mg/5ml Suspension'},
  genericName: { ar: 'أموكسيسيلين + كلافولانات', en: 'Amoxicillin + Clavulanate'},
  concentrationMgPer5ml: 228,
+ basisMgPer5ml: 200,
+ basisNote: { ar: 'الحساب على مكوّن الأموكسيسيلين 200 مجم/5 مل فقط (الرقم 228 هو مجموع الأموكسيسيلين + الكلافولانات)', en: 'Calculated on the amoxicillin component 200 mg/5 mL only (228 is amoxicillin + clavulanate total)' },
  mgPerMl: 40,
  standardDoseMgPerKgPerDay: 45,
  highDoseMgPerKgPerDay: 90,
@@ -200,6 +228,7 @@ export const PEDIATRIC_SUSPENSIONS: PediatricSuspension[] = [
  concentrationMgPer5ml: 200,
  mgPerMl: 40,
  standardDoseMgPerKgPerDay: 10,
+ maxMgPerDay: 500,
  dosesPerDay: 1,
  frequencyHours: 24,
  shelfLifeDays: 10,
@@ -221,6 +250,7 @@ export const PEDIATRIC_SUSPENSIONS: PediatricSuspension[] = [
  concentrationMgPer5ml: 100,
  mgPerMl: 20,
  standardDoseMgPerKgPerDay: 8,
+ maxMgPerDay: 400,
  dosesPerDay: 1,
  frequencyHours: 24,
  shelfLifeDays: 14,

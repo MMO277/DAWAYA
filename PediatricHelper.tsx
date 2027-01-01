@@ -10,6 +10,8 @@ import {
   RECONSTITUTION_STEPS,
   PediatricSuspension,
 } from './pediatricData';
+import PediatricForms from './PediatricForms';
+import { oralDose } from './pediatricDoseCore.mjs';
 import {
   searchDawayaIndex,
   useDawayaDrugDatabase,
@@ -125,7 +127,7 @@ export default function PediatricHelper() {
     if (!q) return [];
     return searchDawayaIndex(indexItems, { query: `${q}`}, isAr)
       .filter((it) =>
-        /syrup|susp|drop|ped|شراب|معلق|نقط|أطفال/i.test(`${it.n} ${it.a} ${it.f}`)
+        /syrup|susp|drop|ped|injection|vial|suppositor|tablet|شراب|معلق|نقط|أطفال|حقن|فيال|لبوس|أقراص/i.test(`${it.n} ${it.a} ${it.f}`)
       )
       .slice(0, 8);
   }, [pedQuery, indexItems, isAr]);
@@ -156,15 +158,21 @@ export default function PediatricHelper() {
   const maxMgPerKgPerDay = selectedMed
     ? selectedMed.highDoseMgPerKgPerDay || selectedMed.standardDoseMgPerKgPerDay
     : 0;
-  const maxMgPerDay = Math.round(weightKg * maxMgPerKgPerDay * 10) / 10;
-
-  const totalMgPerDay = Math.round(weightKg * doseMgPerKg * 10) / 10;
-  const singleDoseMg = selectedMed
-    ? Math.round((totalMgPerDay / selectedMed.dosesPerDay) * 10) / 10
+  const effectiveDosesPerDay = selectedMed
+    ? (useHighDose && selectedMed.highDosesPerDay ? selectedMed.highDosesPerDay : selectedMed.dosesPerDay)
     : 0;
-  const singleDoseMl = selectedMed
-    ? Math.round((singleDoseMg / selectedMed.mgPerMl) * 10) / 10
+  const effectiveFrequencyHours = selectedMed
+    ? (useHighDose && selectedMed.highFrequencyHours ? selectedMed.highFrequencyHours : selectedMed.frequencyHours)
     : 0;
+  const oral = selectedMed ? oralDose({
+    weightKg, mgPerKgPerDay: doseMgPerKg, dosesPerDay: effectiveDosesPerDay,
+    mgPerMl: selectedMed.mgPerMl, maxSingleMgPerKg: selectedMed.maxSingleMgPerKg,
+    maxMgPerDay: selectedMed.maxMgPerDay,
+  }) : null;
+  const maxMgPerDay = Math.round(Math.min(weightKg * maxMgPerKgPerDay, selectedMed?.maxMgPerDay || Infinity) * 10) / 10;
+  const totalMgPerDay = oral?.totalMgPerDay || 0;
+  const singleDoseMg = oral?.deliveredMg || 0;
+  const singleDoseMl = oral?.syringeMl || 0;
 
   // Calculate expiration date
   const [reYear, reMonth, reDay] = reconstitutedDate.split('-').map(Number);
@@ -183,8 +191,8 @@ export default function PediatricHelper() {
         <h1>
  {' '}
           {isAr
-            ? 'حاسبة ودليل جرعات أدوية وشراب الأطفال الشامل (خافض الحرارة، الحساسية، والمضادات)'
-            : 'Comprehensive Pediatric Syrup & Suspension Dosing Helper'}
+            ? 'حاسبة جرعات الأطفال الشاملة: شراب وحقن ولبوس ونقط وأقراص'
+            : 'Comprehensive Pediatric Dosing: Syrup, Injections, Suppositories, Drops & Tablets'}
         </h1>
         <p className="muted">
           {isAr
@@ -261,10 +269,10 @@ export default function PediatricHelper() {
           </div>
           {selectedMed && (
             <span className="cat-pill safe">
-              {selectedMed.dosesPerDay}{' '}
+              {effectiveDosesPerDay}{' '}
               {isAr
-                ? `مرات يومياً (كل ${selectedMed.frequencyHours} ساعة)`
-                : `times daily (every ${selectedMed.frequencyHours}h)`}
+                ? `مرات يومياً (كل ${effectiveFrequencyHours} ساعة)`
+                : `times daily (every ${effectiveFrequencyHours}h)`}
             </span>
           )}
         </div>
@@ -342,8 +350,8 @@ export default function PediatricHelper() {
             />
             <span>
               {isAr
-                ? `أؤكد إن وزن الطفل الحالي ${weightValid ? weightKg : '—'} كجم، وإن الزجاجة اللي في إيدي هي ${pick(selectedMed.tradeName, lang)} بتركيز ${selectedMed.concentrationMgPer5ml} مجم/5 مل. فاهم إن النتيجة حساب مساعد ومش بديل عن توجيه طبيب الأطفال أو الصيدلي.`
-                : `I confirm the child's current weight is ${weightValid ? weightKg : '—'} kg and the bottle in my hand is ${pick(selectedMed.tradeName, lang)} at ${selectedMed.concentrationMgPer5ml} mg/5 mL. I understand this is a calculation aid, not a substitute for a pediatrician's or pharmacist's direction.`}
+                ? `أؤكد إن وزن الطفل الحالي ${weightValid ? weightKg : '—'} كجم، وإن الزجاجة اللي في إيدي هي ${pick(selectedMed.tradeName, lang)} بتركيز ${selectedMed.concentrationMgPer5ml} مجم/5 مل${selectedMed.basisNote ? ` (${pick(selectedMed.basisNote, lang)})` : ''}. فاهم إن النتيجة حساب مساعد ومش بديل عن توجيه طبيب الأطفال أو الصيدلي.`
+                : `I confirm the child's current weight is ${weightValid ? weightKg : '—'} kg and the bottle in my hand is ${pick(selectedMed.tradeName, lang)} at ${selectedMed.concentrationMgPer5ml} mg/5 mL${selectedMed.basisNote ? ` (${pick(selectedMed.basisNote, lang)})` : ''}. I understand this is a calculation aid, not a substitute for a pediatrician's or pharmacist's direction.`}
             </span>
           </label>
         )}
@@ -375,7 +383,7 @@ export default function PediatricHelper() {
               <span className="kpi-sub">{isAr ? 'الجرعة في المرة الواحدة بالسيرنجة': 'Single Dose Volume'}</span>
               <span className="kpi-main">{singleDoseMl} <small>{isAr ? 'مل (سنتي)': 'ml'}</small></span>
               <span className="kpi-freq">
-                {isAr ? `كل ${selectedMed.frequencyHours} ساعة`: `Every ${selectedMed.frequencyHours} hours`}
+                {isAr ? `كل ${effectiveFrequencyHours} ساعة`: `Every ${effectiveFrequencyHours} hours`}
               </span>
             </div>
 
@@ -410,6 +418,8 @@ export default function PediatricHelper() {
               : `Calculator daily maximum at ${weightKg} kg: ${maxMgPerDay} mg/day (${maxMgPerKgPerDay} mg/kg/day) — never exceed it, and count any dose from another product with the same ingredient toward it. If fever/symptoms persist, or the child is under 3 months, see a pediatrician before any dose.`}
           </div>
 
+          {selectedMed.basisNote && <p className="small" style={{ fontWeight: 800 }}>{pick(selectedMed.basisNote, lang)}</p>}
+          {oral?.capped && <p className="small" style={{ fontWeight: 800 }}>{isAr ? 'النتيجة واقفة عند سقف أمان الحاسبة (جرعة مفردة/يوم) ومش هتزيد عنه.' : 'Result is held at the calculator safety cap (single/daily) and will not exceed it.'}</p>}
           <VisualDosingSyringe doseMl={singleDoseMl} isAr={isAr} />
 
           {/* 1-Tap WhatsApp Mother Dose Button */}
@@ -417,8 +427,8 @@ export default function PediatricHelper() {
             <a
               href={`https://wa.me/?text=${encodeURIComponent(
                 isAr
- ? `جرعة ${pick(selectedMed.tradeName, lang)} للطفل (وزن ${weightInput} كجم):\n• الجرعة بالسيرنجة: ${singleDoseMl} مل (سنتي) كل ${selectedMed.frequencyHours} ساعات عند اللزوم.\n• التركيز: ${selectedMed.concentrationMgPer5ml} مجم/5مل (${pick(selectedMed.genericName, lang)}).\n• الحد الأقصى اليومي: ${maxMgPerDay} مجم/يوم — ما تتجاوزهوش، وانتبهي لتكرار نفس المادة في منتجات تانية.\n• نصيحة: ${pick(selectedMed.specialNursingTip, lang)}\n• راجعي طبيب الأطفال أو الصيدلي قبل الإعطاء.\n منصة دوايا: https://dawaya.online/#/pediatric-helper`
- : `Dose for ${pick(selectedMed.tradeName, lang)} (Weight: ${weightInput} kg):\n• Syringe Dose: ${singleDoseMl} mL every ${selectedMed.frequencyHours}h as needed.\n• Strength: ${selectedMed.concentrationMgPer5ml} mg/5mL.\n• Daily maximum: ${maxMgPerDay} mg/day — do not exceed; watch for the same ingredient in other products.\n• Tip: ${pick(selectedMed.specialNursingTip, lang)}\n• Check with a pediatrician or pharmacist before giving.\n DAWAYA: https://dawaya.online/#/pediatric-helper`
+ ? `جرعة ${pick(selectedMed.tradeName, lang)} للطفل (وزن ${weightInput} كجم):\n• الجرعة بالسيرنجة: ${singleDoseMl} مل (سنتي) كل ${effectiveFrequencyHours} ساعات عند اللزوم.\n• التركيز: ${selectedMed.concentrationMgPer5ml} مجم/5مل (${pick(selectedMed.genericName, lang)}).\n• الحد الأقصى اليومي: ${maxMgPerDay} مجم/يوم — ما تتجاوزهوش، وانتبهي لتكرار نفس المادة في منتجات تانية.\n• نصيحة: ${pick(selectedMed.specialNursingTip, lang)}\n• راجعي طبيب الأطفال أو الصيدلي قبل الإعطاء.\n منصة دوايا: https://dawaya.online/#/pediatric-helper`
+ : `Dose for ${pick(selectedMed.tradeName, lang)} (Weight: ${weightInput} kg):\n• Syringe Dose: ${singleDoseMl} mL every ${effectiveFrequencyHours}h as needed.\n• Strength: ${selectedMed.concentrationMgPer5ml} mg/5mL.\n• Daily maximum: ${maxMgPerDay} mg/day — do not exceed; watch for the same ingredient in other products.\n• Tip: ${pick(selectedMed.specialNursingTip, lang)}\n• Check with a pediatrician or pharmacist before giving.\n DAWAYA: https://dawaya.online/#/pediatric-helper`
               )}`}
               target="_blank"
               rel="noopener noreferrer"
@@ -437,6 +447,8 @@ export default function PediatricHelper() {
         )}
       </section>
 
+
+      <PediatricForms isAr={isAr} weightKg={weightValid ? weightKg : 0} />
 
       {/* Egyptian Antipyretic Safety Guide Card */}
       <section className="card stack"style={{ borderInlineStart: '4px solid #84301A'}}>
