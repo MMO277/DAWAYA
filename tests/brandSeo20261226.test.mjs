@@ -18,7 +18,7 @@ test('one stable brand name across title, H1, social and structured data', () =>
 test('organization graph is consistent and makes no sales claims', () => {
   const shell = read('functions/_seo/shell.js');
   assert.ok(shell.includes("name: 'دوايا'"));
-  assert.ok(shell.includes("alternateName: ['DAWAYA', 'دوايا | DAWAYA']"));
+  assert.ok(shell.includes("alternateName: ['DAWAYA', 'دوايا | DAWAYA', 'منصة دوايا', 'دوايا مصر', 'دوايا أونلاين']"));
   assert.ok(shell.includes('ethicsPolicy'));
   assert.ok(!shell.includes('بالذكاء الاصطناعي'));
   const llms = read('public/llms.txt');

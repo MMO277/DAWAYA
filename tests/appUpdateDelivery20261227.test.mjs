@@ -32,5 +32,5 @@ test('blocked updater checks retry; resume rechecks; commerce closed', () => {
   assert.ok((updater.match(/scheduleRetry\(/g) || []).length >= 4);
   assert.ok(updater.includes('visibilitychange'));
   assert.ok(read('dawayaCommerceStore.ts').includes('acceptingOrders: false'));
-  assert.ok(read('functions/[[path]].js').includes('family-link-v92'));
+  assert.ok(read('functions/[[path]].js').includes('arabic-seo'));
 });

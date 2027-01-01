@@ -369,7 +369,7 @@ async function handleRequest(context) {
       publisher: { '@id': `${origin}/#organization` },
       audience: {
         '@type': 'PeopleAudience',
-        geographicArea: { '@type': 'Country', name: 'Egypt' },
+        geographicArea: { '@type': 'Country', name: 'مصر', identifier: 'EG' },
       },
     };
     if (!NON_MEDICAL.has(canonicalPath)) webPage.specialty = 'PharmacySpecialty';
@@ -475,7 +475,7 @@ async function handleRequest(context) {
 const EDGE_CACHED_AT = 'x-dawaya-cached-at';
 // Bump on any deploy that changes SSR HTML/schema for edge-cached routes:
 // entries stored under the old version are never matched again.
-const EDGE_CACHE_VERSION = '2026-12-29-family-link-v92';
+const EDGE_CACHE_VERSION = '2027-01-01-arabic-seo';
 const TRACKING_PARAMS = ['fbclid', 'gclid', 'msclkid'];
 
 function isEdgeCacheablePath(path) {

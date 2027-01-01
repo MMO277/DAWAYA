@@ -36,7 +36,7 @@ test('Function HTML policy: shell no edge copy, medicine 60s never-stale', () =>
   assert.ok(!/stale-while-revalidate=\d/.test(fn), 'no HTML SWR directive');
   // Edge Cache API entries orphaned by the version bump, and no-cache
   // requests bypass the stored copy synchronously.
-  assert.ok(fn.includes("EDGE_CACHE_VERSION = '2026-12-29-family-link-v92'"));
+  assert.ok(fn.includes("EDGE_CACHE_VERSION = '2027-01-01-arabic-seo'"));
   assert.ok(fn.includes('/\\b(?:no-cache|no-store)\\b/.test(requestCacheControl)'));
 });
 

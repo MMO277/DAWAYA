@@ -55,7 +55,7 @@ export function siteGraph(origin = SITE_ORIGIN) {
       '@type': 'Organization',
       '@id': ORG_ID,
       name: 'دوايا',
-      alternateName: ['DAWAYA', 'دوايا | DAWAYA'],
+      alternateName: ['DAWAYA', 'دوايا | DAWAYA', 'منصة دوايا', 'دوايا مصر', 'دوايا أونلاين'],
       url: `${origin}/`,
       logo: {
         '@type': 'ImageObject',
@@ -66,15 +66,16 @@ export function siteGraph(origin = SITE_ORIGIN) {
       image: `${origin}/og-image.png`,
       description:
         'منصة دوايا الرقمية للرعاية الصحية والأمان الدوائي في مصر: قاعدة بيانات 26,572 مستحضراً دوائياً بأسعارها، البدائل بنفس المادة الفعالة، وفحص التداخلات الدوائية، مع حالة تحقق ظاهرة لكل مستحضر.',
-      areaServed: { '@type': 'Country', name: 'Egypt', identifier: 'EG' },
+      areaServed: { '@type': 'Country', name: 'مصر', identifier: 'EG' },
       knowsLanguage: ['ar', 'en'],
       knowsAbout: [
+        'أسعار الأدوية في مصر',
+        'بدائل الأدوية بنفس المادة الفعالة',
+        'التداخلات الدوائية',
+        'قراءة الروشتة',
+        'سلامة الدواء',
         'Medication safety',
         'Drug interactions',
-        'Egyptian pharmaceutical prices',
-        'Drug alternatives and therapeutic substitution',
-        'Prescription reading',
-        'Chronic disease nutrition',
       ],
       contactPoint: {
         '@type': 'ContactPoint',
@@ -92,8 +93,8 @@ export function siteGraph(origin = SITE_ORIGIN) {
       '@id': SITE_ID,
       url: `${origin}/`,
       name: 'دوايا',
-      alternateName: ['DAWAYA', 'دوايا | DAWAYA'],
-      inLanguage: 'ar',
+      alternateName: ['DAWAYA', 'دوايا | DAWAYA', 'منصة دوايا', 'دوايا مصر', 'دوايا أونلاين'],
+      inLanguage: 'ar-EG',
       publisher: { '@id': ORG_ID },
       // The app's medicine search reads ?q=, so this is a URL that actually works.
       potentialAction: {
