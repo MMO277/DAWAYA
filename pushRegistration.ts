@@ -464,3 +464,52 @@ export function notifyChatPush(
   // and the server verifies against the stored last message.
   window.setTimeout(() => { void postJson(user, '/api/push/notify', body); }, 2500);
 }
+
+async function postJsonData(
+  user: PushUser, path: string, body: unknown,
+): Promise<Record<string, unknown> | null> {
+  try {
+    if (!user?.uid || typeof user.getIdToken !== 'function') return null;
+    const idToken = await user.getIdToken();
+    if (!idToken) return null;
+    const resp = await fetch(path, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json', Authorization: `Bearer ${idToken}` },
+      body: JSON.stringify(body),
+    });
+    const data = await resp.json().catch(() => null) as Record<string, unknown> | null;
+    return data && typeof data === 'object' ? { ...data, _status: resp.status } : null;
+  } catch {
+    return null;
+  }
+}
+
+/**
+ * Occasion-greeting consent (Eid/Ramadan) — separate from order/dose
+ * alerts, off by default, only ever set by the user's own tap.
+ */
+export async function getBroadcastOptIn(user: PushUser | null | undefined): Promise<boolean> {
+  if (!user?.uid) return false;
+  const data = await postJsonData(user, '/api/push/broadcast-optin', {});
+  return data?.ok === true && data.optIn === true;
+}
+
+export async function setBroadcastOptIn(
+  user: PushUser | null | undefined, optIn: boolean,
+): Promise<boolean> {
+  if (!user?.uid) return false;
+  const data = await postJsonData(user, '/api/push/broadcast-optin', { optIn });
+  return data?.ok === true && data.optIn === optIn;
+}
+
+/** Owner/admin broadcast control: preview counts, test to self, then send. */
+export async function adminPushBroadcast(
+  user: PushUser | null | undefined,
+  body: {
+    action: 'preview' | 'test' | 'send';
+    title: string; body: string; path: string; occasion: string; confirm?: string;
+  },
+): Promise<Record<string, unknown> | null> {
+  if (!user?.uid) return null;
+  return postJsonData(user, '/api/admin/push-broadcast', body);
+}

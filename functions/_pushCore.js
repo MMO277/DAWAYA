@@ -1282,3 +1282,220 @@ export async function handlePushSweep(context, fetchFn = fetch) {
     return json({ ok: false, error: status === 429 ? 'RATE_LIMITED' : 'PUSH_UNAVAILABLE' }, status);
   }
 }
+
+/* ---------------- occasion broadcast (Eid/Ramadan greetings) ----------------
+ * Separate, explicit opt-in: enabling order/dose alerts is NOT consent
+ * for greetings. Only users who turned on «إشعارات التهنئة والمناسبات»
+ * (pushDevices/{uid}.broadcastOptIn === true) ever receive a broadcast,
+ * on patient-app devices only. Owner/admin only, preview + test-to-self
+ * first, one broadcast per occasion id (create-only claim + per-user
+ * dedupe), at most one broadcast every 7 days, full audit record in
+ * pushBroadcasts/{occasion}. No chat/Rx/order data is involved.
+ */
+export const BROADCAST_MIN_INTERVAL_MS = 7 * 24 * 60 * 60 * 1000;
+export const BROADCAST_RECIPIENT_CAP = 1000;
+export const BROADCAST_TEMPLATES = {
+  ramadan: {
+    title: 'رمضان كريم من دوايا 🌙',
+    body: 'كل سنة وانت طيب. دوايا تتمنى لك شهرًا مباركًا وصحة دايمة.',
+    path: '/',
+  },
+  'eid-fitr': {
+    title: 'عيد فطر مبارك من دوايا 🌙',
+    body: 'كل سنة وانت طيب. دوايا تتمنى لك عيدًا سعيدًا وصحة دايمة.',
+    path: '/',
+  },
+  'eid-adha': {
+    title: 'عيد أضحى مبارك من دوايا 🌙',
+    body: 'كل سنة وانت طيب. دوايا تتمنى لك عيدًا سعيدًا وصحة دايمة.',
+    path: '/',
+  },
+};
+const BROADCAST_PATHS = new Set(['/', '/medicines', '/tracker', '/account', '/games']);
+const BROADCAST_ADMIN_ROLES = new Set(['admin', 'super_admin', 'owner']);
+
+export function validateBroadcastBody(body) {
+  if (!isMap(body)) return null;
+  if (Object.keys(body).some((k) => !['action', 'title', 'body', 'path', 'occasion', 'confirm'].includes(k)))
+    return null;
+  const action = body.action;
+  if (!['preview', 'test', 'send'].includes(action)) return null;
+  const title = typeof body.title === 'string' ? body.title.trim() : '';
+  const text = typeof body.body === 'string' ? body.body.trim() : '';
+  if (title.length < 3 || title.length > 60) return null;
+  if (text.length < 3 || text.length > 180) return null;
+  // No links/phone numbers in greetings: internal path only, no spam bait.
+  if (/https?:|www\.|\b\d{7,}\b/i.test(`${title} ${text}`)) return null;
+  const path = body.path === undefined ? '/' : body.path;
+  if (!BROADCAST_PATHS.has(path)) return null;
+  const occasion = typeof body.occasion === 'string' ? body.occasion.trim() : '';
+  if (!/^[a-z0-9][a-z0-9-]{2,40}$/.test(occasion)) return null;
+  if (action === 'send' && body.confirm !== 'SEND') return null;
+  return { action, title, body: text, path, occasion };
+}
+
+export function validateBroadcastOptInBody(body) {
+  if (!isMap(body)) return null;
+  if (Object.keys(body).some((k) => k !== 'optIn')) return null;
+  if (body.optIn !== undefined && typeof body.optIn !== 'boolean') return null;
+  return { optIn: body.optIn };
+}
+
+/** Live patient-app devices in one pushDevices doc. */
+export function countLivePatientDevices(data, now = Date.now()) {
+  const tokensMap = isMap(data?.tokens) ? data.tokens : {};
+  return Object.values(tokensMap).filter((v) => isMap(v)
+    && now - Number(v.updatedAt || 0) <= PUSH_TOKEN_MAX_AGE_MS
+    && tokenMatchesAudience(v, 'patient')
+    && (entryKind(v) === 'webpush'
+      ? Boolean(validateWebPushSubscription(v.subscription))
+      : typeof v.token === 'string' && v.token.length >= 20)).length;
+}
+
+async function broadcastAudience(fs, now) {
+  const rows = await fs.runQuery({
+    from: [{ collectionId: 'pushDevices' }],
+    where: {
+      fieldFilter: {
+        field: { fieldPath: 'broadcastOptIn' }, op: 'EQUAL',
+        value: { booleanValue: true },
+      },
+    },
+    limit: BROADCAST_RECIPIENT_CAP,
+  });
+  const recipients = rows
+    .map((row) => ({ uid: row.id, devices: countLivePatientDevices(row.data, now) }))
+    .filter((r) => r.devices > 0);
+  return {
+    recipients,
+    optedInUsers: rows.length,
+    reachableUsers: recipients.length,
+    reachableDevices: recipients.reduce((sum, r) => sum + r.devices, 0),
+    capped: rows.length >= BROADCAST_RECIPIENT_CAP,
+  };
+}
+
+/** POST /api/push/broadcast-optin { optIn?: boolean } — read/set own consent. */
+export async function handlePushBroadcastOptIn(context, fetchFn = fetch) {
+  const headers = corsHeaders(context.request, context.env || {});
+  try {
+    const ctx = await authedContext(context, fetchFn);
+    if (ctx.error) return reply({ ok: false, error: ctx.error[1] }, ctx.error[0], headers);
+    enforceRateLimit(`push-broadcast-optin:${ctx.uid}`, 30);
+    const input = validateBroadcastOptInBody(ctx.body);
+    if (!input) return reply({ ok: false, error: 'INVALID_INPUT' }, 400, headers);
+    const fs = await makeFs(context.env, ctx.projectId, ctx.sa, fetchFn);
+    if (input.optIn === undefined) {
+      const doc = await fs.get(`pushDevices/${encodeURIComponent(ctx.uid)}`);
+      return reply({ ok: true, optIn: doc?.data?.broadcastOptIn === true }, 200, headers);
+    }
+    const now = Date.now();
+    await fs.patch(`pushDevices/${encodeURIComponent(ctx.uid)}`,
+      { broadcastOptIn: input.optIn, broadcastOptInAt: now },
+      ['broadcastOptIn', 'broadcastOptInAt']);
+    return reply({ ok: true, optIn: input.optIn }, 200, headers);
+  } catch (e) {
+    const status = e?.status === 429 ? 429 : e?.status === 401 ? 401 : 503;
+    return reply({ ok: false, error: status === 429 ? 'RATE_LIMITED' : 'PUSH_UNAVAILABLE' }, status, headers);
+  }
+}
+
+/**
+ * POST /api/admin/push-broadcast { action, title, body, path?, occasion, confirm? }
+ * preview = audience counts only; test = send to the admin's own devices;
+ * send = claim the occasion once and deliver to opted-in users only.
+ */
+export async function handlePushBroadcast(context, fetchFn = fetch) {
+  const headers = corsHeaders(context.request, context.env || {});
+  try {
+    const ctx = await authedContext(context, fetchFn);
+    if (ctx.error) return reply({ ok: false, error: ctx.error[1] }, ctx.error[0], headers);
+    enforceRateLimit(`push-broadcast:${ctx.uid}`, 20);
+    const input = validateBroadcastBody(ctx.body);
+    if (!input) return reply({ ok: false, error: 'INVALID_INPUT' }, 400, headers);
+    const fs = await makeFs(context.env, ctx.projectId, ctx.sa, fetchFn);
+    const roleDoc = await fs.get(`roles/${encodeURIComponent(ctx.uid)}`);
+    if (!BROADCAST_ADMIN_ROLES.has(String(roleDoc?.data?.role || ''))
+        || roleDoc?.data?.active === false)
+      return reply({ ok: false, error: 'FORBIDDEN' }, 403, headers);
+    const now = Date.now();
+    const notification = {
+      title: input.title, body: input.body, path: input.path,
+      tag: `dawaya-broadcast-${input.occasion}`, kind: 'broadcast',
+      ttlSeconds: 3 * 24 * 60 * 60,
+    };
+
+    if (input.action === 'test') {
+      const result = await sendPushToUser({
+        env: context.env, uid: ctx.uid, notification, fetchFn, now,
+        dedupeKey: `broadcast-test:${input.occasion}:${now}`,
+      });
+      return reply({ ok: true, action: 'test', sent: result.sent || 0,
+        skipped: result.skipped || '' }, 200, headers);
+    }
+
+    const audience = await broadcastAudience(fs, now);
+    const lastRows = await fs.runQuery({
+      from: [{ collectionId: 'pushBroadcasts' }],
+      orderBy: [{ field: { fieldPath: 'sentAt' }, direction: 'DESCENDING' }],
+      limit: 1,
+    }).catch(() => []);
+    const lastSentAt = Number(lastRows[0]?.data?.sentAt || 0);
+    const nextAllowedAt = lastSentAt ? lastSentAt + BROADCAST_MIN_INTERVAL_MS : 0;
+
+    if (input.action === 'preview') {
+      return reply({
+        ok: true, action: 'preview',
+        optedInUsers: audience.optedInUsers,
+        reachableUsers: audience.reachableUsers,
+        reachableDevices: audience.reachableDevices,
+        capped: audience.capped,
+        lastSentAt, nextAllowedAt,
+        templates: BROADCAST_TEMPLATES,
+      }, 200, headers);
+    }
+
+    if (nextAllowedAt && now < nextAllowedAt)
+      return reply({ ok: false, error: 'TOO_SOON', nextAllowedAt }, 429, headers);
+    // Create-only claim: the same occasion can never be broadcast twice,
+    // even if two admins press send together.
+    const claimName = `projects/${ctx.projectId}/databases/(default)/documents/pushBroadcasts/${input.occasion}`;
+    const claim = await fs.commit([{
+      update: {
+        name: claimName,
+        fields: encodeFields({
+          occasion: input.occasion, title: input.title, body: input.body,
+          path: input.path, sentBy: ctx.uid, sentAt: now, status: 'sending',
+          reachableUsers: audience.reachableUsers,
+        }),
+      },
+      currentDocument: { exists: false },
+    }]);
+    if (!claim.ok)
+      return reply({ ok: false, error: 'ALREADY_SENT' }, 409, headers);
+
+    let sentDevices = 0; let sentUsers = 0;
+    const queue = [...audience.recipients];
+    while (queue.length > 0) {
+      const chunk = queue.splice(0, 10);
+      const results = await Promise.all(chunk.map((r) => sendPushToUser({
+        env: context.env, uid: r.uid, notification, fetchFn, now,
+        dedupeKey: `broadcast:${input.occasion}`,
+      }).catch(() => ({ sent: 0 }))));
+      for (const result of results) {
+        sentDevices += result.sent || 0;
+        if ((result.sent || 0) > 0) sentUsers += 1;
+      }
+    }
+    await fs.patch(`pushBroadcasts/${input.occasion}`,
+      { status: 'done', sentUsers, sentDevices, finishedAt: Date.now() },
+      ['status', 'sentUsers', 'sentDevices', 'finishedAt']).catch(() => null);
+    return reply({
+      ok: true, action: 'send', occasion: input.occasion,
+      reachableUsers: audience.reachableUsers, sentUsers, sentDevices,
+    }, 200, headers);
+  } catch (e) {
+    const status = e?.status === 429 ? 429 : e?.status === 401 ? 401 : 503;
+    return reply({ ok: false, error: status === 429 ? 'RATE_LIMITED' : 'PUSH_UNAVAILABLE' }, status, headers);
+  }
+}
