@@ -68,3 +68,6 @@
 
 /stale-asset-recovery.js
   Cache-Control: public, max-age=0, must-revalidate, s-maxage=0
+
+/models/hospital/*
+  Cache-Control: public, max-age=2592000, stale-while-revalidate=86400
