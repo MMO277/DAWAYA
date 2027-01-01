@@ -2,6 +2,7 @@ import * as THREE from 'three';
 import { buildHospitalBuilding } from './openWorldHospitalBuilding';
 import { FloorId, STOREY_HEIGHT } from './openWorldInteriorLayout';
 import { CharacterHandle, placeProp, spawnCharacter } from './openWorldModels';
+import { placeBlenderModel } from './openWorldBlenderModels';
 import { dressHospitalRooms, registerCeilingLamp } from './openWorldRoomKit';
 import {
   EquipmentId,
@@ -443,6 +444,30 @@ export function buildOpenWorldHospitalScene(
     }
   }
 
+  // Blender models replace the primitive workstation furniture in place.
+  const WS_BLENDER: Record<string, { model: string; rotY: number; scale?: number }> = {
+    'nursing_station': { model: 'nursing-station', rotY: Math.PI },
+    'triage_desk': { model: 'triage-desk', rotY: Math.PI },
+    'treatment_table': { model: 'exam-bed', rotY: Math.PI / 2 },
+    'er_supply_cart': { model: 'emergency-cart', rotY: Math.PI },
+    'xray_console': { model: 'xray-machine', rotY: 0 },
+    'lab_analyzer': { model: 'lab-analyzer', rotY: Math.PI },
+    'pharmacy_counter': { model: 'pharmacy-counter-shelves', rotY: Math.PI },
+    'reception_desk': { model: 'reception-desk', rotY: Math.PI },
+    'supply_shelf': { model: 'supply-shelf', rotY: Math.PI },
+  };
+  for (const ws of HOSPITAL_WORKSTATIONS) {
+    const spec = WS_BLENDER[ws.kind];
+    if (!spec) continue;
+    const root = floorRoot(ws.floor ?? 0);
+    const placeholders = root.children.filter(
+      (c) => Math.abs(c.position.x - ws.x) < 0.01 && Math.abs(c.position.z - ws.z) < 0.01,
+    );
+    placeBlenderModel(root, spec.model, {
+      x: ws.x, z: ws.z, rotY: spec.rotY, scale: spec.scale, replaces: placeholders,
+    });
+  }
+
   // Emergency Ambulance Parked at ER Entrance (-14.5, -9.5)
   const ambGroup = new THREE.Group();
   ambGroup.position.set(11.5, 0, 27.5);
@@ -470,6 +495,7 @@ export function buildOpenWorldHospitalScene(
   ambulanceBeaconBlue.position.set(0.55, 2.18, 1.4);
   ambGroup.add(ambBody, ambStripe, ambulanceBeaconRed, ambulanceBeaconBlue);
   scene.add(ambGroup);
+  placeBlenderModel(ambGroup, 'ambulance', { x: 0, z: 0, rotY: Math.PI / 2, replaces: [ambBody, ambStripe] });
   obstacles.push({ floor: 0, minX: 8.6, maxX: 14.4, minZ: 24.6, maxZ: 30.4 });
 
   // Build Interactive Patients with Hospital Beds, IV Poles, Headboards, and Status Beacons
@@ -1081,6 +1107,28 @@ export function buildOpenWorldHospitalScene(
   // Floor finish, skirting, doors, windows, signage, ceiling panels and the
   // bedside kit, so each room reads as a built place rather than a box.
   dressHospitalRooms(floorRoots);
+
+  // Remaining Blender set: combined in-use scenes and props placed in their
+  // rooms, clear of the walking routes. Static characters stand at posts;
+  // animated NPCs keep walking as before.
+  const B = (
+    model: string, floor: FloorId, x: number, z: number, rotY = 0, scale?: number,
+  ) => placeBlenderModel(floorRoot(floor), model, { x, z, rotY, scale });
+  B('patient-bed-patient', 1, -6, -2, Math.PI / 2);
+  B('doctor-with-patient-bed', 1, 6, -2, Math.PI / 2);
+  B('exam-bed-patient', 0, -19.5, 14.5, Math.PI / 2);
+  B('wheelchair-patient', 0, -4.5, 18.5, Math.PI);
+  B('nurse-pushing-wheelchair-patient', 0, 3.5, 18.5, Math.PI);
+  B('wheelchair', 0, -7.5, 18.5, Math.PI);
+  B('patient-bed', 1, -6, 3, Math.PI / 2);
+  B('iv-stand', 1, -4.6, -3.2);
+  B('vital-monitor', 1, 7.6, -3.2, Math.PI);
+  B('vitals-kit-bag', 0, -10.4, 11.4);
+  B('nurse', 1, -2.4, 15.4, Math.PI);
+  B('doctor', 0, -11, 16.8, Math.PI);
+  B('patient', 0, 6.5, 15, Math.PI);
+  // Entrance facade model outside, scaled as a wayfinding landmark.
+  placeBlenderModel(scene, 'hospital-building', { x: -17, z: 31, rotY: Math.PI, scale: 0.55 });
 
   return {
     scene,
