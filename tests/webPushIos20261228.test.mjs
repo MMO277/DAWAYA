@@ -636,6 +636,6 @@ test('download page: iPhone section covers both apps, SW bumped to v92', () => {
   assert.ok(sw.includes('safeNotificationPath'));
   // FCM-scoped worker remains for the web fallback.
   assert.ok(read('public/firebase-messaging-sw.js').includes("addEventListener('push'"));
-  assert.ok(read('functions/[[path]].js').includes('family-link-v92'));
+  assert.ok(read('functions/[[path]].js').includes('arabic-seo'));
   assert.ok(read('functions/api/push/reminders.js').includes('handlePushReminderSync'));
 });
