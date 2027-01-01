@@ -1,7 +1,7 @@
 // iPhone/standard Web Push (2026-12-28): RFC 8291 encryption vector,
 // RFC 8292 VAPID, endpoint allowlist (anti-SSRF), private subscription
 // registration, FCM + Web Push side-by-side send with dead-device prune,
-// generic medicine-time reminders, iPhone download guidance, SW v94.
+// generic medicine-time reminders, iPhone download guidance, SW v95.
 // No real iPhone claim: everything here is mocked/unit-level.
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
@@ -619,7 +619,7 @@ test('client: user-gesture enable, iOS home-screen guidance, settings entry', ()
   assert.ok(alerts.includes('enableWebPushNotifications(user)'));
 });
 
-test('download page: iPhone section covers both apps, SW bumped to v94', () => {
+test('download page: iPhone section covers both apps, SW bumped to v95', () => {
   const page = read('DownloadPage.tsx');
   assert.ok(page.includes('عندك آيفون أو آيباد؟'));
   assert.ok(page.includes('dawaya.online لتطبيق دوايا'));
@@ -628,8 +628,8 @@ test('download page: iPhone section covers both apps, SW bumped to v94', () => {
   assert.ok(page.includes('16.4'));
   assert.ok(page.includes('حسابي'));
   const sw = read('public/sw.js');
-  assert.ok(sw.includes('static-v94') && sw.includes('shell-v94'));
-  assert.ok(sw.includes('__dawaya-reloaded-for-v94'));
+  assert.ok(sw.includes('static-v95') && sw.includes('shell-v95'));
+  assert.ok(sw.includes('__dawaya-reloaded-for-v95'));
   assert.ok(sw.includes("addEventListener('push'"));
   assert.ok(sw.includes("addEventListener('notificationclick'"));
   assert.ok(sw.includes("addEventListener('pushsubscriptionchange'"));

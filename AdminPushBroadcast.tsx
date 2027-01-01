@@ -2,11 +2,11 @@ import React, { useState } from 'react';
 import { adminPushBroadcast } from './pushRegistration';
 
 /**
- * Owner/admin occasion broadcast (Eid/Ramadan greetings).
+ * Owner/admin general broadcast: any title/body/internal page.
  * Flow is preview-first: see how many opted-in users/devices would get
  * it, send a test to your own phone, then confirm the real send.
- * Server enforces: opted-in users only, one send per occasion,
- * at most one broadcast every 7 days.
+ * Server enforces: general-opt-in users only, one send per message id,
+ * at most one every 24 hours and three every 7 days.
  */
 const TEMPLATES = [
   {
@@ -27,7 +27,23 @@ const TEMPLATES = [
     title: 'عيد أضحى مبارك من دوايا 🌙',
     body: 'كل سنة وانت طيب. دوايا تتمنى لك عيدًا سعيدًا وصحة دايمة.',
   },
+  {
+    id: 'update',
+    label: 'تحديث',
+    title: 'جديد في دوايا',
+    body: 'فيه تحديث جديد في دوايا، افتح التطبيق وشوفه.',
+  },
+  { id: 'custom', label: 'رسالة حرة', title: '', body: '' },
 ] as const;
+const PATHS = [
+  { value: '/', label: 'الرئيسية' },
+  { value: '/medicines', label: 'الأدوية' },
+  { value: '/tracker', label: 'مواعيدي' },
+  { value: '/account', label: 'حسابي' },
+  { value: '/games', label: 'الألعاب' },
+] as const;
+const newMessageId = () =>
+  `msg-${Date.now().toString(36)}-${Math.random().toString(36).slice(2, 8)}`;
 
 export default function AdminPushBroadcast({
   user,
@@ -36,11 +52,11 @@ export default function AdminPushBroadcast({
   user: { uid: string; getIdToken?: () => Promise<string> } | null | undefined;
   isAr: boolean;
 }) {
-  const year = new Date().getFullYear();
-  const [templateId, setTemplateId] = useState<string>('ramadan');
-  const [title, setTitle] = useState<string>(TEMPLATES[0].title);
-  const [body, setBody] = useState<string>(TEMPLATES[0].body);
-  const [occasion, setOccasion] = useState<string>(`ramadan-${year}`);
+  const [templateId, setTemplateId] = useState<string>('custom');
+  const [title, setTitle] = useState<string>('');
+  const [body, setBody] = useState<string>('');
+  const [occasion, setOccasion] = useState<string>(newMessageId);
+  const [path, setPath] = useState<string>('/');
   const [busy, setBusy] = useState('');
   const [status, setStatus] = useState('');
   const [preview, setPreview] = useState<Record<string, unknown> | null>(null);
@@ -51,7 +67,7 @@ export default function AdminPushBroadcast({
     setTemplateId(id);
     setTitle(t.title);
     setBody(t.body);
-    setOccasion(`${id}-${year}`);
+    setOccasion(newMessageId());
     setPreview(null);
     setStatus('');
   };
@@ -59,13 +75,13 @@ export default function AdminPushBroadcast({
   const run = async (action: 'preview' | 'test' | 'send') => {
     if (busy || !user?.uid) return;
     if (action === 'send' && !window.confirm(isAr
-      ? `هيتبعت الإشعار ده للي فعّلوا «إشعارات التهنئة» بس (${String(preview?.reachableUsers ?? '؟')} مستخدم). متأكد؟`
+      ? `هيتبعت الإشعار ده للي فعّلوا «إشعارات دوايا العامة» بس (${String(preview?.reachableUsers ?? '؟')} مستخدم). متأكد؟`
       : 'Send to opted-in users only?')) return;
     setBusy(action);
     setStatus('');
     try {
       const data = await adminPushBroadcast(user, {
-        action, title, body, path: '/', occasion,
+        action, title, body, path, occasion,
         ...(action === 'send' ? { confirm: 'SEND' } : {}),
       });
       if (!data) {
@@ -75,8 +91,8 @@ export default function AdminPushBroadcast({
       if (data.ok !== true) {
         const messages: Record<string, string> = {
           FORBIDDEN: 'الإرسال للمالك والإدارة بس.',
-          INVALID_INPUT: 'راجع العنوان والنص ومعرّف المناسبة (حروف إنجليزية صغيرة وأرقام وشرطات، من غير روابط أو أرقام تليفون).',
-          ALREADY_SENT: 'المناسبة دي اتبعتت قبل كده، ومش هتتبعت تاني.',
+          INVALID_INPUT: 'راجع العنوان والنص (من غير روابط خارجية أو أرقام تليفون).',
+          ALREADY_SENT: 'الرسالة دي اتبعتت قبل كده، ومش هتتبعت تاني.',
           TOO_SOON: `لسه بدري — آخر إشعار كان قريب، وأقرب إرسال مسموح: ${new Date(Number(data.nextAllowedAt || 0)).toLocaleString('ar-EG')}.`,
         };
         setStatus(messages[String(data.error || '')]
@@ -86,7 +102,7 @@ export default function AdminPushBroadcast({
       if (action === 'preview') {
         setPreview(data);
         setStatus(isAr
-          ? `اللي فعّلوا التهنئة: ${String(data.optedInUsers)} مستخدم، يوصلهم فعليًا: ${String(data.reachableUsers)} مستخدم على ${String(data.reachableDevices)} جهاز.`
+          ? `اللي فعّلوا الإشعارات العامة: ${String(data.optedInUsers)} مستخدم، يوصلهم فعليًا: ${String(data.reachableUsers)} مستخدم على ${String(data.reachableDevices)} جهاز. اتبعت الأسبوع ده: ${String(data.sentThisWeek ?? 0)} من ٣.`
           : `Opted in: ${String(data.optedInUsers)}, reachable: ${String(data.reachableUsers)} users / ${String(data.reachableDevices)} devices.`);
       } else if (action === 'test') {
         setStatus(Number(data.sent || 0) > 0
@@ -96,8 +112,9 @@ export default function AdminPushBroadcast({
             : 'No registered device on your account to receive the test.'));
       } else {
         setPreview(null);
+        setOccasion(newMessageId());
         setStatus(isAr
-          ? `اتنشرت التهنئة ✅ وصلت ${String(data.sentUsers)} مستخدم على ${String(data.sentDevices)} جهاز.`
+          ? `اتبعت الإشعار ✅ وصل ${String(data.sentUsers)} مستخدم على ${String(data.sentDevices)} جهاز.`
           : `Sent to ${String(data.sentUsers)} users / ${String(data.sentDevices)} devices.`);
       }
     } finally {
@@ -115,12 +132,12 @@ export default function AdminPushBroadcast({
     <div className="card" style={{ padding: '18px', display: 'grid', gap: '12px' }}>
       <div>
         <h3 style={{ margin: '0 0 4px' }}>
-          {isAr ? 'إشعارات التهنئة والمناسبات' : 'Occasion greeting notifications'}
+          {isAr ? 'إشعارات دوايا العامة' : 'General DAWAYA notifications'}
         </h3>
         <p className="small muted" style={{ margin: 0, lineHeight: 1.8 }}>
           {isAr
-            ? 'ابعت تهنئة عيد أو رمضان للي فعّلوا «إشعارات التهنئة والمناسبات» بنفسهم من إعدادات التنبيهات بس — مش لكل الناس. عاين العدد الأول، جرّب على موبايلك، وبعدين ابعت. مرة واحدة لكل مناسبة، ومرة كل ٧ أيام بالكتير.'
-            : 'Send an Eid/Ramadan greeting only to users who opted in themselves. Preview, test on your phone, then send. Once per occasion, at most weekly.'}
+            ? 'اكتب أي عنوان ونص واختار الصفحة اللي يفتحها الإشعار. هيوصل للي فعّلوا «إشعارات دوايا العامة» بنفسهم بس — مش لكل الناس. عاين العدد الأول، جرّب على موبايلك، وبعدين ابعت. بحد أقصى رسالة كل ٢٤ ساعة و٣ كل ٧ أيام.'
+            : 'Write any title/body and pick the page it opens. Only general-opt-in users receive it. Preview, test, then send. Max one per 24 hours, three per week.'}
         </p>
       </div>
 
@@ -150,13 +167,20 @@ export default function AdminPushBroadcast({
         <textarea style={input} value={body} maxLength={180} rows={2}
           onChange={(e) => { setBody(e.target.value); setPreview(null); }} />
       </label>
-      <label style={{ display: 'grid', gap: '4px' }}>
-        <span className="small">
-          {isAr ? 'معرّف المناسبة (مرة واحدة بس لكل معرّف)' : 'Occasion id (sent once)'}
-        </span>
-        <input style={input} value={occasion} dir="ltr"
-          onChange={(e) => { setOccasion(e.target.value.trim()); setPreview(null); }} />
-      </label>
+      <div style={{ display: 'grid', gap: '4px' }}>
+        <span className="small">{isAr ? 'يفتح صفحة' : 'Opens page'}</span>
+        <div style={{ display: 'flex', flexWrap: 'wrap', gap: '6px' }}>
+          {PATHS.map((item) => (
+            <button key={item.value} type="button" className="btn small"
+              aria-pressed={path === item.value}
+              onClick={() => { setPath(item.value); setPreview(null); }}
+              style={path === item.value
+                ? { background: '#5C3420', color: '#FFFFFF' } : undefined}>
+              {item.label}
+            </button>
+          ))}
+        </div>
+      </div>
 
       {/* Phone preview */}
       <div style={{

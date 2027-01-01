@@ -6,10 +6,10 @@ import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 const read = (p) => readFileSync(new URL(`../${p}`, import.meta.url), 'utf8');
 
-test('SW v94 reloads open clients once, guarded, offline untouched', () => {
+test('SW v95 reloads open clients once, guarded, offline untouched', () => {
   const sw = read('public/sw.js');
-  assert.ok(sw.includes('static-v94') && sw.includes('shell-v94'));
-  assert.ok(sw.includes('__dawaya-reloaded-for-v94'));
+  assert.ok(sw.includes('static-v95') && sw.includes('shell-v95'));
+  assert.ok(sw.includes('__dawaya-reloaded-for-v95'));
   assert.ok(sw.includes("client.navigate(client.url)"));
   assert.ok(sw.includes("clientUrl.pathname === '/offline'"));
   assert.ok(sw.includes('await self.clients.claim()'));
