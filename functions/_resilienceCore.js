@@ -86,17 +86,19 @@ export function sectionForPath(pathname='') {
 }
 
 export function serviceForUrl(url='') {
-  const u=String(url);
-  if (u.includes('firestore.googleapis.com')) return 'firestore';
-  if (u.includes('fcm.googleapis.com')||u.includes('android.googleapis.com')) return 'fcm';
-  if (u.includes('push.apple.com')||u.includes('notify.windows.com')||u.includes('push.services.mozilla.com')) return 'web-push';
-  if (u.includes('brevo.com')) return 'brevo';
-  if (u.includes('resend.com')) return 'resend';
-  if (u.includes('generativelanguage.googleapis.com')) return 'gemini';
-  if (u.includes('groq.com')) return 'groq';
-  if (u.includes('openrouter.ai')) return 'openrouter';
-  if (u.includes('oauth2.googleapis.com')||u.includes('identitytoolkit.googleapis.com')||u.includes('googleapis.com/service_accounts')) return 'google-auth';
-  try { return new URL(u).hostname; } catch { return 'external'; }
+  let host='';
+  try { host=new URL(String(url)).hostname.toLowerCase(); } catch { return 'external'; }
+  const isHost=(domain)=>host===domain||host.endsWith('.'+domain);
+  if (host==='firestore.googleapis.com') return 'firestore';
+  if (host==='fcm.googleapis.com'||host==='android.googleapis.com') return 'fcm';
+  if (isHost('push.apple.com')||isHost('notify.windows.com')||host==='push.services.mozilla.com') return 'web-push';
+  if (isHost('brevo.com')) return 'brevo';
+  if (isHost('resend.com')) return 'resend';
+  if (host==='generativelanguage.googleapis.com') return 'gemini';
+  if (isHost('groq.com')) return 'groq';
+  if (isHost('openrouter.ai')) return 'openrouter';
+  if (host==='oauth2.googleapis.com'||host==='identitytoolkit.googleapis.com') return 'google-auth';
+  return host||'external';
 }
 
 /**
