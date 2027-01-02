@@ -192,7 +192,7 @@ function useGameEngine(canvasRef: React.RefObject<HTMLCanvasElement>, isAr: bool
  eduMsg: '',
  eduTimer: 0,
  achievements: ACHIEVEMENTS_INIT.map(a => ({ ...a })),
- highScore: parseInt(localStorage.getItem('bh_highscore') || '0'),
+ highScore: (() => { try { const v = parseInt(localStorage.getItem('bh_highscore') || '0', 10); return Number.isFinite(v) && v > 0 ? v : 0; } catch { return 0; } })(),
  damageTaken: false,
  lastAchievement: '',
  achievementTimer: 0,
@@ -333,7 +333,7 @@ function useGameEngine(canvasRef: React.RefObject<HTMLCanvasElement>, isAr: bool
 
  // ─ Shooting ─
  const fireRate = p.rapidFire > 0 ? 8 : 18;
- const shouldShoot = keysRef.current.has('') || mouseDownRef.current || shootBtnRef.current;
+ const shouldShoot = keysRef.current.has(' ') || mouseDownRef.current || shootBtnRef.current;
  if (shouldShoot && S.frameCount - p.lastShot >= fireRate) {
  const tx = mouseDownRef.current ? mouseRef.current.x : p.x;
  const ty = mouseDownRef.current ? mouseRef.current.y : p.y - 1;
@@ -411,6 +411,7 @@ function useGameEngine(canvasRef: React.RefObject<HTMLCanvasElement>, isAr: bool
  // ─ Bullet-Enemy collision ─
  const toRemoveBullets = new Set<number>();
  for (const e of S.enemies) {
+ if (e.hp <= 0) continue;
  for (const b of S.bullets) {
  if (toRemoveBullets.has(b.id)) continue;
  if (dist(b, e) < b.radius + e.radius) {
@@ -432,6 +433,7 @@ function useGameEngine(canvasRef: React.RefObject<HTMLCanvasElement>, isAr: bool
  const types: PowerUp['type'][] = ['shield', 'rapid', 'speed', 'burst'];
  S.powerUps.push({ x: e.x, y: e.y, type: types[Math.floor(Math.random() * types.length)], id: nextId(), life: 300 });
  }
+ break;
  }
  }
  }
@@ -452,8 +454,9 @@ function useGameEngine(canvasRef: React.RefObject<HTMLCanvasElement>, isAr: bool
  p.invincible = 80;
  S.damageTaken = true;
  burst(p.x, p.y, '#FF6B6B', 8);
- if (p.hp <= 0) { S.gameState = 'gameover'; tick(); return; }
+ if (p.hp <= 0) { S.gameState = 'gameover'; tick(); rafRef.current = requestAnimationFrame(loop); return; }
  }
+ break;
  }
  }
  // Enemy bullets
@@ -467,9 +470,10 @@ function useGameEngine(canvasRef: React.RefObject<HTMLCanvasElement>, isAr: bool
  p.invincible = 60;
  S.damageTaken = true;
  burst(p.x, p.y, '#FF6B6B', 6);
- if (p.hp <= 0) { S.gameState = 'gameover'; tick(); return; }
+ if (p.hp <= 0) { S.gameState = 'gameover'; tick(); rafRef.current = requestAnimationFrame(loop); return; }
  }
  S.enemyBullets = S.enemyBullets.filter(eb => eb.id !== b.id);
+ break;
  }
  }
  } else { p.invincible--; }
@@ -503,13 +507,14 @@ function useGameEngine(canvasRef: React.RefObject<HTMLCanvasElement>, isAr: bool
  S.particles = S.particles.filter(pt => { pt.x += pt.vx; pt.y += pt.vy; pt.life--; pt.vx *= 0.92; pt.vy *= 0.92; return pt.life > 0; });
 
  // ─ Wave completion ─
- if (S.waveEnemiesLeft === 0 && S.enemies.length === 0) {
+ if (S.waveEnemiesLeft <= 0 && S.waveEnemiesLeft > -1 && S.enemies.length === 0) {
  if (S.bossActive) {
  S.bossActive = false;
  if (S.wave >= 12) {
  S.gameState = 'victory';
  if (!S.damageTaken) earn('no_damage', tr(lang, 'لا أذى', 'Untouched', 'Intouchable', 'Intacto', 'Unversehrt'));
  tick();
+ rafRef.current = requestAnimationFrame(loop);
  return;
  }
  }
@@ -535,7 +540,7 @@ function useGameEngine(canvasRef: React.RefObject<HTMLCanvasElement>, isAr: bool
  // ─ Update high score ─
  if (S.score > S.highScore) {
  S.highScore = S.score;
- localStorage.setItem('bh_highscore', String(S.score));
+ try { localStorage.setItem('bh_highscore', String(S.score)); } catch { /* storage blocked */ }
  }
  }
 
@@ -754,10 +759,10 @@ function useGameEngine(canvasRef: React.RefObject<HTMLCanvasElement>, isAr: bool
  ctx.fillText(tr(lang, 'هل تعلم؟', 'Did you know?', 'Le saviez-vous ?', '¿Sabías que?', 'Wussten Sie schon?'), W / 2, msgY + 16);
  ctx.fillStyle = '#ECF0F1'; ctx.font = '11px sans-serif';
  // Word wrap
- const words = S.eduMsg.split('');
+ const words = S.eduMsg.split(' ');
  let line = '', lineY = msgY + 32;
  for (const word of words) {
- const test = line ? line + ''+ word : word;
+ const test = line ? line + ' '+ word : word;
  if (ctx.measureText(test).width > msgW - 16) {
  ctx.fillText(line, W / 2, lineY); line = word; lineY += 14;
  } else { line = test; }
@@ -819,19 +824,23 @@ function useGameEngine(canvasRef: React.RefObject<HTMLCanvasElement>, isAr: bool
  useEffect(() => {
  const onDown = (e: KeyboardEvent) => {
  keysRef.current.add(e.key.toLowerCase());
- if (e.key === 'Escape'|| e.key === 'p') {
+ if (e.key === 'Escape'|| e.key.toLowerCase() === 'p' || e.code === 'KeyP') {
  if (S.gameState === 'playing') S.gameState = 'paused';
  else if (S.gameState === 'paused') S.gameState = 'playing';
  tick();
  }
- if (['arrowup','arrowdown','arrowleft','arrowright',''].includes(e.key.toLowerCase())) {
+ if (['arrowup','arrowdown','arrowleft','arrowright',' '].includes(e.key.toLowerCase())) {
  e.preventDefault();
  }
  };
  const onUp = (e: KeyboardEvent) => keysRef.current.delete(e.key.toLowerCase());
+ const onBlur = () => { keysRef.current.clear(); mouseDownRef.current = false; shootBtnRef.current = false; if (S.gameState === 'playing') { S.gameState = 'paused'; tick(); } };
+ const onVis = () => { if (document.hidden) onBlur(); };
  window.addEventListener('keydown', onDown);
  window.addEventListener('keyup', onUp);
- return () => { window.removeEventListener('keydown', onDown); window.removeEventListener('keyup', onUp); };
+ window.addEventListener('blur', onBlur);
+ document.addEventListener('visibilitychange', onVis);
+ return () => { window.removeEventListener('keydown', onDown); window.removeEventListener('keyup', onUp); window.removeEventListener('blur', onBlur); document.removeEventListener('visibilitychange', onVis); };
  }, [S, tick]);
 
  // ─── Mouse ────────────────────────────────────────────────────────────────

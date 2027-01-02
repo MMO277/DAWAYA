@@ -45,6 +45,18 @@ import {
  WorldPreset,
 } from './cartoon3DSceneBuilder';
 import './MedicalSimulator.css';
+
+// Deterministic per-id shuffle so the correct choice is not always first,
+// while order stays stable across re-renders of the same question.
+function seededShuffle<T>(items: T[], seedKey: string): T[] {
+  const arr = [...items];
+  let h = 2166136261;
+  for (let i = 0; i < seedKey.length; i++) { h ^= seedKey.charCodeAt(i); h = Math.imul(h, 16777619); }
+  const rand = () => { h ^= h << 13; h ^= h >>> 17; h ^= h << 5; return ((h >>> 0) % 100000) / 100000; };
+  for (let i = arr.length - 1; i > 0; i--) { const j = Math.floor(rand() * (i + 1)); [arr[i], arr[j]] = [arr[j], arr[i]]; }
+  return arr;
+}
+
 import './Cartoon3DGameShell.css';
 
 export interface CustomMissionNode {
@@ -914,7 +926,7 @@ function Cartoon3DGameInner({ config, uid, initial, remote, localOffer }: InnerG
  setCompletedMissions((prev) =>
  prev.includes(activeMission.id) ? prev : [...prev, activeMission.id]
  );
- if (decisionLog.some((d) => d.choice.quality === 'optimal') || decisionLog.length > 0) {
+ if (decisionLog.some((d) => d.choice.quality === 'optimal')) {
  setEarnedBadges((prev) =>
  prev.includes(activeMission.id) ? prev : [...prev, activeMission.id]
  );
@@ -2156,7 +2168,7 @@ function Cartoon3DGameInner({ config, uid, initial, remote, localOffer }: InnerG
  ? 'حلل المعطيات واختر الإجراء العلمي الصحيح:'
  : 'Analyze the evidence and select the correct action:'}
  </div>
- {step.options.map((opt, idx) => (
+ {seededShuffle(step.options, step.id).map((opt, idx) => (
  <button
  key={opt.id}
  type="button"
@@ -2280,7 +2292,7 @@ function Cartoon3DGameInner({ config, uid, initial, remote, localOffer }: InnerG
  <div className="ms-choices-prompt">
  {isAr ? 'اختر القرار المناسب:': 'Select your response / decision:'}
  </div>
- {currentNode.choices.map((ch, idx) => (
+ {seededShuffle(currentNode.choices, currentNode.id).map((ch, idx) => (
  <button
  key={ch.id}
  type="button"

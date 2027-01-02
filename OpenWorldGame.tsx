@@ -99,7 +99,7 @@ export default function OpenWorldGame() {
  const [webglBlocked, setWebglBlocked] = useState(false);
  const [progressLoaded, setProgressLoaded] = useState(false);
  const [loadedUserKey, setLoadedUserKey] = useState<string | null | undefined>(undefined);
- const [syncStatus, setSyncStatus] = useState<'loading'| 'saved'| 'saving'| 'guest'>('loading');
+ const [syncStatus, setSyncStatus] = useState<'loading'| 'saved'| 'saving'| 'guest'| 'error'>('loading');
 
  const [gameState, setGameState] = useState<OpenWorldSavedState>(createDefaultOpenWorldState);
  const gameStateRef = useRef<OpenWorldSavedState>(gameState);
@@ -537,14 +537,14 @@ export default function OpenWorldGame() {
  setSyncStatus('saving');
  const timer = window.setTimeout(() => {
  void saveOpenWorldProgressToCloud(activeUid, snapshot).then((ok) => {
- setSyncStatus(ok ? 'saved': 'saved');
+ setSyncStatus(ok ? 'saved': 'error');
  });
  }, 450);
  return () => window.clearTimeout(timer);
  }
  }, [gameState, progressLoaded, loadedUserKey, activeUid]);
 
- // Periodic 5-second position sync & pagehide flush for cross-device continuity
+ // Periodic 30-second position sync (local save stays frequent via state effect; cloud writes throttled) & pagehide flush for cross-device continuity
  useEffect(() => {
  if (!progressLoaded || loadedUserKey !== activeUid || !ready) return;
  const persistPosition = () => {
@@ -559,7 +559,7 @@ export default function OpenWorldGame() {
  void saveOpenWorldProgressToCloud(activeUid, snapshot);
  }
  };
- const interval = window.setInterval(persistPosition, 5000);
+ const interval = window.setInterval(persistPosition, 30000);
  window.addEventListener('pagehide', persistPosition);
  return () => {
  window.clearInterval(interval);
@@ -1780,7 +1780,11 @@ export default function OpenWorldGame() {
  <div className="ow-xp">
  {gameState.xp} XP{''}
  <small>
- {syncStatus === 'loading'
+ {syncStatus === 'error'
+ ? isAr
+ ? '⚠️ فشلت المزامنة — محفوظ محليًا'
+ : '⚠️ Sync failed — saved locally'
+ : syncStatus === 'loading'
  ? isAr
  ? 'جارٍ التحميل…'
  : 'Loading…'

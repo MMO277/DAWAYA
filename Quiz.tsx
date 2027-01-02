@@ -254,7 +254,16 @@ export default function Quiz() {
  const startQuiz = (lvl: Level) => {
  setLevel(lvl);
  const liveByLvl = liveAllQuestions.filter((item) => item.level === lvl);
- const qs = liveByLvl.length > 0 ? liveByLvl : getQuestionsByLevel(lvl);
+ const baseQs = liveByLvl.length > 0 ? liveByLvl : getQuestionsByLevel(lvl);
+    // Shuffle options so the correct answer position is not predictable.
+    const qs = baseQs.map((q) => {
+      const order = q.options.map((_, i) => i);
+      for (let i = order.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [order[i], order[j]] = [order[j], order[i]];
+      }
+      return { ...q, options: order.map((i) => q.options[i]), answer: order.indexOf(q.answer) };
+    });
  setQuestions(qs);
  setCurrentIdx(0);
  setSelectedOpt(null);
