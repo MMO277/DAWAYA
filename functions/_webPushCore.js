@@ -17,6 +17,9 @@
  * - The VAPID private key comes only from the Cloudflare secret
  *   WEB_PUSH_VAPID_PRIVATE_KEY; it is never logged or returned.
  */
+import { resilientFetch } from './_resilienceCore.js';
+const resilientDefaultFetch = (url, init) => resilientFetch(url, init, { timeoutMs: 8000 });
+
 
 const MAX_ENDPOINT_CHARS = 2048;
 const MAX_PAYLOAD_BYTES = 3500; // one aes128gcm record, safely under Apple's 4KB
@@ -295,7 +298,7 @@ const cleanTopic = (topic) => {
  */
 export async function sendWebPush({
   env, subscription, payload, ttl = 24 * 60 * 60, urgency = 'high',
-  topic = '', fetchFn = fetch, now = Date.now(),
+  topic = '', fetchFn = resilientDefaultFetch, now = Date.now(),
 }) {
   const valid = validateWebPushSubscription(subscription);
   if (!valid) throw new Error('invalid web push subscription');

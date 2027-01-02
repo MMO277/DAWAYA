@@ -37,6 +37,9 @@
  *   failure never fails the order action that triggered it (best-effort,
  *   waitUntil where available).
  */
+import { resilientFetch } from './_resilienceCore.js';
+const resilientDefaultFetch = (url, init) => resilientFetch(url, init, { timeoutMs: 8000 });
+
 import {
   ALLOWED_PROJECTS, googleAccessToken, decodeFields, encodeFields,
   verifyIdToken, checkNotRevoked, enforceRateLimit, isAllowedOrigin,
@@ -607,7 +610,7 @@ export function buildWebPushPayload(notification = {}) {
  * counts, never throws for per-device failures, prunes dead devices
  * (FCM UNREGISTERED / Web Push 404-410).
  */
-export async function sendPushToUser({ env, uid, notification, dedupeKey, fetchFn = fetch, now = Date.now() }) {
+export async function sendPushToUser({ env, uid, notification, dedupeKey, fetchFn = resilientDefaultFetch, now = Date.now() }) {
   const projectId = String(env?.FIREBASE_PROJECT_ID || '').trim();
   if (!ALLOWED_PROJECTS.has(projectId) || !uid) return { sent: 0, skipped: 'not-configured' };
   const sa = parseServiceAccount(env, projectId);
@@ -694,7 +697,7 @@ export async function sendPushToUser({ env, uid, notification, dedupeKey, fetchF
 }
 
 /** Fire-and-forget wrapper for order-action hooks: never delays/fails them. */
-export function pushInBackground(context, env, uid, notification, dedupeKey, fetchFn = fetch) {
+export function pushInBackground(context, env, uid, notification, dedupeKey, fetchFn = resilientDefaultFetch) {
   const job = sendPushToUser({ env, uid, notification, dedupeKey, fetchFn }).catch(() => null);
   try {
     if (context && typeof context.waitUntil === 'function') { context.waitUntil(job); return; }
@@ -738,7 +741,7 @@ export function pharmacyNewRxNotification(thread) {
  * the 5-minute sweep plans the identical dedupe key as a backstop, so
  * the phone still gets exactly one push. Best-effort, generic copy.
  */
-export async function notifyPharmacyNewArrival({ env, kind, doc, fetchFn = fetch, now = Date.now() }) {
+export async function notifyPharmacyNewArrival({ env, kind, doc, fetchFn = resilientDefaultFetch, now = Date.now() }) {
   const projectId = String(env?.FIREBASE_PROJECT_ID || '').trim();
   if (!ALLOWED_PROJECTS.has(projectId) || !doc?.id || !doc?.pharmacyId)
     return { sent: 0, skipped: 'not-configured' };
@@ -783,7 +786,7 @@ export function patientPaymentProofNotification(orderId, event) {
  * devices only — the same people allowed to see the screenshot. A
  * pharmacist/employee/courier/admin device never gets it.
  */
-export async function notifyPharmacyPaymentProof({ env, doc, eventAt, fetchFn = fetch, now = Date.now() }) {
+export async function notifyPharmacyPaymentProof({ env, doc, eventAt, fetchFn = resilientDefaultFetch, now = Date.now() }) {
   const projectId = String(env?.FIREBASE_PROJECT_ID || '').trim();
   if (!ALLOWED_PROJECTS.has(projectId) || !doc?.id || !doc?.pharmacyId)
     return { sent: 0, skipped: 'not-configured' };
@@ -804,7 +807,7 @@ export async function notifyPharmacyPaymentProof({ env, doc, eventAt, fetchFn = 
 }
 
 /** Fire-and-forget wrapper: never delays or fails the payment action. */
-export function notifyPharmacyPaymentProofInBackground(context, env, doc, eventAt, fetchFn = fetch) {
+export function notifyPharmacyPaymentProofInBackground(context, env, doc, eventAt, fetchFn = resilientDefaultFetch) {
   const job = notifyPharmacyPaymentProof({ env, doc, eventAt, fetchFn }).catch(() => null);
   try {
     if (context && typeof context.waitUntil === 'function') { context.waitUntil(job); return; }
@@ -813,7 +816,7 @@ export function notifyPharmacyPaymentProofInBackground(context, env, doc, eventA
 }
 
 /** Fire-and-forget wrapper: never delays or fails order creation. */
-export function notifyPharmacyInBackground(context, env, kind, doc, fetchFn = fetch) {
+export function notifyPharmacyInBackground(context, env, kind, doc, fetchFn = resilientDefaultFetch) {
   const job = notifyPharmacyNewArrival({ env, kind, doc, fetchFn }).catch(() => null);
   try {
     if (context && typeof context.waitUntil === 'function') { context.waitUntil(job); return; }
@@ -875,7 +878,7 @@ function pruneDeviceEntries(tokens, now) {
   return Object.fromEntries(kept);
 }
 
-export async function handlePushRegister(context, fetchFn = fetch) {
+export async function handlePushRegister(context, fetchFn = resilientDefaultFetch) {
   const headers = corsHeaders(context.request, context.env || {});
   try {
     const ctx = await authedContext(context, fetchFn);
@@ -940,7 +943,7 @@ export async function handlePushRegister(context, fetchFn = fetch) {
   }
 }
 
-export async function handlePushUnregister(context, fetchFn = fetch) {
+export async function handlePushUnregister(context, fetchFn = resilientDefaultFetch) {
   const headers = corsHeaders(context.request, context.env || {});
   try {
     const ctx = await authedContext(context, fetchFn);
@@ -1016,7 +1019,7 @@ async function replaceReminderIndex(fs, projectId, uid, times, now) {
  * and only while the user actually has a live web-push device (Android
  * keeps its native dose alarm, never doubled by a push).
  */
-export async function handlePushReminderSync(context, fetchFn = fetch) {
+export async function handlePushReminderSync(context, fetchFn = resilientDefaultFetch) {
   const headers = corsHeaders(context.request, context.env || {});
   try {
     const ctx = await authedContext(context, fetchFn);
@@ -1106,7 +1109,7 @@ async function sendPlanned(env, fs, doc, planned, fetchFn, now) {
   return sent;
 }
 
-export async function handlePushNotify(context, fetchFn = fetch) {
+export async function handlePushNotify(context, fetchFn = resilientDefaultFetch) {
   const headers = corsHeaders(context.request, context.env || {});
   try {
     const ctx = await authedContext(context, fetchFn);
@@ -1164,7 +1167,7 @@ export async function handlePushNotify(context, fetchFn = fetch) {
  * server-only index. Dedupe makes overlap with immediate hooks safe.
  * Counts only in the response — never message content or tokens.
  */
-export async function handlePushSweep(context, fetchFn = fetch) {
+export async function handlePushSweep(context, fetchFn = resilientDefaultFetch) {
   const { request, env = {} } = context;
   const json = (body, status) => new Response(JSON.stringify(body), {
     status, headers: { 'Content-Type': 'application/json; charset=utf-8', 'Cache-Control': 'no-store' },
@@ -1384,7 +1387,7 @@ async function broadcastAudience(fs, now) {
 }
 
 /** POST /api/push/broadcast-optin { optIn?: boolean } — read/set own consent. */
-export async function handlePushBroadcastOptIn(context, fetchFn = fetch) {
+export async function handlePushBroadcastOptIn(context, fetchFn = resilientDefaultFetch) {
   const headers = corsHeaders(context.request, context.env || {});
   try {
     const ctx = await authedContext(context, fetchFn);
@@ -1413,7 +1416,7 @@ export async function handlePushBroadcastOptIn(context, fetchFn = fetch) {
  * preview = audience counts only; test = send to the admin's own devices;
  * send = claim the message once and deliver to opted-in users only.
  */
-export async function handlePushBroadcast(context, fetchFn = fetch) {
+export async function handlePushBroadcast(context, fetchFn = resilientDefaultFetch) {
   const headers = corsHeaders(context.request, context.env || {});
   try {
     const ctx = await authedContext(context, fetchFn);
