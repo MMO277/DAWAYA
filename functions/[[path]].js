@@ -40,6 +40,7 @@ import {
   medicineGraph,
   medicineTitle,
 } from './_seo/medicine.js';
+import { resilientFetch } from './_resilienceCore.js';
 import { routeArticle } from './_seo/routeArticle.js';
 import { ARTICLE_IDS, ARTICLE_META } from './_seo/articleIds.js';
 import {
@@ -335,7 +336,7 @@ async function handleRequest(context) {
     const partnerId = decodeURIComponent(partnerMatch[1]);
     let partnerExists = null;
     try {
-      const res = await fetch(`https://firestore.googleapis.com/v1/projects/dawaya-343f8/databases/(default)/documents/partners/${encodeURIComponent(partnerId)}`, { headers: { accept: 'application/json' } });
+      const res = await resilientFetch(`https://firestore.googleapis.com/v1/projects/dawaya-343f8/databases/(default)/documents/partners/${encodeURIComponent(partnerId)}`, { headers: { accept: 'application/json' } }, { idempotent: true, timeoutMs: 4000 });
       if (res.status === 404) partnerExists = false;
       else if (res.ok) partnerExists = true;
     } catch { partnerExists = null; }

@@ -4,13 +4,14 @@
 // proxy is what the app and the download link use: the file leaves Cloudflare's edge, so a user in
 // Egypt never waits on GitHub, and the link he shares stays on dawaya.online. Streaming it means
 // the APK never has to fit inside the Pages asset limit, and there is nothing to copy or rotate.
+import { resilientFetch } from './_resilienceCore.js';
 const RELEASE_URL = 'https://github.com/MMO277/DAWAYA/releases/latest/download/DAWAYA.apk';
 
 export async function onRequest(context) {
   const isHead = context.request.method === 'HEAD';
   let upstream;
   try {
-    upstream = await fetch(RELEASE_URL, {
+    upstream = await resilientFetch(RELEASE_URL, {
       redirect: 'follow',
       cf: { cacheEverything: true, cacheTtl: 600 },
     });

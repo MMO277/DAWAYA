@@ -20,6 +20,7 @@
  * isolates, so they were not a real budget. A valid Firebase ID token is
  * required and the budget is enforced per uid as well as per IP.
  */
+import { resilientFetch } from '../../_resilienceCore.js';
 const ipWindowMap = new Map();
 const MAX_REQ_PER_IP_PER_MIN = 35;
 const MAX_REQ_PER_UID_PER_MIN = 20;
@@ -104,7 +105,7 @@ function base64UrlToBytes(b64u) {
 async function loadJwks() {
   const now = Date.now();
   if (jwksCache.keys && now - jwksCache.at < 3600 * 1000) return jwksCache.keys;
-  const resp = await fetch(JWK_URL);
+  const resp = await resilientFetch(JWK_URL, {}, { idempotent: true, timeoutMs: 5000 });
   if (!resp.ok) throw new Error('JWKS_UNAVAILABLE');
   const data = await resp.json();
   const keys = Array.isArray(data?.keys) ? data.keys : [];
@@ -197,8 +198,8 @@ async function discoverGoogleModels(apiKey, preferAudio = false) {
     return cachedDiscoveredModels;
   }
   try {
-    const resp = await fetch(
-      `https://generativelanguage.googleapis.com/v1beta/models?key=${encodeURIComponent(apiKey)}`
+    const resp = await resilientFetch(
+      `https://generativelanguage.googleapis.com/v1beta/models?key=${encodeURIComponent(apiKey)}`, {}, { idempotent: true, timeoutMs: 6000 }
     );
     if (!resp.ok) return [];
     const data = await resp.json();
@@ -591,9 +592,9 @@ async function discoverOpenAiModels(provider) {
   const cached = modelDiscoveryCache.get(provider.id);
   if (cached && now - cached.at < 600000) return cached.ids;
   try {
-    const resp = await fetch(`${provider.baseUrl}/models`, {
+    const resp = await resilientFetch(`${provider.baseUrl}/models`, {
       headers: { Authorization: `Bearer ${provider.key}` },
-    });
+    }, { idempotent: true, timeoutMs: 6000 });
     if (!resp.ok) return (cached && cached.ids) || [];
     const data = await resp.json();
     const ids = (Array.isArray(data && data.data) ? data.data : []).map((m) => str(m && m.id)).filter(Boolean);

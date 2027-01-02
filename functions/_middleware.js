@@ -18,12 +18,37 @@
  * duplicate copy of the site can never compete with dawaya.online in
  * search results. dawaya.online itself is untouched.
  */
+import { sharedBulkhead, sharedBreaker, sectionForPath, degradedJson, CircuitOpenError } from './_resilienceCore.js';
 const OLD_HOST = 'dawaya.pages.dev';
 const NEW_ORIGIN = 'https://dawaya.online';
 
 export async function onRequest(context) {
   const { request, next } = context;
   const url = new URL(request.url);
+  // Bulkhead + circuit breaker for API sections: a saturated/failing
+  // non-critical section (AI, push, maintenance) degrades alone with a
+  // clear Arabic 503 instead of consuming the whole site. Orders/auth/chat
+  // get concurrency isolation only, never a breaker that blocks them.
+  if (url.pathname.startsWith('/api/')) {
+    const section = sectionForPath(url.pathname);
+    const breakerGuarded = ['ai', 'push', 'maintenance'].includes(section);
+    try {
+      const response = await sharedBulkhead.run(section, async () => {
+        if (!breakerGuarded) return next();
+        return sharedBreaker.run(`section:${section}`, async () => {
+          const r = await next();
+          if (r.status >= 502) { const e = new Error(`SECTION_${r.status}`); e.response = r; throw e; }
+          return r;
+        }).catch((e) => { if (e && e.response) return e.response; throw e; });
+      });
+      return withSecurityHeaders(response, url);
+    } catch (e) {
+      if (e && (e.code === 'BULKHEAD_FULL' || e.code === 'CIRCUIT_OPEN')) {
+        return withSecurityHeaders(degradedJson(section), url);
+      }
+      throw e;
+    }
+  }
 
   const method0 = request.method.toUpperCase();
   if ((method0 === 'GET' || method0 === 'HEAD')

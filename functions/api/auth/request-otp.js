@@ -14,6 +14,7 @@ import {
   corsHeaders, ensureSchema, generateOtp, hashedKey, hmacHex, isOriginAllowed,
   json, maybeCleanup, newJti, otpConfig, signChallenge,
 } from '../../_otpCore.js';
+import { resilientFetch } from '../../_resilienceCore.js';
 
 function buildOtpEmailHtml(otp) {
   const digits = String(otp || '000000').split('');
@@ -168,7 +169,7 @@ export async function onRequestPost(context) {
 
     if (provider.kind === 'brevo') {
       const senderEmail = provider.fromEmail.replace(/.*<|>/g, '').trim();
-      const resp = await fetch('https://api.brevo.com/v3/smtp/email', {
+      const resp = await resilientFetch('https://api.brevo.com/v3/smtp/email', {
         method: 'POST',
         headers: { 'api-key': provider.key, 'Content-Type': 'application/json' },
         body: JSON.stringify({
@@ -181,7 +182,7 @@ export async function onRequestPost(context) {
       sent = resp.ok;
       providerStatus = resp.status;
     } else if (provider.kind === 'resend') {
-      const resp = await fetch('https://api.resend.com/emails', {
+      const resp = await resilientFetch('https://api.resend.com/emails', {
         method: 'POST',
         headers: { Authorization: `Bearer ${provider.key}`, 'Content-Type': 'application/json' },
         body: JSON.stringify({ from: provider.fromEmail, to: [email], subject, html }),
@@ -189,7 +190,7 @@ export async function onRequestPost(context) {
       sent = resp.ok;
       providerStatus = resp.status;
     } else if (provider.kind === 'gas') {
-      const resp = await fetch(provider.url, {
+      const resp = await resilientFetch(provider.url, {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({ secret: provider.secret, to: email, subject, html }),
