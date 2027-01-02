@@ -23,6 +23,18 @@ import {
   PHARMACY_MEDICATION_IDS,
 } from './openWorldClinicalCase';
 
+// Deterministic per-id shuffle so the correct choice is not always first,
+// while order stays stable across re-renders of the same question.
+function seededShuffle<T>(items: T[], seedKey: string): T[] {
+  const arr = [...items];
+  let h = 2166136261;
+  for (let i = 0; i < seedKey.length; i++) { h ^= seedKey.charCodeAt(i); h = Math.imul(h, 16777619); }
+  const rand = () => { h ^= h << 13; h ^= h >>> 17; h ^= h << 5; return ((h >>> 0) % 100000) / 100000; };
+  for (let i = arr.length - 1; i > 0; i--) { const j = Math.floor(rand() * (i + 1)); [arr[i], arr[j]] = [arr[j], arr[i]]; }
+  return arr;
+}
+
+
 interface PatientModalProps {
  lang: Lang;
  patient: PatientDef;
@@ -462,11 +474,11 @@ export function OpenWorldWorkstationModal({
  const isAr = lang === 'ar';
  const [wsNotice, setWsNotice] = useState<string>('');
 
- const availableEquipmentHere = HOSPITAL_EQUIPMENT_ITEMS.filter(
+ const availableEquipmentHere = seededShuffle(HOSPITAL_EQUIPMENT_ITEMS.filter(
  (item) =>
  item.spawnWorkstationId === workstation.id &&
  item.id !== 'eq-collected-specimen',
- );
+ ), workstation.id);
 
  const carriedDef = HOSPITAL_EQUIPMENT_ITEMS.find((e) => e.id === carriedItemId) || null;
  const placedHere = (placedItems[workstation.id] || [])
